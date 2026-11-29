@@ -88,6 +88,11 @@ html {
     height: calc(100vh - 9rem);
     padding: 1.6rem;
 
+    .dc-tabs__item#id-copy-trading,
+    .dc-tabs__item#id-tutorials {
+        display: none !important;
+    }
+
     @include mobile-or-tablet-screen {
         min-height: calc(
             100dvh + var(--visual-viewport-offset-top, 0px) - 15.4rem
@@ -493,13 +498,11 @@ html {
                     min-height: 0;
                     scroll-behavior: smooth;
                     -webkit-overflow-scrolling: touch;
-                    background:
-                        linear-gradient(145deg, rgb(3 10 20 / 95%), rgb(4 25 49 / 94%)),
-                        url('../../assets/green-abstract-gradient-background.jpg') center / cover;
+                    background: #f5f8fc;
 
                     > .scanner-page {
                         min-height: 100%;
-                        background-color: #030a14;
+                        background-color: #f5f8fc;
                     }
 
                     &:has(> .matches-hub) {
@@ -514,6 +517,24 @@ html {
                         > .matches-hub {
                             min-height: 100%;
                         }
+                    }
+                }
+
+                // The Analyzer is a direct child of the active tab panel, not
+                // part of the Scanner page. Keep its long dashboard scrollable
+                // inside the fixed-height trading shell.
+                &:has(> .market-analyzer) {
+                    height: 100%;
+                    min-height: 0;
+                    overflow-x: hidden;
+                    overflow-y: auto;
+                    scroll-behavior: smooth;
+                    -webkit-overflow-scrolling: touch;
+                    background: #f5f8fb;
+
+                    > .market-analyzer {
+                        height: auto !important;
+                        min-height: 100%;
                     }
                 }
 

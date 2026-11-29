@@ -50,6 +50,7 @@ import FreeBots from '../free-bots';
 import BulkTrader from '@/pages/bulk-trader';
 import Scanner from '@/pages/scanner';
 import MatchesHub from '@/pages/matches-hub';
+import MarketAnalyzer from '@/pages/market-analyzer';
 import AnalysisTools from '../analysis';
 import CopyTrading from '../copy-trading';
 import DigitMatcher from '@/components/digit-matcher';
@@ -470,13 +471,7 @@ const AppWrapper = observer(() => {
                                 }
                                 id='id-signal-zone'
                             >
-                                <div className='external-tab-frame'>
-                                    <iframe
-                                        src='https://indexnavigator.vercel.app/'
-                                        title='MARKET ANALYZER'
-                                        allow='clipboard-read; clipboard-write'
-                                    />
-                                </div>
+                                <MarketAnalyzer />
                             </div>
                             <div
                                 label={

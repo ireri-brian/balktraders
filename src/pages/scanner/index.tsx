@@ -188,96 +188,120 @@ const Scanner = () => {
     return (
         <section className='scanner-page' aria-label='Digit Scanner'>
             <div className='scanner-page__shell'>
-                <p className='scanner-page__eyebrow'>PULSE AI SCANNER</p>
-                <h1>Analysis Dashboard - Digit Scanner</h1>
-                <p className={`scanner-page__connection${connectionStatus === CONNECTION_STATUS.OPENED ? ' is-connected' : ''}`}>
-                    <span />
-                    {connectionStatus === CONNECTION_STATUS.OPENED ? 'DERIV WEBSOCKET CONNECTED' : 'CONNECTING TO DERIV'}
-                </p>
-
-                <div className='scanner-page__controls'>
-                    <label>
-                        <span>Contract set</span>
-                        <select value={scanMode} onChange={event => setScanMode(event.target.value as ScanMode)} disabled={isScanning}>
-                            <option value='overunder'>Market — Over / Under (all barriers)</option>
-                            <option value='evenodd'>Market — Even / Odd</option>
-                            <option value='risefall'>Market — Rise / Fall</option>
-                            <option value='matchesdiffers'>Market — Matches / Differs</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Stake</span>
-                        <input min='0.35' step='0.01' type='number' value={stake} onChange={event => setStake(event.target.value)} disabled={isScanning} />
-                    </label>
-                    <label><span>Martingale</span><input min='1' step='0.1' type='number' value={martingale} onChange={event => setMartingale(event.target.value)} disabled={isScanning} /></label>
-                    <label><span>Take profit</span><input min='0.01' step='0.01' type='number' value={takeProfit} onChange={event => setTakeProfit(event.target.value)} disabled={isScanning} /></label>
-                    <label><span>Stop loss</span><input min='0.01' step='0.01' type='number' value={stopLoss} onChange={event => setStopLoss(event.target.value)} disabled={isScanning} /></label>
-                </div>
-
-                <div className='scanner-page__panel'>
-                    <div className='scanner-page__panel-header'>
-                        <span>MARKETS</span>
-                        <strong>{progress ? `${progress.index + 1}/${progress.total}` : 'Waiting for scan data.'}</strong>
+                <header className='scanner-page__header'>
+                    <div>
+                        <p className='scanner-page__eyebrow'>BALKTRADERS</p>
+                        <h1>Market Scanner</h1>
+                        <p className='scanner-page__description'>Compare synthetic markets and find a setup to review.</p>
                     </div>
-                    <div className='scanner-page__log' role='log' aria-live='polite'>
-                        <p><b>[INFO]</b> Authenticating AI market matrix…</p>
-                        <p><b>[OK]</b> Synthetic stream linked</p>
-                        <p><b>[INFO]</b> Scanning volatility clusters…</p>
-                        <p><b>[WARNING]</b> Signal pressure is recalculating</p>
-                        <p><b>[INFO]</b> Checking last digit sequence…</p>
-                        {progress && <p><b>[SCAN]</b> {progress.symbol} is being evaluated</p>}
+                    <p className={`scanner-page__connection${connectionStatus === CONNECTION_STATUS.OPENED ? ' is-connected' : ''}`}>
+                        <span />
+                        {connectionStatus === CONNECTION_STATUS.OPENED ? 'Live data connected' : 'Connecting to live data'}
+                    </p>
+                </header>
+
+                <section className='scanner-page__card' aria-labelledby='scanner-settings-heading'>
+                    <div className='scanner-page__section-heading'>
+                        <h2 id='scanner-settings-heading'>Choose a strategy</h2>
+                        <p>Scan recent market history for the strongest observed signal.</p>
                     </div>
-                </div>
+                    <div className='scanner-page__controls'>
+                        <label>
+                            <span>Contract type</span>
+                            <select value={scanMode} onChange={event => setScanMode(event.target.value as ScanMode)} disabled={isScanning}>
+                                <option value='overunder'>Over / Under</option>
+                                <option value='evenodd'>Even / Odd</option>
+                                <option value='risefall'>Rise / Fall</option>
+                                <option value='matchesdiffers'>Matches / Differs</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Stake</span>
+                            <input min='0.35' step='0.01' type='number' value={stake} onChange={event => setStake(event.target.value)} disabled={isScanning} />
+                        </label>
+                    </div>
+                    <details className='scanner-page__advanced'>
+                        <summary>Bot settings</summary>
+                        <div className='scanner-page__advanced-fields'>
+                            <label><span>Martingale</span><input min='1' step='0.1' type='number' value={martingale} onChange={event => setMartingale(event.target.value)} disabled={isScanning} /></label>
+                            <label><span>Take profit</span><input min='0.01' step='0.01' type='number' value={takeProfit} onChange={event => setTakeProfit(event.target.value)} disabled={isScanning} /></label>
+                            <label><span>Stop loss</span><input min='0.01' step='0.01' type='number' value={stopLoss} onChange={event => setStopLoss(event.target.value)} disabled={isScanning} /></label>
+                        </div>
+                    </details>
+                    <button
+                        className='scanner-page__scan-button'
+                        disabled={!isScanning && connectionStatus !== CONNECTION_STATUS.OPENED}
+                        onClick={() => void handleScan()}
+                        type='button'
+                    >
+                        {isScanning ? 'Stop scan' : `Scan markets · ${strategyLabel}`}
+                    </button>
+                    <div className={`scanner-page__status${isScanning ? ' is-scanning' : ''}`} role='status' aria-live='polite'>
+                        <div className='scanner-page__status-heading'>
+                            <strong>{isScanning ? 'Scanning markets' : output ? 'Scan complete' : 'Ready to scan'}</strong>
+                            {isScanning && progress && <span>{Math.min(progress.index + 1, progress.total)} of {progress.total}</span>}
+                        </div>
+                        <p>{status}</p>
+                        {isScanning && progress && (
+                            <div
+                                className='scanner-page__progress'
+                                role='progressbar'
+                                aria-label='Market scan progress'
+                                aria-valuemin={0}
+                                aria-valuemax={progress.total}
+                                aria-valuenow={progress.index + 1}
+                            >
+                                <span style={{ width: `${((progress.index + 1) / progress.total) * 100}%` }} />
+                            </div>
+                        )}
+                    </div>
+                </section>
 
                 {output && (
-                    <>
+                    <section className='scanner-page__card scanner-page__results' aria-labelledby='scanner-results-heading'>
+                        <div className='scanner-page__section-heading'>
+                            <h2 id='scanner-results-heading'>Recommended setup</h2>
+                            <p>Based on the scan of {output.all.length} available markets and 3,000 recent ticks.</p>
+                        </div>
                         <div className='scanner-page__result'>
-                            <div><span>SELECTED MARKET</span><strong>{(selectedResult ?? output.best).name}</strong></div>
-                            <div><span>SIGNAL</span><strong>{(selectedResult ?? output.best).tradeType}</strong></div>
-                            <div><span>WIN RATE</span><strong>{(selectedResult ?? output.best).percentage}</strong></div>
-                            <div><span>ENTRY DIGIT</span><strong>{(selectedResult ?? output.best).entryPoint ?? '—'}</strong></div>
+                            <div><span>Market</span><strong>{(selectedResult ?? output.best).name}</strong></div>
+                            <div><span>Signal</span><strong>{(selectedResult ?? output.best).tradeType}</strong></div>
+                            <div><span>Observed rate</span><strong>{(selectedResult ?? output.best).percentage}</strong></div>
+                            <div><span>Entry digit</span><strong>{(selectedResult ?? output.best).entryPoint ?? '—'}</strong></div>
                         </div>
-                        <div className='scanner-page__market-list'>
-                            <div className='scanner-page__market-list-header'>
-                                <span>ALL MARKETS EVALUATED</span>
-                                <strong>{output.all.length} AVAILABLE</strong>
+                        <details className='scanner-page__market-list'>
+                            <summary>Compare all {output.all.length} markets</summary>
+                            <div className='scanner-page__market-list-content'>
+                                <div className='scanner-page__market-list-header'>
+                                    <span>Market</span>
+                                    <span>Signal</span>
+                                    <span>Observed rate</span>
+                                    <span>Relative edge</span>
+                                </div>
+                                {output.all.map((result, index) => (
+                                    <button
+                                        aria-pressed={result.symbol === (selectedResult ?? output.best).symbol}
+                                        className={`scanner-page__market-row${result.symbol === (selectedResult ?? output.best).symbol ? ' scanner-page__market-row--selected' : ''}`}
+                                        key={result.symbol}
+                                        onClick={() => setSelectedResult(result)}
+                                        type='button'
+                                    >
+                                        <span className='scanner-page__market-rank'>#{index + 1}</span>
+                                        <span className='scanner-page__market-name'>{result.name}</span>
+                                        <span className='scanner-page__market-signal'>{result.tradeType}</span>
+                                        <span className='scanner-page__market-rate'>{result.percentage}</span>
+                                        <span className='scanner-page__market-score'>{(result.score * 100).toFixed(1)}%</span>
+                                    </button>
+                                ))}
                             </div>
-                            {output.all.map(result => (
-                                <button
-                                    className={`scanner-page__market-row${result.symbol === (selectedResult ?? output.best).symbol ? ' scanner-page__market-row--selected' : ''}`}
-                                    key={result.symbol}
-                                    onClick={() => setSelectedResult(result)}
-                                    type='button'
-                                >
-                                    <span className='scanner-page__market-rank'>#{output.all.indexOf(result) + 1}</span>
-                                    <span className='scanner-page__market-name'>{result.name}</span>
-                                    <span className='scanner-page__market-signal'>{result.tradeType}</span>
-                                    <span className='scanner-page__market-rate'>{result.percentage}</span>
-                                    <span className='scanner-page__market-score'>EDGE {(result.score * 100).toFixed(1)}%</span>
-                                </button>
-                            ))}
+                        </details>
+                        <div className='scanner-page__bot-actions'>
+                            <button disabled={!output || isScanning} onClick={() => void handleLoadBot(false)} type='button'>Load bot</button>
+                            <button disabled={!output || isScanning} onClick={() => void handleLoadBot(true)} type='button'>Load &amp; run</button>
                         </div>
-                    </>
+                        <p className='scanner-page__disclaimer'>Historical signal strength is not a prediction of future results.</p>
+                    </section>
                 )}
-
-                <div className='scanner-page__status'>
-                    <b>{isScanning ? 'SCANNING' : 'STANDBY'}</b> {status}
-                </div>
-
-                <button
-                    className='scanner-page__scan-button'
-                    disabled={!isScanning && connectionStatus !== CONNECTION_STATUS.OPENED}
-                    onClick={() => void handleScan()}
-                    type='button'
-                >
-                    {isScanning ? 'STOP SCAN' : `SCAN FOR BEST MARKET — ${strategyLabel.toUpperCase()}`}
-                </button>
-                <div className='scanner-page__bot-actions'>
-                    <button disabled={!output || isScanning} onClick={() => void handleLoadBot(false)} type='button'>LOAD BOT</button>
-                    <button disabled={!output || isScanning} onClick={() => void handleLoadBot(true)} type='button'>LOAD &amp; RUN</button>
-                </div>
-
-                <p className='scanner-page__meta'>Stake {stake} · Analysis window 3,000 ticks</p>
             </div>
         </section>
     );
