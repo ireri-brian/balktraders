@@ -12,16 +12,17 @@ export const LogoMark = ({ height = 32 }: TLogoMarkProps) => {
     useEffect(() => subscribePreviewAppName(setPreviewAppName), []);
 
     const appName = previewAppName || getAppName();
-    const badgeLetter = appName.trim().charAt(0).toUpperCase() || 'A';
 
     return (
         <span className='app-header__logo-mark'>
-            <span
-                className='app-header__logo-badge'
-                style={{ height: `${height}px`, width: `${height}px` }}
-                aria-hidden='true'
-            >
-                {badgeLetter}
+            <span className='app-header__logo-img-wrapper' style={{ height: `${height}px`, width: `${height}px` }}>
+                <img
+                    className='app-header__logo-img'
+                    src='/balktraders-logo.png'
+                    alt={`${appName} logo`}
+                    height={height}
+                    width={height}
+                />
             </span>
             <span className='app-header__logo-copy'>
                 <span className='app-header__logo-text'>{appName}</span>

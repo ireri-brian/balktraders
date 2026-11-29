@@ -54,6 +54,9 @@ export const isProduction = () => {
 export const isLocal = () => /localhost(:\d+)?$/i.test(window.location.hostname);
 
 export const getCurrentRedirectUri = (): string => {
+    const configuredRedirectUri = process.env.NEXT_PUBLIC_DERIV_REDIRECT_URI?.trim();
+    if (configuredRedirectUri) return configuredRedirectUri;
+
     if (typeof window === 'undefined') return '';
     const { origin, pathname } = window.location;
     const sanitizedPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');

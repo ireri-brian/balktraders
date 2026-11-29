@@ -7,9 +7,13 @@ type TIndexNavigatorLoaderProps = {
 };
 
 const PROGRESS_DURATION_MS = 4000;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 const IndexNavigatorLoader = ({ isInitializing = true, isExiting = false }: TIndexNavigatorLoaderProps) => {
     const [progress, setProgress] = useState(0);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+        () => typeof window !== 'undefined' && window.matchMedia?.(REDUCED_MOTION_QUERY).matches
+    );
 
     useEffect(() => {
         const startedAt = performance.now();
@@ -21,6 +25,16 @@ const IndexNavigatorLoader = ({ isInitializing = true, isExiting = false }: TInd
         return () => window.clearInterval(timer);
     }, []);
 
+    useEffect(() => {
+        if (!window.matchMedia) return;
+
+        const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+        const updateMotionPreference = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+
+        mediaQuery.addEventListener?.('change', updateMotionPreference);
+        return () => mediaQuery.removeEventListener?.('change', updateMotionPreference);
+    }, []);
+
     const status = progress >= 100 ? 'WORKSPACE READY' : 'PREPARING YOUR WORKSPACE';
 
     return (
@@ -30,9 +44,25 @@ const IndexNavigatorLoader = ({ isInitializing = true, isExiting = false }: TInd
             aria-live='polite'
         >
             <section className='index-navigator-loader__card' aria-label='BALKTRADERS is loading'>
-                <span className='index-navigator-loader__badge' aria-hidden='true'>B</span>
-                <p className='index-navigator-loader__eyebrow'>BALKTRADERS</p>
-                <h1>Trade with confidence</h1>
+                {prefersReducedMotion ? (
+                    <img
+                        className='index-navigator-loader__animation'
+                        src='/balktraders-logo.png'
+                        alt='BALKTRADERS logo'
+                        width={640}
+                        height={360}
+                    />
+                ) : (
+                    <img
+                        className='index-navigator-loader__animation'
+                        src='/fingers.gif'
+                        alt=''
+                        width={640}
+                        height={360}
+                    />
+                )}
+                <h1>BALKTRADERS</h1>
+                <p className='index-navigator-loader__tagline'>Trade with confidence</p>
                 <p className='index-navigator-loader__description'>Preparing your trading workspace</p>
                 <div
                     className='index-navigator-loader__progress'

@@ -17,7 +17,7 @@ execution, and dashboard/tutorials.
 
 1. Log in to your Deriv account and go to the [API Token page](https://app.deriv.com/account/api-token) to create a token with the required scopes.
 2. Navigate to [App Registration](https://developers.deriv.com/dashboard/) and register a new application.
-3. Set the **Redirect URI** to the URL where you will host this app (e.g. `http://localhost:4003` for local development).
+3. Set the **Redirect URI** to the URL where you will host this app (e.g. `http://localhost:5000` for local development). It must match the value sent in the OAuth request.
 4. Copy the **App ID** shown after registration — you will need it in the next step.
 
 ## Step 2: Configure `.env`
@@ -36,6 +36,10 @@ NEXT_PUBLIC_DERIV_APP_ID=your_app_id_here
 NEXT_PUBLIC_DERIV_ENV=production
 NEXT_PUBLIC_DERIV_REFERRAL_LINK=your_referral_link_here
 
+# Optional: exact OAuth redirect URI registered with your Deriv app.
+# Leave blank to use the current browser origin and pathname.
+NEXT_PUBLIC_DERIV_REDIRECT_URI=
+
 # Optional: Google Drive integration (leave blank to disable).
 GD_CLIENT_ID=
 GD_APP_ID=
@@ -47,10 +51,14 @@ GD_API_KEY=
 | `NEXT_PUBLIC_DERIV_APP_ID` | Deriv app id issued for your registered app. Drives OAuth login/sign-up and WebSocket connections. Without it, Log in / Sign up stay disabled. |
 | `NEXT_PUBLIC_DERIV_ENV` | `production` for live Deriv endpoints; `preview` (or `staging`) for staging. Read by both the bot's URL resolver and `@deriv/core` for OAuth. |
 | `NEXT_PUBLIC_DERIV_REFERRAL_LINK` | Affiliate referral link — appended as `affiliate_token` / `utm_campaign` on OAuth (optional). |
+| `NEXT_PUBLIC_DERIV_REDIRECT_URI` | Exact OAuth callback URL registered with Deriv. If blank, uses the current page's origin and pathname (excluding query/hash). |
 | `GD_CLIENT_ID` / `GD_APP_ID` / `GD_API_KEY` | Google Drive integration credentials for saving/loading strategies (optional). |
 
 > These variables are injected at **build time** via Rsbuild's `source.define`
-> (see `rsbuild.config.ts`), so re-build after changing them.
+> (see `rsbuild.config.ts`), so re-build after changing them. Set
+> `NEXT_PUBLIC_DERIV_REDIRECT_URI` to the exact registered URL if your OAuth
+> callback should differ from the page URL; the same URI is used for login and
+> callback token exchange.
 
 ## Step 3: Local Development
 

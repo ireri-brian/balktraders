@@ -10,15 +10,14 @@ describe('LogoMark', () => {
 
     it('renders the resolved app name', () => {
         render(<LogoMark />);
+        expect(screen.getByRole('img', { name: 'BALKTRADERS logo' })).toHaveAttribute('src', '/balktraders-logo.png');
         expect(screen.getByText('BALKTRADERS')).toBeInTheDocument();
         expect(screen.getByText('Trade with confidence')).toBeInTheDocument();
-        expect(screen.getByText('B')).toBeInTheDocument();
     });
 
-    it('does not load a legacy logo image', () => {
+    it('uses the BALKTRADERS logo in preview builds', () => {
         process.env.NEXT_PUBLIC_APP_BUILD = 'true';
         render(<LogoMark />);
-        expect(screen.queryByRole('img')).not.toBeInTheDocument();
-        expect(screen.getByText('B')).toBeInTheDocument();
+        expect(screen.getByRole('img', { name: 'BALKTRADERS logo' })).toHaveAttribute('src', '/balktraders-logo.png');
     });
 });

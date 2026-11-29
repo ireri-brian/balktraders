@@ -56,17 +56,14 @@ export function buildLetterFaviconUri(appName: string = getAppName()): string {
 }
 
 /**
- * Uses the partner logo (public/logo.<png|jpg|jpeg|webp>, written by the BFF at deploy
- * time) as the favicon when present. Loads each candidate first so the favicon is only
- * swapped if a file actually exists; if none load, falls back to a letter-badge SVG built
- * from the app name (matching the header LogoMark) rather than leaving the deriv default.
+ * Uses the supplied BALKTRADERS logo first, then partner logo files when present. Loads
+ * each candidate first so the favicon is only swapped if a file exists; otherwise falls
+ * back to an SVG letter badge built from the resolved app name.
  */
 export function applyFaviconFromLogo(): void {
-    // The static preview build ships no public/logo.*, so there's nothing to probe — set
-    // the letter badge directly (avoiding pointless 404s). A later PREVIEW_BRANDING message
-    // overrides it with the App Builder logo, or clears back to the badge (use-preview-branding).
+    // Keep the asset-prefixed logo URL rendered by index.html in the static preview.
+    // A later PREVIEW_BRANDING message can still override it for App Builder sessions.
     if (isPreviewMode()) {
-        setFaviconHref(buildLetterFaviconUri(), 'image/svg+xml');
         return;
     }
 

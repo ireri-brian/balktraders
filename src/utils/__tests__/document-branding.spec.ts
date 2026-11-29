@@ -64,23 +64,24 @@ describe('applyFaviconFromLogo', () => {
         });
     });
 
-    it('sets the letter-badge favicon without probing in the preview build', () => {
+    it('preserves the logo favicon without probing in the preview build', () => {
         jest.isolateModules(() => {
             jest.doMock('../is-preview-mode', () => ({ isPreviewMode: () => true }));
             jest.doMock('../../../brand.config.json', () => ({
                 platform: { name: 'Quokka' },
                 colors: { primary: '#abcdef' },
             }));
+            const link = document.createElement('link');
+            link.rel = 'icon';
+            link.href = '/bot/preview/balktraders-logo.png';
+            document.head.appendChild(link);
             const { applyFaviconFromLogo } = require('../document-branding');
 
             applyFaviconFromLogo();
 
-            // The preview build ships no public/logo.*, so it must not probe files…
             expect(imageProbeCount).toBe(0);
-            // …but it must still show the letter badge rather than the deriv default.
-            const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-            expect(link?.href).toMatch(/^data:image\/svg\+xml;base64,/);
-            expect(atob(link!.href.replace('data:image/svg+xml;base64,', ''))).toContain('>Q</text>');
+            expect(link.getAttribute('href')).toBe('/bot/preview/balktraders-logo.png');
+            link.remove();
         });
     });
 

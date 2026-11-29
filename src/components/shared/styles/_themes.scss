@@ -38,15 +38,15 @@
     /* Brand colors - dynamically generated from brand.config.json */
     --brand-white: #ffffff;
     --brand-dark-grey: #0f172a;
-    --brand-red-coral: #7fa9d1; /* legacy compatibility */
-    --brand-orange: #d8a1a5; /* legacy compatibility */
+    --brand-red-coral: #d62828; /* legacy compatibility */
+    --brand-orange: #d9eaf7; /* legacy compatibility */
 
     /* Dynamic brand colors (set by brand configuration) */
-    --brand-primary: #7fa9d1;
-    --brand-secondary: #62768a;
-    --brand-tertiary: #d8a1a5;
+    --brand-primary: #d62828;
+    --brand-secondary: #7fa9d1;
+    --brand-tertiary: #d9eaf7;
     --brand-success: #648eaa;
-    --brand-danger: #d78e95;
+    --brand-danger: #b4232d;
     --brand-warning: #f59e0b;
     --brand-info: #7fa9d1;
     --brand-neutral: #6b7280;
@@ -255,15 +255,15 @@
         --purchase-section-2: #f8eaec;
         --purchase-disabled-main: #dce6ef;
         --purchase-disabled-section: #edf4fa;
-        --button-primary-default: #709cc4;
+        --button-primary-default: #d62828;
         --button-secondary-default: #52677b;
         --button-tertiary-default: transparent;
-        --button-primary-light-default: rgb(112 156 196 / 14%);
-        --button-primary-hover: #628db5;
+        --button-primary-light-default: rgb(214 40 40 / 12%);
+        --button-primary-hover: #b71c1c;
         --button-secondary-hover: rgb(82 103 123 / 8%);
-        --button-tertiary-hover: rgb(112 156 196 / 8%);
-        --button-primary-light-hover: rgb(112 156 196 / 22%);
-        --button-toggle-primary: #709cc4;
+        --button-tertiary-hover: rgb(127 169 209 / 12%);
+        --button-primary-light-hover: rgb(214 40 40 / 20%);
+        --button-toggle-primary: #7fa9d1;
         --button-toggle-secondary: #dce6ef;
         --button-toggle-alternate: #fff;
         --overlay-outside-dialog: rgb(28 45 62 / 58%);
@@ -284,13 +284,13 @@
         --border-normal-3: #c3d2df;
         --border-hover: #91a6b8;
         --border-hover-1: #62768a;
-        --border-active: #709cc4;
+        --border-active: #d62828;
         --border-disabled: #e4ebf1;
         --border-divider: #edf4fa;
         --fill-normal: #fff;
         --fill-normal-1: #edf4fa;
         --fill-hover: #91a6b8;
-        --fill-active: #709cc4;
+        --fill-active: #d62828;
         --fill-disabled: #e4ebf1;
         --status-default: #dce6ef;
         --status-adjustment: #62768a;
@@ -298,13 +298,13 @@
         --status-success: #5f8eab;
         --status-warning: #bd8a43;
         --status-warning-transparent: rgb(189 138 67 / 14%);
-        --status-transfer: #709cc4;
-        --status-info: #709cc4;
+        --status-transfer: #7fa9d1;
+        --status-info: #7fa9d1;
         --status-colored-background: #fff;
         --status-alert-background: rgb(189 138 67 / 14%);
         --transparent-success: rgb(95 142 171 / 14%);
-        --transparent-info: rgb(112 156 196 / 14%);
-        --transparent-hint: rgb(112 156 196 / 8%);
+        --transparent-info: rgb(127 169 209 / 18%);
+        --transparent-hint: rgb(127 169 209 / 10%);
         --transparent-danger: rgb(202 126 135 / 14%);
         --transparent-correct-message: rgb(95 142 171 / 14%);
         --transparent-fake-message: rgb(202 126 135 / 14%);
@@ -312,9 +312,9 @@
         --gradient-danger: linear-gradient(to top, #fff, rgb(202 126 135 / 12%));
         --contract-gradient-danger: linear-gradient(to top, #fff 85%, rgb(202 126 135 / 12%));
         --gradient-right-edge: linear-gradient(to right, rgb(255 255 255 / 0%) -5%, #fff 71%);
-        --gradient-blue: linear-gradient(90deg, #709cc4 0%, #91b4d2 100%);
+        --gradient-blue: linear-gradient(90deg, #7fa9d1 0%, #a9c9e6 100%);
         --badge-white: #fff;
-        --badge-blue: #709cc4;
+        --badge-blue: #7fa9d1;
         --badge-violet: #8497b4;
         --badge-green: #5f8eab;
         --traders-hub-banner-border-color: #dce6ef;
