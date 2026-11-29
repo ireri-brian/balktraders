@@ -8,26 +8,23 @@ type TMainBodyProps = {
 };
 
 const MainBody: React.FC<TMainBodyProps> = ({ children }) => {
-    const current_theme = localStorage.getItem('theme') ?? 'light';
     const { ui } = useStore() ?? {
         ui: {
             setDevice: () => {},
+            setDarkMode: () => {},
         },
     };
-    const { setDevice } = ui;
+    const { setDevice, setDarkMode } = ui;
     const { isDesktop, isMobile, isTablet } = useDevice();
 
     useEffect(() => {
         const body = document.querySelector('body');
         if (!body) return;
-        if (current_theme === 'light') {
-            body.classList.remove('theme--dark');
-            body.classList.add('theme--light');
-        } else {
-            body.classList.remove('theme--light');
-            body.classList.add('theme--dark');
-        }
-    }, [current_theme]);
+        localStorage.setItem('theme', 'light');
+        body.classList.remove('theme--dark');
+        body.classList.add('theme--light');
+        setDarkMode(false);
+    }, [setDarkMode]);
 
     useEffect(() => {
         if (isMobile) {

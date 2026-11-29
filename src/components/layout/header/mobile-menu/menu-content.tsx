@@ -1,24 +1,20 @@
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
 import { useStore } from '@/hooks/useStore';
-import useThemeSwitcher from '@/hooks/useThemeSwitcher';
 import { LegacyChevronRight1pxIcon } from '@deriv/quill-icons/Legacy';
 import { MenuItem, Text, useDevice } from '@deriv-com/ui';
 import useMobileMenuConfig from './use-mobile-menu-config';
 
 type TMenuContentProps = {
-    enableThemeToggle?: boolean;
     onOpenSubmenu?: (submenu: string) => void;
     onLogout?: () => void;
 };
 
-const MenuContent = observer(({ enableThemeToggle = true, onOpenSubmenu, onLogout }: TMenuContentProps) => {
+const MenuContent = observer(({ onOpenSubmenu, onLogout }: TMenuContentProps) => {
     const { isDesktop } = useDevice();
     const { client } = useStore();
-    const { setTheme } = useThemeSwitcher();
     const textSize = isDesktop ? 'sm' : 'md';
-    // Pass enableThemeToggle to control theme toggle visibility
-    const { config } = useMobileMenuConfig(client, onLogout, enableThemeToggle);
+    const { config } = useMobileMenuConfig(client, onLogout);
 
     return (
         <div className='mobile-menu__content'>
@@ -26,13 +22,10 @@ const MenuContent = observer(({ enableThemeToggle = true, onOpenSubmenu, onLogou
                 {config.map((item, index) => {
                     const removeBorderBottom = item.find(({ removeBorderBottom }) => removeBorderBottom);
                     const isLastSection = index === config.length - 1;
-                    const isSocialSection = index === 0;
-
                     return (
                         <div
                             className={clsx('mobile-menu__content__items--padding', {
                                 'mobile-menu__content__items--bottom-border': !removeBorderBottom && !isLastSection,
-                                'mobile-menu__content__items--social': isSocialSection,
                             })}
                             data-testid='dt_menu_item'
                             key={index}
@@ -49,49 +42,10 @@ const MenuContent = observer(({ enableThemeToggle = true, onOpenSubmenu, onLogou
                                         submenu,
                                         target,
                                         isActive,
-                                        appearance,
-                                        theme,
                                         variant,
                                     },
                                     itemIndex
                                 ) => {
-                                    if (appearance) {
-                                        return (
-                                            <div className='mobile-menu__content__items__appearance' key={`${index}-${itemIndex}-${label}`}>
-                                                <div className='mobile-menu__content__items__appearance__title'>Appearance</div>
-                                                <div className='mobile-menu__content__items__appearance__options'>
-                                                    <button
-                                                        type='button'
-                                                        className={clsx('mobile-menu__content__items__appearance__card', {
-                                                            'mobile-menu__content__items__appearance__card--active': theme === 'light',
-                                                        })}
-                                                        onClick={() => setTheme('light')}
-                                                        aria-pressed={theme === 'light'}
-                                                    >
-                                                        <span className='mobile-menu__content__items__appearance__icon' aria-hidden='true'>☼</span>
-                                                        <span className='mobile-menu__content__items__appearance__copy'>
-                                                            <strong>Light</strong>
-                                                            <small>Bright surfaces, crisp contrast</small>
-                                                        </span>
-                                                    </button>
-                                                    <button
-                                                        type='button'
-                                                        className={clsx('mobile-menu__content__items__appearance__card mobile-menu__content__items__appearance__card--dark', {
-                                                            'mobile-menu__content__items__appearance__card--active': theme === 'dark',
-                                                        })}
-                                                        onClick={() => setTheme('dark')}
-                                                        aria-pressed={theme === 'dark'}
-                                                    >
-                                                        <span className='mobile-menu__content__items__appearance__icon' aria-hidden='true'>☾</span>
-                                                        <span className='mobile-menu__content__items__appearance__copy'>
-                                                            <strong>Dark</strong>
-                                                            <small>Easier on the eyes in low light</small>
-                                                        </span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        );
-                                    }
                                     const is_deriv_logo = label === 'Deriv.com';
                                     if (as === 'a') {
                                         return (
@@ -100,7 +54,6 @@ const MenuContent = observer(({ enableThemeToggle = true, onOpenSubmenu, onLogou
                                                 className={clsx('mobile-menu__content__items__item', {
                                                     'mobile-menu__content__items__icons': !is_deriv_logo,
                                                     'mobile-menu__content__items__item--active': isActive,
-                                                    'mobile-menu__content__items__item--social-card': isSocialSection,
                                                     'mobile-menu__content__items__item--logout': variant === 'logout',
                                                 })}
                                                 disableHover
@@ -125,7 +78,6 @@ const MenuContent = observer(({ enableThemeToggle = true, onOpenSubmenu, onLogou
                                             className={clsx('mobile-menu__content__items__item', {
                                                 'mobile-menu__content__items__icons': !is_deriv_logo,
                                                 'mobile-menu__content__items__item--active': isActive,
-                                                'mobile-menu__content__items__item--social-card': isSocialSection,
                                             })}
                                             disableHover
                                             key={`${index}-${itemIndex}-${label}`}

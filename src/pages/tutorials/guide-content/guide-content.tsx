@@ -8,7 +8,6 @@ import { removeKeyValue } from '@/utils/settings';
 import { LegacyPlay1pxIcon } from '@deriv/quill-icons/Legacy';
 import { Localize, localize } from '@deriv-com/translations';
 import { useDevice } from '@deriv-com/ui';
-import { SOCIAL_URLS } from '@/constants/social-links';
 /* [AI] - Analytics event tracking removed - see migrate-docs/MONITORING_PACKAGES.md for re-implementation guide */
 /* [/AI] */
 
@@ -29,7 +28,6 @@ type TGuideContent = {
 };
 
 const GuideContent = ({ guide_tab_content, video_tab_content, is_dialog_open }: TGuideContent) => {
-    const youtube_channel_url = SOCIAL_URLS.youtube;
     const { isDesktop } = useDevice();
     const { dashboard } = useStore();
     const {
@@ -145,14 +143,9 @@ const GuideContent = ({ guide_tab_content, video_tab_content, is_dialog_open }: 
                                 {video_tab_content?.slice(0, 1).map(({ src, id }) => {
                                     return (
                                         <div className='tutorials-wrap__group__cards' key={id}>
-                                            <a
-                                                href={youtube_channel_url}
-                                                target='_blank'
-                                                rel='noopener noreferrer'
+                                            <div
                                                 className='tutorials-wrap__placeholder'
-                                                style={{
-                                                    backgroundImage: `url(${src})`,
-                                                }}
+                                                style={{ backgroundImage: `url(${src})` }}
                                             >
                                                 <div className='tutorials-wrap__placeholder__button-group'>
                                                     <LegacyPlay1pxIcon
@@ -161,7 +154,7 @@ const GuideContent = ({ guide_tab_content, video_tab_content, is_dialog_open }: 
                                                         height='42px'
                                                     />
                                                 </div>
-                                            </a>
+                                            </div>
                                             <div className='tutorials-wrap__placeholder__description'>
                                                 <Text
                                                     align='left'
@@ -169,7 +162,7 @@ const GuideContent = ({ guide_tab_content, video_tab_content, is_dialog_open }: 
                                                     lineHeight='s'
                                                     size={isDesktop ? 's' : 'xs'}
                                                 >
-                                                    DBOTPULSE YouTube Channel
+                                                    Video guide
                                                 </Text>
                                             </div>
                                         </div>

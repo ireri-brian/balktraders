@@ -1,5 +1,5 @@
 {
-    "brand_name": "DBOTPULSE",
+    "brand_name": "BALKTRADERS",
     "brand_domain": "dbotpulse.site",
     "brand_hostname": {
         "staging": "staging.dbotpulse.site",
@@ -7,27 +7,27 @@
     },
     "domain_name": "dbotpulse.site",
     "colors": {
-        "primary": "#f7c53b",
-        "secondary": "#64748b",
-        "tertiary": "#8b5cf6",
-        "success": "#10b981",
-        "danger": "#ef4444",
+        "primary": "#7fa9d1",
+        "secondary": "#62768a",
+        "tertiary": "#d8a1a5",
+        "success": "#648eaa",
+        "danger": "#d78e95",
         "warning": "#f59e0b",
-        "info": "#0ea5e9",
+        "info": "#7fa9d1",
         "neutral": "#6b7280",
         "black": "#0f172a",
         "white": "#ffffff",
         "grey": {
-            "50": "#f8fafc",
-            "100": "#f1f5f9",
-            "200": "#e2e8f0",
-            "300": "#cbd5e1",
-            "400": "#94a3b8",
-            "500": "#64748b",
-            "600": "#475569",
-            "700": "#334155",
-            "800": "#1e293b",
-            "900": "#0f172a"
+            "50": "#f7fafc",
+            "100": "#edf3f8",
+            "200": "#dce6ef",
+            "300": "#c3d2df",
+            "400": "#91a6b8",
+            "500": "#62768a",
+            "600": "#4c6175",
+            "700": "#394e62",
+            "800": "#293c50",
+            "900": "#1c2d3e"
         }
     },
     "typography": {
@@ -79,10 +79,11 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "DBOTPULSE",
+        "name": "BALKTRADERS",
+        "tagline": "Trade with confidence",
         "footer": {
             "enable_language_settings": false,
-            "enable_theme_toggle": true
+            "enable_theme_toggle": false
         },
         "hostname": {
             "production": {

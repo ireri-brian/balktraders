@@ -1,4 +1,4 @@
-# DBOTPULSE
+# BALKTRADERS
 
 A self-hosted, visual trading-bot builder on the Deriv WebSocket API. Drag-and-drop
 strategy building with Blockly, an interactive SmartCharts chart, automated strategy

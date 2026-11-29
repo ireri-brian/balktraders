@@ -38,17 +38,17 @@
     /* Brand colors - dynamically generated from brand.config.json */
     --brand-white: #ffffff;
     --brand-dark-grey: #0f172a;
-    --brand-red-coral: #f7c53b; /* legacy compatibility */
-    --brand-orange: #8b5cf6; /* legacy compatibility */
+    --brand-red-coral: #7fa9d1; /* legacy compatibility */
+    --brand-orange: #d8a1a5; /* legacy compatibility */
 
     /* Dynamic brand colors (set by brand configuration) */
-    --brand-primary: #f7c53b;
-    --brand-secondary: #64748b;
-    --brand-tertiary: #8b5cf6;
-    --brand-success: #10b981;
-    --brand-danger: #ef4444;
+    --brand-primary: #7fa9d1;
+    --brand-secondary: #62768a;
+    --brand-tertiary: #d8a1a5;
+    --brand-success: #648eaa;
+    --brand-danger: #d78e95;
     --brand-warning: #f59e0b;
-    --brand-info: #0ea5e9;
+    --brand-info: #7fa9d1;
     --brand-neutral: #6b7280;
 
     /* Brand typography - dynamically generated from brand.config.json */
@@ -65,13 +65,8 @@
     --tw-border-opacity: 1;
 
     .theme--light {
-        // ─── DBOTPULSE Fusion Light Theme ────────────────────────────────
-        // Gold (premium) × Cyan-Blue (normal) = Warm ivory backgrounds,
-        // deep navy text, gold actions, cyan interactive accents.
-        // ─────────────────────────────────────────────────────────────────
-
-        // Brand overrides for light mode
-        --brand-secondary: #06b6d4;   // cyan replaces slate as the accent
+        // Light BALKTRADERS theme
+        --brand-secondary: #62768a;
 
         // General — ivory backgrounds with cool-blue section tint
         --general-main-1: #fefef9;
@@ -217,6 +212,116 @@
         // Header
         --header-background-mt5: #e0f9ff;
         --header-background-others: #{constants.$color-green-7};
+    }
+
+    body.theme--light {
+        --general-main-1: #f5f8fb;
+        --general-main-2: #fff;
+        --general-main-3: #1c2d3e;
+        --general-main-4: #f7fafc;
+        --general-section-1: #edf4fa;
+        --general-section-2: #f4f8fb;
+        --general-section-3: #e7f0f8;
+        --general-section-4: #dce6ef;
+        --general-section-5: #f8fafc;
+        --general-section-6: #fff;
+        --general-disabled: #e4ebf1;
+        --general-hover: #edf4fa;
+        --general-active: #dceaf5;
+        --text-general: #1c2d3e;
+        --text-primary: #426d93;
+        --text-less-prominent: #52677b;
+        --text-prominent: #1c2d3e;
+        --text-disabled: #8395a6;
+        --text-disabled-1: #a4b2bf;
+        --text-loss-danger: #c96e79;
+        --text-profit-success: #5f8eab;
+        --text-warning: #9a6b27;
+        --text-red: #c96e79;
+        --text-green: #5f8eab;
+        --text-blue: #709cc4;
+        --text-info-blue: #527fa7;
+        --text-info-blue-background: #e7f0f8;
+        --text-colored-background: #fff;
+        --icon-light-background: #52677b;
+        --icon-dark-background: #fff;
+        --icon-grey-background: #edf4fa;
+        --icon-black-plus: #1c2d3e;
+        --text-status-info-blue: #527fa7;
+        --text-hint: #52677b;
+        --purchase-main-1: #709cc4;
+        --purchase-section-1: #e7f0f8;
+        --purchase-main-2: #ca7e87;
+        --purchase-section-2: #f8eaec;
+        --purchase-disabled-main: #dce6ef;
+        --purchase-disabled-section: #edf4fa;
+        --button-primary-default: #709cc4;
+        --button-secondary-default: #52677b;
+        --button-tertiary-default: transparent;
+        --button-primary-light-default: rgb(112 156 196 / 14%);
+        --button-primary-hover: #628db5;
+        --button-secondary-hover: rgb(82 103 123 / 8%);
+        --button-tertiary-hover: rgb(112 156 196 / 8%);
+        --button-primary-light-hover: rgb(112 156 196 / 22%);
+        --button-toggle-primary: #709cc4;
+        --button-toggle-secondary: #dce6ef;
+        --button-toggle-alternate: #fff;
+        --overlay-outside-dialog: rgb(28 45 62 / 58%);
+        --overlay-inside-dialog: rgb(255 255 255 / 96%);
+        --shadow-menu: rgb(28 45 62 / 12%);
+        --shadow-menu-2: rgb(28 45 62 / 12%);
+        --shadow-drop: rgb(28 45 62 / 6%);
+        --shadow-box: rgb(28 45 62 / 20%);
+        --state-normal: #fff;
+        --state-hover: #edf4fa;
+        --state-active: #dceaf5;
+        --state-disabled: #e4ebf1;
+        --checkbox-disabled-grey: #a4b2bf;
+        --sidebar-tab: #91a6b8;
+        --border-normal: #dce6ef;
+        --border-normal-1: #dce6ef;
+        --border-normal-2: #dce6ef;
+        --border-normal-3: #c3d2df;
+        --border-hover: #91a6b8;
+        --border-hover-1: #62768a;
+        --border-active: #709cc4;
+        --border-disabled: #e4ebf1;
+        --border-divider: #edf4fa;
+        --fill-normal: #fff;
+        --fill-normal-1: #edf4fa;
+        --fill-hover: #91a6b8;
+        --fill-active: #709cc4;
+        --fill-disabled: #e4ebf1;
+        --status-default: #dce6ef;
+        --status-adjustment: #62768a;
+        --status-danger: #ca7e87;
+        --status-success: #5f8eab;
+        --status-warning: #bd8a43;
+        --status-warning-transparent: rgb(189 138 67 / 14%);
+        --status-transfer: #709cc4;
+        --status-info: #709cc4;
+        --status-colored-background: #fff;
+        --status-alert-background: rgb(189 138 67 / 14%);
+        --transparent-success: rgb(95 142 171 / 14%);
+        --transparent-info: rgb(112 156 196 / 14%);
+        --transparent-hint: rgb(112 156 196 / 8%);
+        --transparent-danger: rgb(202 126 135 / 14%);
+        --transparent-correct-message: rgb(95 142 171 / 14%);
+        --transparent-fake-message: rgb(202 126 135 / 14%);
+        --gradient-success: linear-gradient(to top, #fff, rgb(95 142 171 / 12%));
+        --gradient-danger: linear-gradient(to top, #fff, rgb(202 126 135 / 12%));
+        --contract-gradient-danger: linear-gradient(to top, #fff 85%, rgb(202 126 135 / 12%));
+        --gradient-right-edge: linear-gradient(to right, rgb(255 255 255 / 0%) -5%, #fff 71%);
+        --gradient-blue: linear-gradient(90deg, #709cc4 0%, #91b4d2 100%);
+        --badge-white: #fff;
+        --badge-blue: #709cc4;
+        --badge-violet: #8497b4;
+        --badge-green: #5f8eab;
+        --traders-hub-banner-border-color: #dce6ef;
+        --demo-text-color-1: #edf4fa;
+        --demo-text-color-2: #fff;
+        --header-background-mt5: #edf4fa;
+        --header-background-others: #fff;
     }
 
     .theme--dark {

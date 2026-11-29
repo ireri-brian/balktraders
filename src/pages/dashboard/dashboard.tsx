@@ -16,13 +16,11 @@ type TMobileIconGuide = {
 };
 
 const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
-    const { load_modal, dashboard, client, google_drive } = useStore();
+    const { load_modal, dashboard, client } = useStore();
     const { dashboard_strategies } = load_modal;
-    const { is_google_drive_configured } = google_drive;
     const { active_tab, active_tour } = dashboard;
     const has_dashboard_strategies = !!dashboard_strategies?.length;
     const { isDesktop, isTablet } = useDevice();
-    void is_google_drive_configured;
 
     return (
         <React.Fragment>
@@ -41,18 +39,16 @@ const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
                                 'tab__dashboard__header--listed': isDesktop && has_dashboard_strategies,
                             })}
                         >
-                            {!has_dashboard_strategies && (
-                                <Text
-                                    className='title'
-                                    as='h2'
-                                    color='prominent'
-                                    size={isDesktop ? 'sm' : 's'}
-                                    lineHeight='xxl'
-                                    weight='bold'
-                                >
-                                    {localize('Build smarter bots without the complexity.')}
-                                </Text>
-                            )}
+                            <Text
+                                className='title'
+                                as='h2'
+                                color='prominent'
+                                size={isDesktop ? 'sm' : 's'}
+                                lineHeight='xxl'
+                                weight='bold'
+                            >
+                                {localize('Load or build your bot')}
+                            </Text>
                             <Text
                                 as='p'
                                 color='prominent'
@@ -60,7 +56,9 @@ const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
                                 size={isDesktop ? 's' : 'xxs'}
                                 className={classNames('subtitle', { 'subtitle__has-list': has_dashboard_strategies })}
                             >
-                                {localize('🚀 Aim for consistency, not perfection.')}
+                                {localize(
+                                    'Import a bot from your computer or Google Drive, build it from scratch, or start with a quick strategy.'
+                                )}
                             </Text>
                         </div>
                         <Cards has_dashboard_strategies={has_dashboard_strategies} is_mobile={!isDesktop} />

@@ -11,7 +11,6 @@ import { CONNECTION_STATUS } from '@/external/bot-skeleton/services/api/observab
 import { useApiBase } from '@/hooks/useApiBase';
 import useDevMode from '@/hooks/useDevMode';
 import { useStore } from '@/hooks/useStore';
-import useThemeSwitcher from '@/hooks/useThemeSwitcher';
 import { isPreviewMode } from '@/utils/is-preview-mode';
 import { ThemeProvider } from '@deriv-com/quill-ui';
 import { setSmartChartsPublicPath } from '@deriv-com/smartcharts-champion';
@@ -24,6 +23,7 @@ import Main from '../pages/main';
 import './app.scss';
 import 'react-toastify/dist/ReactToastify.css';
 import '../components/bot-notification/bot-notification.scss';
+import '../styles/trading-interface.scss';
 
 // App Builder live-preview branding listener. Mounted only in the preview deployment
 // (NEXT_PUBLIC_APP_BUILD === 'true'); the inline check is constant-folded by rsbuild so
@@ -39,7 +39,6 @@ const AppContent = observer(() => {
 
     const store = useStore();
     const { app, transactions, common, client } = store;
-    const { is_dark_mode_on } = useThemeSwitcher();
 
     const { recovered_transactions, recoverPendingContracts } = transactions;
     const is_subscribed_to_msg_listener = React.useRef(false);
@@ -196,7 +195,7 @@ const AppContent = observer(() => {
                 </Suspense>
             )}
             <AuthLoadingWrapper>
-                <ThemeProvider theme={is_dark_mode_on ? 'dark' : 'light'}>
+                <ThemeProvider theme='light'>
                     <BlocklyLoading />
                     <div className='bot-dashboard bot' data-testid='dt_bot_dashboard'>
                         <Audio />

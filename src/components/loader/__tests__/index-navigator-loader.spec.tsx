@@ -7,13 +7,13 @@ describe('IndexNavigatorLoader', () => {
         jest.restoreAllMocks();
     });
 
-    it('renders the live trading scene and six updating market cards', () => {
+    it('renders the BALKTRADERS loading experience', () => {
         const { container } = render(<IndexNavigatorLoader />);
 
-        expect(screen.getAllByText('DBOTPULSE')).toHaveLength(2);
-        expect(screen.getByText('POWERED BY DERIV')).toBeInTheDocument();
-        expect(container.querySelectorAll('.index-navigator-loader__market')).toHaveLength(6);
-        expect(container.querySelectorAll('.index-navigator-loader__candle')).toHaveLength(16);
+        expect(screen.getByText('BALKTRADERS')).toBeInTheDocument();
+        expect(screen.getByText('Trade with confidence')).toBeInTheDocument();
+        expect(screen.getByText('Deriv trading services')).toBeInTheDocument();
+        expect(container.querySelector('.index-navigator-loader__market')).not.toBeInTheDocument();
         expect(screen.getByRole('progressbar', { name: 'Loading trading workspace' })).toHaveAttribute(
             'aria-valuenow',
             '0'
@@ -27,15 +27,13 @@ describe('IndexNavigatorLoader', () => {
         expect(container.querySelector('.index-navigator-loader')).toHaveAttribute('aria-busy', 'false');
     });
 
-    it('updates market values and completes the loading sequence', () => {
+    it('updates progress and completes the loading sequence', () => {
         jest.useFakeTimers();
-        jest.spyOn(Math, 'random').mockReturnValue(1);
         render(<IndexNavigatorLoader />);
 
         act(() => {
             jest.advanceTimersByTime(1200);
         });
-        expect(screen.getByText('▲ 0.46%')).toBeInTheDocument();
         expect(screen.getByRole('progressbar', { name: 'Loading trading workspace' })).toHaveAttribute(
             'aria-valuenow',
             '30'
@@ -44,7 +42,7 @@ describe('IndexNavigatorLoader', () => {
         act(() => {
             jest.advanceTimersByTime(2800);
         });
-        expect(screen.getByText('ACCESS GRANTED')).toBeInTheDocument();
+        expect(screen.getByText('WORKSPACE READY')).toBeInTheDocument();
         expect(screen.getByRole('progressbar', { name: 'Loading trading workspace' })).toHaveAttribute(
             'aria-valuenow',
             '100'

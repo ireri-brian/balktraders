@@ -170,7 +170,16 @@ const AppHeader = observer(() => {
                     return (
                         <div className='auth-actions auth-actions--unconfigured'>
                             <span className='auth-actions__warning'>
-                                ⚠️&nbsp;
+                                <svg aria-hidden='true' viewBox='0 0 24 24'>
+                                    <path
+                                        d='M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2.1h16a1.4 1.4 0 0 0 1.2-2.1L12 3Z'
+                                        fill='none'
+                                        stroke='currentColor'
+                                        strokeWidth='1.8'
+                                        strokeLinejoin='round'
+                                    />
+                                    <path d='M12 9v5m0 3h.01' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' />
+                                </svg>
                                 <strong>App ID not set.</strong>&nbsp;
                                 Add&nbsp;<code>NEXT_PUBLIC_DERIV_APP_ID</code>&nbsp;to your Vercel environment variables,
                                 then redeploy.&nbsp;
@@ -193,7 +202,18 @@ const AppHeader = observer(() => {
                             onClick={() => setShowApiTokenModal(true)}
                             title='Connect using a Deriv API token'
                         >
-                            🔑&nbsp;<Localize i18n_default_text='API Token' />
+                            <svg aria-hidden='true' viewBox='0 0 24 24'>
+                                <circle cx='8' cy='15' r='5' fill='none' stroke='currentColor' strokeWidth='1.8' />
+                                <path
+                                    d='m11.5 11.5 9-9m-3 3 3 3m-6 0 3 3'
+                                    fill='none'
+                                    stroke='currentColor'
+                                    strokeWidth='1.8'
+                                    strokeLinecap='round'
+                                    strokeLinejoin='round'
+                                />
+                            </svg>
+                            <Localize i18n_default_text='API Token' />
                         </button>
                         <Button tertiary onClick={handleLogin}>
                             <Localize i18n_default_text='Log in' />

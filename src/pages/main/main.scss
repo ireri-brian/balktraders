@@ -1,7 +1,7 @@
 @use 'components/shared/styles/constants' as *;
 @use 'components/shared/styles/mixins' as *;
 
-/* ── DBOTPULSE tab theme ── */
+/* Tab theme */
 @property --n-angle {
     syntax: '<angle>';
     initial-value: 0deg;

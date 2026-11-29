@@ -923,7 +923,7 @@
     to { transform: rotate(360deg); }
 }
 
-// ─── DBOTPULSE widget theme ───────────────────────────────────────────────────
+// Widget theme
 .ai-scanner-trigger {
     background: linear-gradient(135deg, #20d4d4 0%, #d6b35a 100%);
     border-color: #20d4d4;
@@ -1186,7 +1186,7 @@
     box-shadow: 0 0 0.5rem rgb(34 211 238 / 45%);
 }
 
-/* Green DBOTPULSE theme for the floating AI launcher and scanner panel. */
+/* Floating assistant and scanner panel theme. */
 .ai-scanner-trigger {
     width: 5.25rem;
     height: 5.25rem;
@@ -1462,4 +1462,152 @@
     border-color: rgb(110 231 183 / 22%);
     border-top-color: #6ee7b7;
     box-shadow: 0 0 0.5rem rgb(52 211 153 / 35%);
+}
+
+.ai-scanner-trigger {
+    background: linear-gradient(145deg, #709cc4, #91b4d2);
+    border-color: #c1d5e6;
+    box-shadow: 0 0.5rem 1.5rem rgb(28 45 62 / 16%);
+    animation: ai-float 4s ease-in-out infinite;
+
+    span:not(.ai-scanner-trigger__wave) {
+        color: #fff;
+        text-shadow: none;
+    }
+
+    &:hover,
+    &--active {
+        border-color: #91b4d2;
+        box-shadow: 0 0.75rem 2rem rgb(28 45 62 / 18%);
+    }
+
+    &__wave,
+    &__wave:nth-child(1),
+    &__wave:nth-child(2),
+    &__wave:nth-child(3) {
+        border-color: rgb(255 255 255 / 62%);
+        box-shadow: 0 0 0.9rem rgb(112 156 196 / 18%);
+    }
+
+    &__wave:nth-child(1)::before,
+    &__wave:nth-child(2)::before {
+        background: #e7f0f8;
+        box-shadow: 0 0 0.8rem rgb(231 240 248 / 55%);
+    }
+
+    &__wave:nth-child(2),
+    &__wave:nth-child(3) {
+        border-color: rgb(112 156 196 / 60%);
+    }
+}
+
+.ai-scanner-modal {
+    background: #fff !important;
+    border-color: #dce6ef !important;
+    box-shadow: 0 1.5rem 4rem rgb(28 45 62 / 16%) !important;
+    color: #1c2d3e !important;
+    font-style: normal;
+
+    p,
+    span,
+    strong,
+    label,
+    div,
+    button {
+        color: #1c2d3e !important;
+        font-style: normal;
+    }
+
+    input,
+    select,
+    option {
+        background: #fff !important;
+        border-color: #dce6ef !important;
+        color: #1c2d3e !important;
+    }
+
+    .ai-scanner-modal__header {
+        background: #edf4fa !important;
+        border-bottom-color: #dce6ef !important;
+
+        h3 {
+            color: #1c2d3e !important;
+            -webkit-text-fill-color: #1c2d3e;
+            filter: none;
+            text-shadow: none;
+        }
+    }
+
+    .ai-scanner-modal__close,
+    .ai-scanner-modal__mode-bar,
+    .ai-scanner-modal__description,
+    .ai-scanner-modal__tabs,
+    .ai-scanner-modal__best-card,
+    .ai-scanner-modal__param input,
+    .ai-scanner-modal__ticks input,
+    .ai-scanner-modal__field span,
+    .ai-scanner-modal__status {
+        background: #f5f8fb !important;
+        border-color: #dce6ef !important;
+    }
+
+    .ai-scanner-modal__mode-btn,
+    .ai-scanner-modal__tab,
+    .ai-scanner-modal__btn {
+        background: #edf4fa !important;
+        border-color: #dce6ef !important;
+        color: #365d80 !important;
+    }
+
+    .ai-scanner-modal__mode-btn--active,
+    .ai-scanner-modal__tab--active,
+    .ai-scanner-modal__btn--scan,
+    .ai-scanner-modal__btn--success {
+        background: #709cc4 !important;
+        border-color: #709cc4 !important;
+        color: #fff !important;
+        box-shadow: none !important;
+    }
+
+    .ai-scanner-modal__field-value--ai,
+    .ai-scanner-modal__field-value--rate,
+    .ai-scanner-modal__field-value--prediction {
+        background: #e7f0f8 !important;
+        border-color: #d5e4f0 !important;
+        color: #365d80 !important;
+        text-shadow: none !important;
+    }
+
+    .ai-scanner-modal__section-label {
+        border-bottom-color: #dce6ef !important;
+        color: #426d93 !important;
+        text-shadow: none !important;
+    }
+
+    .ai-scanner-modal__progress {
+        background: #edf4fa !important;
+    }
+
+    .ai-scanner-modal__progress-bar {
+        background: linear-gradient(90deg, #709cc4, #91b4d2) !important;
+    }
+
+    .ai-scanner-modal__status--scanning,
+    .ai-scanner-modal__status--done {
+        background: #e7f0f8 !important;
+        border-color: #d5e4f0 !important;
+        color: #365d80 !important;
+    }
+
+    .ai-scanner-modal__status--error {
+        background: #f8eaec !important;
+        border-color: #e8c5c9 !important;
+        color: #9c4f59 !important;
+    }
+}
+
+.ai-scanner-spinner {
+    border-color: rgb(112 156 196 / 22%);
+    border-top-color: #709cc4;
+    box-shadow: 0 0 0.5rem rgb(112 156 196 / 25%);
 }

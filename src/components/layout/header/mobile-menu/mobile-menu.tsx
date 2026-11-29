@@ -39,10 +39,9 @@ const MobileMenu = ({ onLogout }: TMobileMenuProps) => {
 
     // Get mobile menu configuration from brand.config.json
     const enableLanguageSettings = brandConfig.platform.footer?.enable_language_settings ?? true;
-    const enableThemeToggle = brandConfig.platform.footer?.enable_theme_toggle ?? true;
 
     // Check if menu has any items to determine if mobile menu should be shown
-    const { hasMenuItems } = useMobileMenuConfig(client, onLogout, enableThemeToggle);
+    const { hasMenuItems } = useMobileMenuConfig(client, onLogout);
 
     const openDrawer = () => setIsDrawerOpen(true);
     const closeDrawer = () => {
@@ -116,7 +115,6 @@ const MobileMenu = ({ onLogout }: TMobileMenuProps) => {
                         </>
                     ) : (
                         <MenuContent
-                            enableThemeToggle={enableThemeToggle}
                             onOpenSubmenu={openSubmenu}
                             onLogout={() => {
                                 closeDrawer();

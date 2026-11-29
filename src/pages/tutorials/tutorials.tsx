@@ -9,11 +9,8 @@ import QuickStrategyGuides from './quick-strategy-content/quick-strategy-guides'
 import FAQContent from './faq-content';
 import GuideContent from './guide-content';
 import { LabelPairedSearchSmRegularIcon } from '@deriv/quill-icons/LabelPaired';
-import { SOCIAL_URLS } from '@/constants/social-links';
 
 const DERIV_AFFILIATE_URL = 'https://t.deriv.link?t=DGSGSFMT3L38';
-const CONTACT_WHATSAPP_URL = 'https://wa.me/+254115335502';
-const CONTACT_TELEGRAM_URL = SOCIAL_URLS.telegram;
 
 type TTutorialsTab = {
     handleTabChange: (active_number: number) => void;
@@ -48,7 +45,7 @@ const TutorialsTab = observer(({ handleTabChange }: TTutorialsTab) => {
         <div className='tutorials-page'>
             <header className='tutorials-page__sidebar'>
                 <div className='tutorials-page__heading'>
-                    <span className='tutorials-page__eyebrow'>DBOTPULSE LEARNING CENTER</span>
+                    <span className='tutorials-page__eyebrow'>BALKTRADERS LEARNING CENTER</span>
                     <h1>Learn at your own pace</h1>
                     <p>Explore tutorials, quick guides, answers, and affiliate information.</p>
                 </div>
@@ -134,22 +131,6 @@ const TutorialsTab = observer(({ handleTabChange }: TTutorialsTab) => {
                         <div className='affiliate-hub__actions'>
                             <a href={DERIV_AFFILIATE_URL} target='_blank' rel='noreferrer'>
                                 Explore Deriv’s affiliate programme <span aria-hidden='true'>↗</span>
-                            </a>
-                            <a
-                                className='affiliate-hub__contact'
-                                href={CONTACT_WHATSAPP_URL}
-                                target='_blank'
-                                rel='noreferrer'
-                            >
-                                Contact us
-                            </a>
-                            <a
-                                className='affiliate-hub__community'
-                                href={CONTACT_TELEGRAM_URL}
-                                target='_blank'
-                                rel='noreferrer'
-                            >
-                                Join the community
                             </a>
                         </div>
                     </section>

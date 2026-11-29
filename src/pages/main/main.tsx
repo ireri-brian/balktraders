@@ -95,7 +95,6 @@ const AppWrapper = observer(() => {
         'free_bots',
         'bulk_trader',
         'signal_zone',
-        'pulse_scanner',
         'scanner',
         'matches_hub',
         'chart',
@@ -475,27 +474,6 @@ const AppWrapper = observer(() => {
                                     <iframe
                                         src='https://indexnavigator.vercel.app/'
                                         title='MARKET ANALYZER'
-                                        allow='clipboard-read; clipboard-write'
-                                    />
-                                </div>
-                            </div>
-                            <div
-                                label={
-                                    <>
-                                        <LabelPairedMagnifyingGlassPlusCaptionRegularIcon
-                                            height='24px'
-                                            width='24px'
-                                            fill='var(--text-general)'
-                                        />
-                                        <Localize i18n_default_text='PULSE-SCANNER' />
-                                    </>
-                                }
-                                id='id-pulse-scanner'
-                            >
-                                <div className='external-tab-frame'>
-                                    <iframe
-                                        src='https://dbotpulsescanner.vercel.app'
-                                        title='PULSE-SCANNER'
                                         allow='clipboard-read; clipboard-write'
                                     />
                                 </div>

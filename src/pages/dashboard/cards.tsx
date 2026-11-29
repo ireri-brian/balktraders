@@ -9,12 +9,12 @@ import { DBOT_TABS } from '@/constants/bot-contents';
 import { useStore } from '@/hooks/useStore';
 import {
     DerivLightBotBuilderIcon,
+    DerivLightGoogleDriveIcon,
     DerivLightLocalDeviceIcon,
     DerivLightMyComputerIcon,
     DerivLightQuickStrategyIcon,
 } from '@deriv/quill-icons/Illustration';
 import { Localize } from '@deriv-com/translations';
-import { useDevice } from '@deriv-com/ui';
 /* [AI] - Analytics event tracking removed - see migrate-docs/MONITORING_PACKAGES.md for re-implementation guide */
 /* [/AI] */
 import DashboardBotList from './bot-list/dashboard-bot-list';
@@ -29,18 +29,19 @@ type TCardArray = {
     icon: React.ReactElement;
     content: React.ReactElement;
     callback: () => void;
+    isDisabled?: boolean;
 };
 
 const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => {
-    const { dashboard, load_modal, quick_strategy } = useStore();
+    const { dashboard, load_modal, quick_strategy, google_drive } = useStore();
     const { toggleLoadModal, setActiveTabIndex } = load_modal;
     const { setActiveTab } = dashboard;
     const { setFormVisibility } = quick_strategy;
-    const { isDesktop } = useDevice();
+    const { is_google_drive_configured } = google_drive;
 
-    const openFileLoader = () => {
+    const openFileLoader = (active_index: number) => {
         toggleLoadModal();
-        setActiveTabIndex(is_mobile ? 0 : 1);
+        setActiveTabIndex(active_index);
         setActiveTab(DBOT_TABS.BOT_BUILDER);
     };
 
@@ -52,17 +53,28 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
             ) : (
                 <DerivLightMyComputerIcon height='48px' width='48px' />
             ),
-            content: is_mobile ? <Localize i18n_default_text='Local' /> : <Localize i18n_default_text='My computer' />,
+            content: <Localize i18n_default_text='Local' />,
             callback: () => {
-                openFileLoader();
+                openFileLoader(is_mobile ? 0 : 1);
                 /* [AI] - Analytics event tracking removed - see migrate-docs/MONITORING_PACKAGES.md for re-implementation guide */
                 /* [/AI] */
             },
         },
         {
+            id: 'google-drive',
+            icon: <DerivLightGoogleDriveIcon height='48px' width='48px' />,
+            content: <Localize i18n_default_text='Google Drive' />,
+            callback: () => {
+                if (is_google_drive_configured) {
+                    openFileLoader(is_mobile ? 1 : 2);
+                }
+            },
+            isDisabled: !is_google_drive_configured,
+        },
+        {
             id: 'bot-builder',
             icon: <DerivLightBotBuilderIcon height='48px' width='48px' />,
-            content: <Localize i18n_default_text='Bot Builder' />,
+            content: <Localize i18n_default_text='Bot builder' />,
             callback: () => {
                 setActiveTab(DBOT_TABS.BOT_BUILDER);
                 /* [AI] - Analytics event tracking removed - see migrate-docs/MONITORING_PACKAGES.md for re-implementation guide */
@@ -72,7 +84,7 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
         {
             id: 'quick-strategy',
             icon: <DerivLightQuickStrategyIcon height='48px' width='48px' />,
-            content: <Localize i18n_default_text='Quick strategy' />,
+            content: <Localize i18n_default_text='AI Bot Generator' />,
             callback: () => {
                 setActiveTab(DBOT_TABS.BOT_BUILDER);
                 setFormVisibility(true);
@@ -82,55 +94,46 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
         },
     ];
 
-    return React.useMemo(
-        () => (
+    return (
+        <div
+            className={classNames('tab__dashboard__table', {
+                'tab__dashboard__table--minimized': has_dashboard_strategies && is_mobile,
+            })}
+        >
             <div
-                className={classNames('tab__dashboard__table', {
-                    'tab__dashboard__table--minimized': has_dashboard_strategies && is_mobile,
+                className={classNames('tab__dashboard__table__tiles', {
+                    'tab__dashboard__table__tiles--minimized': has_dashboard_strategies && is_mobile,
                 })}
+                id='tab__dashboard__table__tiles'
             >
-                <div
-                    className={classNames('tab__dashboard__table__tiles', {
-                        'tab__dashboard__table__tiles--minimized': has_dashboard_strategies && is_mobile,
-                    })}
-                    id='tab__dashboard__table__tiles'
-                >
-                    {actions.map(icons => {
-                        const { icon, content, callback, id } = icons;
-                        return (
-                            <div
-                                key={id}
-                                className={classNames('tab__dashboard__table__block', {
-                                    'tab__dashboard__table__block--minimized': has_dashboard_strategies && is_mobile,
-                                })}
-                            >
-                                <div
-                                    className={classNames('tab__dashboard__table__images', {
-                                        'tab__dashboard__table__images--minimized': has_dashboard_strategies,
-                                    })}
-                                    width='8rem'
-                                    height='8rem'
-                                    icon={icon}
-                                    id={id}
-                                    onClick={() => {
-                                        callback();
-                                    }}
-                                >
-                                    {icon}
-                                </div>
-                                <Text color='prominent' size={is_mobile ? 'xxs' : 'xs'}>
-                                    {content}
-                                </Text>
-                            </div>
-                        );
-                    })}
-
-                </div>
-                <DashboardBotList />
+                {actions.map(({ icon, content, callback, id, isDisabled }) => (
+                    <button
+                        key={id}
+                        type='button'
+                        className={classNames('tab__dashboard__table__block', {
+                            'tab__dashboard__table__block--minimized': has_dashboard_strategies && is_mobile,
+                        })}
+                        id={id}
+                        onClick={callback}
+                        disabled={isDisabled}
+                        title={isDisabled ? 'Google Drive is not configured' : undefined}
+                    >
+                        <span
+                            className={classNames('tab__dashboard__table__images', {
+                                'tab__dashboard__table__images--minimized': has_dashboard_strategies,
+                            })}
+                            aria-hidden='true'
+                        >
+                            {icon}
+                        </span>
+                        <Text color='prominent' size={is_mobile ? 'xxs' : 'xs'}>
+                            {content}
+                        </Text>
+                    </button>
+                ))}
             </div>
-        ),
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        [has_dashboard_strategies, isDesktop, is_mobile]
+            <DashboardBotList />
+        </div>
     );
 });
 
