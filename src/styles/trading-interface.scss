@@ -171,6 +171,10 @@ body .layout .main .main__tabs-wrapper .dc-tabs--main__tabs .dc-tabs__item + .dc
     margin-left: 0.75rem !important;
 }
 
+body .layout .main .main__tabs-wrapper .dc-tabs--main__tabs #id-bulk-trader {
+    display: none !important;
+}
+
 body .layout .main .main__tabs-wrapper .dc-tabs--main__tabs .dc-tabs__item:hover {
     background: #eaf3fb !important;
     border-color: var(--balk-blue) !important;

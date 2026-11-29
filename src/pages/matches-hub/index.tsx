@@ -494,16 +494,17 @@ const MatchesHub = () => {
             <div className='matches-hub__shell'>
                 <header className='matches-hub__header'>
                     <div>
-                        <p className='matches-hub__eyebrow'>PULSE</p>
-                        <h1>♛ Pulse</h1>
-                        <p className='matches-hub__connection'>
+                        <p className='matches-hub__eyebrow'>BALKTRADERS</p>
+                        <h1>Matches Hub</h1>
+                        <p className='matches-hub__description'>Live digit insights and simple trade controls.</p>
+                        <p className={`matches-hub__connection${connectionStatus === CONNECTION_STATUS.OPENED ? ' is-connected' : ''}`}>
                             <span className={connectionStatus === CONNECTION_STATUS.OPENED ? 'is-connected' : ''} />
-                            {connectionStatus === CONNECTION_STATUS.OPENED ? 'DERIV WEBSOCKET CONNECTED' : 'CONNECTING TO DERIV'}
+                            {connectionStatus === CONNECTION_STATUS.OPENED ? 'Live data connected' : 'Connecting to live data'}
                         </p>
                     </div>
                     <div className='matches-hub__digit-pills'>
-                        <div><span>TOP DIGIT · {totalTicks} TICKS</span><strong>{totalTicks ? recommendedDigit : '—'}</strong></div>
-                        <div><span>LIVE LAST DIGIT</span><strong>{liveDigit ?? '—'}</strong></div>
+                        <div><span>Most frequent · {totalTicks} ticks</span><strong>{totalTicks ? recommendedDigit : '—'}</strong></div>
+                        <div><span>Latest digit</span><strong>{liveDigit ?? '—'}</strong></div>
                     </div>
                 </header>
 
@@ -520,7 +521,7 @@ const MatchesHub = () => {
                             {Object.keys(MARKETS).map(name => <option key={name}>{name}</option>)}
                         </select>
                     </label>
-                    <label>Analysis ticks
+                    <label>History size
                         <input
                             disabled={isScanning}
                             min='10'
@@ -533,7 +534,7 @@ const MatchesHub = () => {
                             }}
                         />
                     </label>
-                    <div className='matches-hub__quote'><span>LIVE QUOTE</span><strong>{currentTick}</strong></div>
+                    <div className='matches-hub__quote'><span>Live quote</span><strong>{currentTick}</strong></div>
                 </div>
 
                 <div className='matches-hub__chart' aria-label='Live digit frequency chart'>
@@ -546,7 +547,7 @@ const MatchesHub = () => {
                                 : 8 + ((counts[digit] - minCount) / (maxCount - minCount)) * 77;
                         const isFrequent = index < 5;
                         return (
-                            <div className={`matches-hub__bar matches-hub__bar--${isFrequent ? 'green' : 'red'}`} key={digit}>
+                            <div className={`matches-hub__bar matches-hub__bar--${isFrequent ? 'frequent' : 'infrequent'}`} key={digit}>
                                 <span>{percentage.toFixed(1)}%</span>
                                 <div style={{ height: `${height}%` }} />
                                 <strong>{digit}</strong>
@@ -555,25 +556,14 @@ const MatchesHub = () => {
                     })}
                     <div className='matches-hub__chart-divider' aria-hidden='true' />
                     <div className='matches-hub__legend'>
-                        <span>● Five most frequent digits</span><span>● Five least frequent digits</span>
+                        <span>Most frequent</span><span>Least frequent</span>
                     </div>
-                </div>
-
-                <div className='matches-hub__direction'>
-                    <button disabled={isScanning} className={contractType === 'Matches' ? 'is-active' : ''} onClick={() => {
-                        setContractType('Matches');
-                        setScanResult(null);
-                    }} type='button'>Match selected digit</button>
-                    <button disabled={isScanning} className={contractType === 'Differs' ? 'is-active is-red' : 'is-red'} onClick={() => {
-                        setContractType('Differs');
-                        setScanResult(null);
-                    }} type='button'>Differ from selected digit</button>
                 </div>
 
                 <section className='matches-hub__trade-card'>
                     <div className='matches-hub__section-heading'>
-                        <h2>Digit trade dock</h2>
-                        <p>Review {market} tick history, then run your selection to place one trade.</p>
+                        <h2>Set up a trade</h2>
+                        <p>Choose how to select a digit, review the stake, then start when ready.</p>
                     </div>
                     <fieldset className='matches-hub__run-config' disabled={isAutoRunning || isScanning}>
                     <div className='matches-hub__segmented'>
@@ -609,30 +599,28 @@ const MatchesHub = () => {
                     </div>
                     <div className='matches-hub__scanner-panel'>
                         <div className='matches-hub__scanner-panel-header'>
-                            <span>MARKET SCANNER</span>
-                            <strong>{isScanning ? 'SCANNING' : scanResult ? 'RESULT READY' : 'STANDBY'}</strong>
+                            <span>Market scan</span>
+                            <strong>{isScanning ? `Scanning ${scanProgress}/50` : scanResult ? 'Results ready' : 'Ready when you are'}</strong>
                         </div>
-                        <div className='matches-hub__scanner-log' role='log' aria-live='polite'>
-                            <p><b>[CONNECTION]</b> {connectionStatus === CONNECTION_STATUS.OPENED ? 'Deriv WebSocket connected' : 'Waiting for Deriv WebSocket'}</p>
-                            <p><b>[MARKET]</b> {market} ({symbol})</p>
-                            <p><b>[CONTRACT]</b> {contractType} · {durationTicks} tick{durationTicks === '1' ? '' : 's'}</p>
-                            <p><b>[TARGET DIGITS]</b> {aiEnabled ? `Top ${candidateCount} ranked digits` : selectedDigits.length ? selectedDigits.join(', ') : 'Select digits before scanning'}</p>
-                            {(isScanning || scanResult) && (
-                                <>
-                                    <p><b>[SCAN]</b> {isScanning ? `Analyzing the latest 50 digits · ${scanProgress}/50 complete` : `Analyzed ${scanResult?.sampleSize ?? 0} recent digits`}</p>
-                                    <div
-                                        className='matches-hub__scan-progress'
-                                        role='progressbar'
-                                        aria-label='Recent digit analysis progress'
-                                        aria-valuemin={0}
-                                        aria-valuemax={50}
-                                        aria-valuenow={scanProgress}
-                                    >
-                                        <span style={{ width: `${(scanProgress / 50) * 100}%` }} />
-                                    </div>
-                                </>
-                            )}
-                        </div>
+                        <p className='matches-hub__scan-description' role='status' aria-live='polite'>
+                            {isScanning
+                                ? `Reviewing recent ${market} ticks.`
+                                : scanResult
+                                    ? `Analyzed ${scanResult.sampleSize} recent ticks from ${scanResult.market}.`
+                                    : `Scan ${market} to get a fresh digit selection.`}
+                        </p>
+                        {isScanning && (
+                            <div
+                                className='matches-hub__scan-progress'
+                                role='progressbar'
+                                aria-label='Recent digit analysis progress'
+                                aria-valuemin={0}
+                                aria-valuemax={50}
+                                aria-valuenow={scanProgress}
+                            >
+                                <span style={{ width: `${(scanProgress / 50) * 100}%` }} />
+                            </div>
+                        )}
                     </div>
                     <div className='matches-hub__ai-controls'>
                         {aiEnabled && (
@@ -649,7 +637,7 @@ const MatchesHub = () => {
                                 </select>
                             </label>
                         )}
-                        <p>{digitRanking.sampleSize} live ticks observed · recency-weighted frequency</p>
+                        <p>{digitRanking.sampleSize} live ticks available</p>
                         <button
                             className='matches-hub__scan-button'
                             disabled={isScanning || connectionStatus !== CONNECTION_STATUS.OPENED}
@@ -664,31 +652,26 @@ const MatchesHub = () => {
                     {scanResult && (
                         <section className='matches-hub__scan-result' aria-label='Selected market scan result'>
                             <div className='matches-hub__scan-result-header'>
-                                <span>SCAN RESULTS</span>
+                                <span>Scan results</span>
                                 <strong>{scanResult.market} · {scanResult.sampleSize} ticks</strong>
-                            </div>
-                            <div className='matches-hub__scan-result-summary'>
-                                <div><span>MARKET</span><strong>{scanResult.market}</strong></div>
-                                <div><span>CONTRACT</span><strong>{contractType}</strong></div>
-                                <div><span>SELECTED DIGITS</span><strong>{scanResult.picks.map(pick => pick.digit).join(', ')}</strong></div>
-                                <div><span>AVERAGE SCORE</span><strong>{scanResult.score.toFixed(2)}</strong></div>
                             </div>
                             <ol className='matches-hub__ranked-candidates' aria-label='Scanned selected digits'>
                                 {scanResult.picks.map((item, index) => (
                                     <li className='is-selected' key={item.digit}>
-                                        <span className='matches-hub__candidate-rank'>#{index + 1} SELECTED</span>
+                                        <span className='matches-hub__candidate-rank'>Pick {index + 1}</span>
                                         <strong>{item.digit}</strong>
-                                        <span>{item.percent.toFixed(1)}% overall · {item.recentPercent.toFixed(0)}% recent</span>
-                                        <small>score {item.score.toFixed(1)} · {item.strength} · gap {item.gap}</small>
+                                        <span>{item.percent.toFixed(1)}% observed</span>
                                     </li>
                                 ))}
                             </ol>
-                            <p className='matches-hub__ai-context'>The results are selected in AI digit ranking and ready to trade. Review them, then use the trade button when ready.</p>
+                            <p className='matches-hub__ai-context'>These digits are selected. Review your settings before starting the trade.</p>
                         </section>
                     )}
                     {aiEnabled ? (
-                        <div className='matches-hub__ai-panel'>
-                            <p className='matches-hub__ranked-label'>LIVE DIGIT RANKING · based on the selected market's incoming tick history</p>
+                        <details className='matches-hub__analysis'>
+                            <summary>View live digit analysis</summary>
+                            <div className='matches-hub__ai-panel'>
+                            <p className='matches-hub__ranked-label'>Based on the selected market's recent tick history</p>
                             <ol className='matches-hub__ranked-candidates' aria-label={`Top ${candidateCount} observed digit candidates`}>
                                 {digitRanking.signals.slice(0, 5).map(item => {
                                     const isSelected = scanResult
@@ -717,7 +700,8 @@ const MatchesHub = () => {
                                     Need at least 100 valid ticks before selecting ranked digits ({digitRanking.sampleSize}/100 observed).
                                 </p>
                             )}
-                        </div>
+                            </div>
+                        </details>
                     ) : (
                         <>
                             <div className='matches-hub__segmented'>
@@ -756,7 +740,7 @@ const MatchesHub = () => {
                         <label>Duration (ticks)<input min='1' max='5000' type='number' value={durationTicks} onChange={event => setDurationTicks(event.target.value)} /></label>
                     </div>
                     </fieldset>
-                    <p className='matches-hub__limit-note'>Each run places one trade for the selected digit and ends once it settles.</p>
+                    <p className='matches-hub__limit-note'>One trade runs at a time and stops after it settles.</p>
                     <p className='matches-hub__session-profit' aria-live='polite'>Session realized P/L: {sessionProfit.toFixed(2)} {currency}</p>
                     <button
                         className='matches-hub__trade-button'
