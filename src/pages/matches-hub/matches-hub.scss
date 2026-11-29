@@ -1,0 +1,375 @@
+.matches-hub {
+    box-sizing: border-box;
+    height: calc(100vh - 7rem);
+    max-height: calc(100vh - 7rem);
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 8rem;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background: linear-gradient(145deg, rgb(3 10 20 / 96%), rgb(4 30 49 / 94%)), url('../../assets/green-abstract-gradient-background.jpg') center / cover;
+    color: #dffcff;
+    font-family: 'Courier New', monospace;
+
+    &__shell { max-width: 78rem; margin: auto; }
+    &__header, &__toolbar, &__direction, &__inputs { display: flex; gap: 0.75rem; align-items: end; }
+    &__header { justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(103 232 249 / 35%); padding-bottom: 0.75rem; }
+    &__eyebrow { margin: 0 0 0.3rem; color: #6debb8; font-size: 0.78rem; letter-spacing: 0.16em; }
+    &__connection { display: flex; align-items: center; gap: 0.45rem; margin: 0.45rem 0 0; color: #f5bd59; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; }
+    &__connection span { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0.5rem currentColor; }
+    &__connection.is-connected span { background: #50e49b; color: #50e49b; }
+    h1 { margin: 0; color: #dffff8; font-size: clamp(1.5rem, 3.5vw, 2.4rem); text-shadow: 0 0 0.7rem rgb(53 229 140 / 42%); }
+    h2 { margin: 0; color: #54eaa5; font-size: 1.05rem; }
+    label { display: grid; gap: 0.3rem; color: #75e8c4; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; }
+    input, select { min-height: 2.55rem; border: 1px solid rgb(34 211 238 / 55%); border-radius: 0.2rem; background: #061827; color: #efffff; padding: 0.45rem; font: inherit; font-size: 0.95rem; }
+    button { font: inherit; cursor: pointer; }
+    &__toolbar { margin: 0.75rem 0; }
+    &__toolbar label:first-child { width: 13rem; }
+    &__toolbar label:nth-child(2) { width: 7rem; }
+    &__quote { display: grid; gap: 0.25rem; margin-inline-start: auto; color: #6debb8; font-size: 0.64rem; font-weight: 800; }
+    &__quote strong { color: #f2ffff; font-size: 1rem; }
+    &__digit-pills { display: flex; gap: 0.8rem; }
+    &__digit-pills div { display: grid; justify-items: center; gap: 0.35rem; color: #6debb8; font-size: 0.66rem; font-weight: 800; text-align: center; }
+    &__digit-pills strong { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 0.55rem; background: linear-gradient(145deg, #153f91, #071c54); color: white; font-size: 1.7rem; box-shadow: 0 0 1rem rgb(65 137 255 / 35%); }
+    &__chart { display: flex; position: relative; align-items: end; height: 20rem; gap: 0.12rem; padding: 1rem 0.5rem 2.2rem; border: 1px solid rgb(34 211 238 / 28%); background: repeating-linear-gradient(to top, rgb(10 42 98 / 10%) 0, rgb(10 42 98 / 10%) 1px, transparent 1px, transparent 20%), rgb(241 250 255 / 95%); color: #0a2a62; }
+    &__bar { display: flex; position: relative; flex: 1; height: 100%; flex-direction: column; align-items: center; justify-content: end; border-right: 1px solid #d8e0e8; font-size: 0.8rem; }
+    &__bar > div { width: 100%; background: linear-gradient(#37d878, #075c2e); transition: height 220ms ease; }
+    &__bar--red > div { background: linear-gradient(#fa6267, #ae1019); }
+    &__bar strong { position: absolute; bottom: 0.1rem; color: white; font-size: 1rem; }
+    &__bar > span { position: absolute; top: 0; font-size: 0.78rem; font-weight: 800; }
+    &__chart-divider { position: absolute; top: 0; bottom: 2.2rem; left: 50%; width: 0.28rem; transform: translateX(-50%); background: #173e87; box-shadow: 0 0 0.2rem rgb(23 62 135 / 45%); }
+    &__legend { position: absolute; bottom: 0.3rem; left: 0; width: 100%; display: flex; justify-content: center; gap: 1rem; font-size: 0.64rem; }
+    &__legend span:first-child { color: #078335; } &__legend span:last-child { color: #b11219; }
+    &__direction { margin: 0.5rem 0; align-items: stretch; }
+    &__direction button, &__segmented button { flex: 1; min-height: 2.7rem; border: 0; border-radius: 0.35rem; background: #176a43; color: white; font-size: 0.86rem; font-weight: 800; }
+    &__direction button.is-red, &__segmented button.is-red { background: #a8161c; }
+    &__trade-card, &__contracts { margin-top: 0.7rem; border: 1px solid rgb(34 211 238 / 30%); border-radius: 0.35rem; background: rgb(238 249 255 / 94%); color: #15315d; padding: 0.65rem; }
+    &__trade-card h2, &__contracts h2 { color: #176a43; }
+    &__trade-card label, &__contracts label { color: #173761; }
+    &__section-heading p, &__contracts > p { margin: 0.3rem 0 0.65rem; color: #334b69; font-size: 0.78rem; }
+    &__contracts h2 { font-size: 1.4rem; }
+    &__contracts > p { font-size: 1rem; }
+    &__segmented { display: flex; margin: 0.4rem 0; border: 1px solid #aec9e0; border-radius: 0.35rem; overflow: hidden; }
+    &__segmented button { border-radius: 0; background: transparent; color: #173761; } &__segmented button.is-active { background: #16804b; color: white; }
+    &__selection-mode { margin-top: 0.55rem; }
+    &__selection-mode > span { display: block; margin-bottom: 0.2rem; color: #75e8c4; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+    &__selection-mode .matches-hub__segmented { max-width: 34rem; margin-top: 0; }
+    &__ai-panel { margin: 0.55rem 0; padding: 0.65rem; border: 1px solid rgb(16 185 129 / 35%); border-radius: 0.4rem; background: rgb(2 24 23 / 62%); }
+    &__ai-controls { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; }
+    &__ai-controls label { width: min(12rem, 45%); }
+    &__ai-controls p { margin: 0 0 0.3rem; color: #b8e6d5; font-size: 0.72rem; text-align: end; }
+    &__ranked-candidates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; margin: 0.65rem 0 0; padding: 0; list-style: none; }
+    &__ranked-candidates li { display: grid; justify-items: center; gap: 0.15rem; min-width: 0; padding: 0.45rem 0.2rem; border: 1px solid rgb(148 163 184 / 35%); border-radius: 0.35rem; background: rgb(15 23 42 / 56%); color: #cbd5e1; text-align: center; }
+    &__ranked-candidates li.is-selected { border-color: #34d399; background: linear-gradient(145deg, rgb(4 120 87 / 55%), rgb(6 78 59 / 72%)); color: #ecfdf5; box-shadow: 0 0 0.7rem rgb(52 211 153 / 14%); }
+    &__candidate-rank { color: #86efac; font-size: 0.62rem; font-weight: 800; }
+    &__ranked-candidates strong { color: #fff; font-size: 1.25rem; }
+    &__ranked-candidates li > span:nth-last-of-type(1), &__ranked-candidates small { font-size: 0.58rem; line-height: 1.25; }
+    &__ranked-candidates small { color: #b8e6d5; }
+    &__ai-controls { flex-wrap: wrap; }
+    &__scan-button { padding: 0.5rem 0.8rem; border: 1px solid #34d399; border-radius: 0.35rem; background: linear-gradient(145deg, rgb(4 120 87 / 70%), rgb(6 78 59 / 85%)); color: #ecfdf5; font-weight: 700; cursor: pointer; }
+    &__scan-button:disabled { opacity: 0.55; cursor: not-allowed; }
+    &__contracts-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+    &__reset-button { padding: 0.35rem 0.8rem; border: 1px solid #f87171; border-radius: 0.35rem; background: linear-gradient(145deg, rgb(185 28 28 / 75%), rgb(127 29 29 / 88%)); color: #fff1f2; font-weight: 700; cursor: pointer; }
+    &__reset-button:disabled { opacity: 0.45; cursor: not-allowed; }
+    &__scan-results { display: grid; gap: 0.35rem; margin: 0.65rem 0 0; padding: 0; list-style: none; }
+    &__scan-results button { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 0.6rem; width: 100%; padding: 0.4rem 0.6rem; border: 1px solid rgb(148 163 184 / 35%); border-radius: 0.35rem; background: rgb(15 23 42 / 56%); color: #cbd5e1; font-size: 0.75rem; text-align: start; cursor: pointer; }
+    &__scan-results li.is-selected button { border-color: #34d399; background: linear-gradient(145deg, rgb(4 120 87 / 55%), rgb(6 78 59 / 72%)); color: #ecfdf5; }
+    &__scan-results small { color: #b8e6d5; }
+    &__ai-context { margin: 0.55rem 0 0; color: #b8e6d5; font-size: 0.68rem; line-height: 1.45; }
+    &__ai-context--notice { color: #fcd34d; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
+    &__inputs {
+        display: grid;
+        grid-template-columns: minmax(8rem, 0.8fr) minmax(12rem, 1.2fr);
+        width: min(100%, 34rem);
+        gap: 0.75rem;
+        margin-top: 0.65rem;
+        padding: 0.75rem;
+        border: 1px solid rgb(110 231 183 / 24%);
+        border-radius: 0.65rem;
+        background: linear-gradient(135deg, rgb(6 45 37 / 76%), rgb(3 27 26 / 88%));
+    }
+    &__inputs label,
+    &__inputs label:first-child,
+    &__inputs label:last-child {
+        width: auto;
+        min-width: 0;
+        color: #a7f3d0;
+        font-size: 0.68rem;
+        letter-spacing: 0.035em;
+    }
+    &__inputs input {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 2.6rem;
+        border-color: rgb(110 231 183 / 38%);
+        border-radius: 0.4rem;
+        background: rgb(1 16 15 / 88%);
+        font-size: 0.92rem;
+        font-weight: 700;
+    }
+    &__run-config { min-width: 0; margin: 0; padding: 0; border: 0; }
+    &__limit-note, &__session-profit { margin: 0.4rem 0; color: #d1fae5; font-size: 0.72rem; line-height: 1.4; }
+    &__session-profit { font-size: 0.86rem; font-weight: 800; }
+    &__pick-label { margin: 0.65rem 0 0.35rem; color: #334b69; font-size: 0.78rem; font-weight: 700; text-align: center; }
+    &__digits { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; } &__digits button { width: 2.25rem; height: 2rem; border: 1px solid #bfd1e5; border-radius: 0.3rem; background: white; color: #194277; font-size: 0.95rem; font-weight: 800; } &__digits button.is-selected { background: #21aa65; color: white; }
+    &__trade-button { width: 100%; margin-top: 0.7rem; min-height: 2.7rem; border: 0; border-radius: 0.4rem; background: linear-gradient(90deg, #365777, #24633e); color: white; font-size: 0.9rem; font-weight: 800; text-align: left; padding: 0 0.7rem; } &__trade-button:disabled { opacity: 0.85; }
+    &__status { margin: 0.45rem 0 0; color: #334b69; font-size: 0.78rem; font-weight: 700; }
+    &__contract-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; } &__contract-columns div { display: grid; align-content: start; gap: 0.4rem; min-height: 4rem; padding: 0.85rem; border: 1px solid #c8d8e8; border-radius: 0.3rem; font-size: 1.1rem; line-height: 1.4; font-weight: 600; } &__contract-columns strong { font-size: 1.15rem; letter-spacing: 0.05em; }
+    @media (max-width: 600px) { height: calc(100vh - 6rem); max-height: calc(100vh - 6rem); &__header { align-items: flex-start; flex-direction: column; } &__digit-pills { align-self: flex-end; } &__toolbar { flex-wrap: wrap; } &__direction, &__contract-columns { flex-direction: column; grid-template-columns: 1fr; } &__chart { height: 16rem; } &__ai-controls { align-items: stretch; flex-direction: column; } &__ai-controls label { width: 100%; } &__ai-controls p { margin: 0; text-align: start; } &__ranked-candidates { grid-template-columns: repeat(2, minmax(0, 1fr)); } &__inputs { width: min(100%, 34rem); padding: 0.6rem; gap: 0.55rem; } }
+}
+
+.matches-hub {
+    background:
+        linear-gradient(145deg, rgb(2 22 20 / 84%), rgb(1 17 17 / 91%)),
+        url('../../assets/green-abstract-gradient-background.jpg') center / cover fixed;
+    color: #e6fff5;
+
+    &__header,
+    &__trade-card,
+    &__contracts {
+        border-color: rgb(110 231 183 / 38%);
+    }
+
+    input,
+    select {
+        border-color: rgb(110 231 183 / 52%);
+        background: #031713;
+        color: #ecfdf5;
+    }
+
+    &__digit-pills strong {
+        background: linear-gradient(145deg, #047857, #064e3b);
+        box-shadow: 0 0 1rem rgb(52 211 153 / 28%);
+    }
+
+    &__chart {
+        border-color: rgb(110 231 183 / 35%);
+        background:
+            repeating-linear-gradient(to top, rgb(4 120 87 / 8%) 0, rgb(4 120 87 / 8%) 1px, transparent 1px, transparent 20%),
+            rgb(240 253 248 / 96%);
+    }
+
+    &__chart-divider { background: #047857; box-shadow: 0 0 0.2rem rgb(4 120 87 / 45%); }
+
+    &__trade-card,
+    &__contracts {
+        border-color: rgb(110 231 183 / 38%);
+        background: rgb(235 250 242 / 96%);
+    }
+
+    &__selection-mode > span { color: #a7f3d0; }
+
+    &__ai-panel {
+        border-color: rgb(110 231 183 / 35%);
+        background: rgb(2 24 23 / 74%);
+    }
+
+    &__scanner-panel,
+    &__scan-result {
+        margin-top: 0.75rem;
+        border: 1px solid rgb(110 231 183 / 38%);
+        border-radius: 0.35rem;
+        background: linear-gradient(145deg, rgb(4 50 42 / 94%), rgb(2 24 23 / 96%));
+        color: #e6fff5;
+        box-shadow: inset 0 0 1.5rem rgb(0 0 0 / 20%);
+    }
+
+    &__scanner-panel-header,
+    &__scan-result-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.7rem 0.85rem;
+        border-bottom: 1px solid rgb(110 231 183 / 28%);
+        color: #a7f3d0;
+        font-size: 0.9rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+
+        strong { color: #ecfdf5; font-size: 0.9rem; text-align: end; }
+    }
+
+    &__scanner-log {
+        display: grid;
+        gap: 0.25rem;
+        padding: 0.75rem 0.85rem;
+        color: #d1fae5;
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.5;
+
+        p { margin: 0; overflow-wrap: anywhere; }
+        b { color: #6ee7b7; }
+    }
+
+    &__scan-progress {
+        height: 0.7rem;
+        margin: 0 0.75rem 0.8rem;
+        overflow: hidden;
+        border: 1px solid rgb(110 231 183 / 48%);
+        border-radius: 99rem;
+        background: rgb(1 16 15 / 88%);
+
+        span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #34d399, #a7f3d0);
+            box-shadow: 0 0 0.7rem rgb(52 211 153 / 45%);
+            transition: width 0.1s linear;
+        }
+    }
+
+    &__scan-result-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding: 0.85rem;
+
+        div { display: grid; align-content: start; gap: 0.2rem; min-width: 0; }
+        span { color: #a7f3d0; font-size: 0.78rem; font-weight: 800; }
+        strong { color: #f0fdf4; font-size: 0.95rem; font-weight: 900; overflow-wrap: anywhere; }
+    }
+
+    &__scan-result .matches-hub__ranked-candidates {
+        margin: 0 0.85rem;
+    }
+
+    &__scan-result .matches-hub__ai-context {
+        margin: 0.75rem 0.85rem 0.85rem;
+        color: #d1fae5;
+    }
+
+    &__ranked-label {
+        margin: 0.85rem 0 0;
+        color: #a7f3d0;
+        font-size: 0.85rem;
+        font-weight: 900;
+        line-height: 1.45;
+    }
+
+    &__ai-context {
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 650px) {
+        &__scan-result-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+}
+
+html body .matches-hub__header,
+html body .matches-hub__trade-card,
+html body .matches-hub__contracts {
+    background: linear-gradient(145deg, rgb(4 50 42 / 94%), rgb(2 24 23 / 96%));
+    color: #e6fff5;
+}
+
+html body .matches-hub__trade-card h2,
+html body .matches-hub__contracts h2,
+html body .matches-hub__trade-card label,
+html body .matches-hub__contracts label,
+html body .matches-hub__section-heading p,
+html body .matches-hub__contracts > p,
+html body .matches-hub__pick-label,
+html body .matches-hub__status {
+    color: #d1fae5;
+}
+
+html body .matches-hub__direction button,
+html body .matches-hub__segmented button.is-active,
+html body .matches-hub__trade-button {
+    background: linear-gradient(135deg, #047857, #10b981);
+    color: #ecfdf5;
+}
+
+html body .matches-hub__direction button.is-red,
+html body .matches-hub__segmented button.is-red {
+    background: linear-gradient(135deg, #991b1b, #dc2626);
+    color: #fff;
+}
+
+html body .matches-hub input,
+html body .matches-hub select,
+html body .matches-hub__direction button,
+html body .matches-hub__segmented button {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+html body .matches-hub__eyebrow {
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+html body .matches-hub {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+html body .matches-hub__connection,
+html body .matches-hub__toolbar label,
+html body .matches-hub__selection-mode > span,
+html body .matches-hub__ai-controls p,
+html body .matches-hub__ai-context,
+html body .matches-hub__status,
+html body .matches-hub__limit-note,
+html body .matches-hub__session-profit,
+html body .matches-hub__pick-label,
+html body .matches-hub__section-heading p,
+html body .matches-hub__contracts > p,
+html body .matches-hub__legend,
+html body .matches-hub__digit-pills div {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+html body .matches-hub__scanner-log,
+html body .matches-hub__scanner-panel-header,
+html body .matches-hub__scan-result-header,
+html body .matches-hub__scan-result-summary span,
+html body .matches-hub__scan-result-summary strong,
+html body .matches-hub__ranked-label {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+html body .matches-hub__ranked-candidates li > span,
+html body .matches-hub__ranked-candidates small,
+html body .matches-hub__candidate-rank,
+html body .matches-hub__scan-button,
+html body .matches-hub__reset-button,
+html body .matches-hub__trade-button {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+html body .matches-hub__ranked-candidates strong,
+html body .matches-hub__digit-pills strong,
+html body .matches-hub__quote strong {
+    font-weight: 900;
+}
+
+html body .matches-hub__bar > span,
+html body .matches-hub__legend,
+html body .matches-hub__quote,
+html body .matches-hub__scan-result-summary span {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+html body .matches-hub__ranked-candidates li > span,
+html body .matches-hub__ranked-candidates small {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.45;
+}

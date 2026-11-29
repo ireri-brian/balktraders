@@ -1,0 +1,1073 @@
+// ── Golden Apps Theme — Calculator / Analysis ─────────────────────────────────
+@use 'components/shared/styles/mixins' as *;
+
+
+// Palette (dark-mode defaults — overridden per-theme below)
+$gold:         #f7c53b;
+$gold-bright:  #ffd96a;
+$gold-dim:     rgba(247, 197, 59, 0.14);
+$gold-glow:    rgba(247, 197, 59, 0.45);
+$gold-border:  rgba(247, 197, 59, 0.28);
+$gold-border-h:rgba(247, 197, 59, 0.65);
+$dark-bg:      #07060100;
+$card-bg:      linear-gradient(155deg, #1c1600 0%, #120e03 45%, #0a0800 100%);
+$card-bg-inner:linear-gradient(160deg, #201900 0%, #140f04 50%, #0c0900 100%);
+$text-gold:    #f7c53b;
+$text-bright:  #fff8e6;
+$text-muted:   rgba(247, 220, 150, 0.55);
+$text-body:    rgba(230, 210, 160, 0.82);
+$win-green:    #10b981;
+$loss-red:     #ef4444;
+
+// Gold gradient shimmer for headings
+@mixin gold-text {
+    background: linear-gradient(90deg, $gold 0%, $gold-bright 50%, $gold 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+// Glowing card shell
+@mixin gold-card {
+    background: $card-bg;
+    border: 1px solid $gold-border;
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px rgba(247, 197, 59, 0.06),
+        0 0 30px rgba(247, 197, 59, 0.07),
+        0 4px 24px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(247, 197, 59, 0.025);
+
+    // gold top-edge shine
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, $gold 40%, $gold-bright 50%, $gold 60%, transparent);
+        opacity: 0.55;
+        border-radius: 14px 14px 0 0;
+    }
+}
+
+@keyframes live-pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(16, 185, 129, 0.45); }
+    70%  { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0   rgba(16, 185, 129, 0); }
+}
+
+@keyframes gold-pulse {
+    0%   { box-shadow: 0 0 0 0   rgba(247, 197, 59, 0.5); }
+    70%  { box-shadow: 0 0 0 6px rgba(247, 197, 59, 0); }
+    100% { box-shadow: 0 0 0 0   rgba(247, 197, 59, 0); }
+}
+
+// ── Main wrapper ──────────────────────────────────────────────────────────────
+
+.analysis {
+    padding: 2.4rem;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse 120% 80% at 50% 0%, rgb(28 20 0 / 88%) 0%, rgb(10 8 1 / 92%) 50%, rgb(4 3 0 / 96%) 100%),
+        url('../../assets/green-abstract-gradient-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    @include mobile-or-tablet-screen {
+        background-image:
+            radial-gradient(ellipse 120% 80% at 50% 0%, rgb(28 20 0 / 90%) 0%, rgb(10 8 1 / 94%) 50%, rgb(4 3 0 / 97%) 100%),
+            url('../../assets/green-abstract-gradient-background.jpg');
+        background-attachment: scroll;
+    }
+
+    // ── Page header ───────────────────────────────────────────────────────────
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2.4rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid $gold-border;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, $gold, transparent);
+            opacity: 0.6;
+        }
+
+    }
+
+    &__header-left { flex: 1; }
+
+    &__title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin: 0 0 0.6rem;
+        letter-spacing: 0.02em;
+        @include gold-text;
+    }
+
+    &__subtitle {
+        font-size: 1.35rem;
+        color: $text-muted;
+        margin: 0;
+        letter-spacing: 0.01em;
+    }
+
+    // Live status pill
+    &__live-status {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $win-green;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 20px;
+        padding: 0.4rem 1.2rem;
+        white-space: nowrap;
+        align-self: flex-start;
+        margin-top: 0.4rem;
+    }
+
+    // ── Tool card header (title + toggle) ─────────────────────────────────────
+
+    &__tool-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.8rem;
+    }
+
+    // ── Live / Manual mode toggle ─────────────────────────────────────────────
+
+    &__mode-toggle {
+        display: flex;
+        gap: 0.4rem;
+        flex-shrink: 0;
+        align-self: flex-start;
+        margin-top: 0.4rem;
+    }
+
+    &__mode-btn {
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        border: 1px solid $gold-border;
+        background: rgba(247, 197, 59, 0.05);
+        color: $text-muted;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.18s ease;
+
+        &:hover:not(:disabled) {
+            border-color: $gold-border-h;
+            color: $text-bright;
+            background: rgba(247, 197, 59, 0.1);
+        }
+
+        &--active {
+            background: $gold;
+            color: #0f0900;
+            border-color: $gold;
+            font-weight: 700;
+        }
+
+        &:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    }
+
+    // ── Pulsing dots ──────────────────────────────────────────────────────────
+
+    &__live-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: $text-muted;
+        flex-shrink: 0;
+
+        &--on {
+            background: $win-green;
+            animation: live-pulse 2s infinite;
+        }
+    }
+
+    &__live-badge {
+        display: inline-block;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        background: $win-green;
+        color: #fff;
+        border-radius: 4px;
+        padding: 0.1rem 0.5rem;
+        margin-left: 0.6rem;
+        vertical-align: middle;
+
+        &--inline { font-size: 0.85rem; }
+    }
+
+    // ── Primary tool tab bar (Digit / Tracker / Calc / Strategies) ────────────
+
+    &__tool-tabs {
+        display: flex;
+        gap: 0.6rem;
+        margin-bottom: 2.4rem;
+        flex-wrap: wrap;
+        padding: 0.5rem;
+        background: rgba(247, 197, 59, 0.04);
+        border: 1px solid $gold-border;
+        border-radius: 10px;
+    }
+
+    &__tool-tab {
+        padding: 0.8rem 1.8rem;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: $text-muted;
+        font-size: 1.3rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        letter-spacing: 0.01em;
+
+        &:hover {
+            color: $text-bright;
+            border-color: $gold-border;
+            background: rgba(247, 197, 59, 0.08);
+        }
+
+        &--active {
+            background: linear-gradient(135deg, #2a1f00 0%, #1c1400 100%);
+            color: $gold;
+            border-color: $gold-border-h;
+            font-weight: 700;
+            box-shadow:
+                0 0 12px rgba(247, 197, 59, 0.18),
+                inset 0 0 12px rgba(247, 197, 59, 0.06);
+        }
+    }
+
+    // ── Individual tool card ──────────────────────────────────────────────────
+
+    &__tool {
+        position: relative;
+        border-radius: 14px;
+        padding: 2.4rem;
+        overflow: hidden;
+        @include gold-card;
+    }
+
+    &__tool-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin: 0 0 0.6rem;
+        @include gold-text;
+    }
+
+    &__tool-desc {
+        font-size: 1.3rem;
+        color: $text-body;
+        margin: 0 0 2rem;
+        line-height: 1.7;
+    }
+
+    // ── Input row ─────────────────────────────────────────────────────────────
+
+    &__input-row {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.6rem;
+    }
+
+    &__input {
+        flex: 1;
+        min-width: 16rem;
+        padding: 0.9rem 1.2rem;
+        border-radius: 7px;
+        border: 1px solid $gold-border;
+        background: rgba(10, 8, 0, 0.7);
+        color: $text-bright;
+        font-size: 1.3rem;
+        outline: none;
+        transition: border-color 0.18s, box-shadow 0.18s;
+
+        &::placeholder { color: $text-muted; }
+
+        &:focus {
+            border-color: $gold;
+            box-shadow: 0 0 0 3px rgba(247, 197, 59, 0.12), 0 0 12px rgba(247, 197, 59, 0.08);
+        }
+
+        &--sm { min-width: 10rem; flex: 0 1 12rem; }
+    }
+
+    &__btn {
+        padding: 0.9rem 1.8rem;
+        border-radius: 7px;
+        border: none;
+        font-size: 1.3rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        background: $gold;
+        color: #0f0900;
+        white-space: nowrap;
+        letter-spacing: 0.01em;
+
+        &:hover { background: $gold-bright; box-shadow: 0 0 14px $gold-glow; }
+
+        &--secondary {
+            background: rgba(247, 197, 59, 0.08);
+            color: $text-muted;
+            border: 1px solid $gold-border;
+
+            &:hover { background: rgba(247, 197, 59, 0.16); color: $text-bright; box-shadow: none; }
+        }
+
+        &--win  { background: $win-green; color: #fff;
+            &:hover { background: #059669; } }
+        &--loss { background: $loss-red;  color: #fff;
+            &:hover { background: #dc2626; } }
+    }
+
+    &__count-label {
+        font-size: 1.2rem;
+        color: $text-muted;
+        margin: 0 0 1.4rem;
+    }
+
+    // ── Bar chart (digit frequency) ───────────────────────────────────────────
+
+    &__bar-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.8rem;
+        height: 16rem;
+        padding-top: 2rem;
+    }
+
+    &__bar-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        height: 100%;
+    }
+
+    &__bar-pct {
+        font-size: 1rem;
+        color: $text-muted;
+        margin-bottom: 0.4rem;
+    }
+
+    &__bar-wrap {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        background: rgba(247, 197, 59, 0.06);
+        border-radius: 4px 4px 0 0;
+        border: 1px solid rgba(247, 197, 59, 0.1);
+        border-bottom: none;
+    }
+
+    &__bar {
+        width: 100%;
+        background: linear-gradient(to top, #f7931a, $gold-bright);
+        border-radius: 4px 4px 0 0;
+        transition: height 0.35s ease;
+        min-height: 2px;
+        box-shadow: 0 -4px 12px rgba(247, 197, 59, 0.35);
+    }
+
+    &__bar-label {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: $text-bright;
+        margin-top: 0.4rem;
+    }
+
+    &__bar-count {
+        font-size: 1.1rem;
+        color: $text-muted;
+    }
+
+    // ── Win/Loss stats row ────────────────────────────────────────────────────
+
+    &__stats-row {
+        display: flex;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+    }
+
+    &__stat {
+        flex: 1;
+        min-width: 8rem;
+        background: rgba(247, 197, 59, 0.05);
+        border: 1px solid $gold-border;
+        border-radius: 10px;
+        padding: 1.2rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        transition: border-color 0.2s;
+
+        &:hover { border-color: $gold-border-h; }
+    }
+
+    &__stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: $text-bright;
+
+        &--win  { color: $win-green; }
+        &--loss { color: $loss-red; }
+    }
+
+    &__stat-label {
+        font-size: 1.1rem;
+        color: $text-muted;
+        text-align: center;
+    }
+
+    // ── Trade history ─────────────────────────────────────────────────────────
+
+    &__history-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: $gold;
+        margin: 0 0 0.8rem;
+    }
+
+    &__history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-height: 24rem;
+        overflow-y: auto;
+
+        &::-webkit-scrollbar { width: 4px; }
+        &::-webkit-scrollbar-track { background: rgba(247, 197, 59, 0.04); border-radius: 4px; }
+        &::-webkit-scrollbar-thumb { background: $gold-border; border-radius: 4px; }
+    }
+
+    &__history-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 0.8rem 1.2rem;
+        border-radius: 7px;
+        font-size: 1.3rem;
+        color: $text-body;
+
+        &--win  { background: rgba(16, 185, 129, 0.08); border-left: 3px solid $win-green; }
+        &--loss { background: rgba(239, 68,  68,  0.08); border-left: 3px solid $loss-red; }
+    }
+
+    &__history-badge {
+        font-size: 1.1rem;
+        font-weight: 700;
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+
+        .analysis__history-row--win  & { background: $win-green; color: #fff; }
+        .analysis__history-row--loss & { background: $loss-red;  color: #fff; }
+    }
+
+    &__history-symbol {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $text-muted;
+    }
+
+    &__history-profit {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-left: auto;
+    }
+
+    &__history-time {
+        font-size: 1.1rem;
+        color: $text-muted;
+    }
+
+    // ── Stake calculator ──────────────────────────────────────────────────────
+
+    &__calc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 1.4rem;
+        margin-bottom: 2rem;
+    }
+
+    &__label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        font-size: 1.3rem;
+        color: $text-body;
+        font-weight: 600;
+
+        .analysis__input { flex: unset; min-width: unset; }
+    }
+
+    &__calc-base {
+        font-size: 1.4rem;
+        color: $text-body;
+        margin: 0 0 1.4rem;
+
+        strong { color: $gold; }
+    }
+
+    &__steps { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    &__step-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        font-size: 1.3rem;
+        color: $text-body;
+    }
+
+    &__step-num {
+        min-width: 5rem;
+        font-weight: 700;
+        color: $text-bright;
+    }
+
+    &__step-bar-wrap {
+        flex: 1;
+        height: 0.8rem;
+        background: rgba(247, 197, 59, 0.08);
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(247, 197, 59, 0.1);
+    }
+
+    &__step-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #f7931a, $gold-bright);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+        box-shadow: 2px 0 8px rgba(247, 197, 59, 0.4);
+    }
+
+    &__step-val {
+        min-width: 6rem;
+        text-align: right;
+        font-weight: 800;
+        color: $gold;
+    }
+
+    &__step-warn {
+        font-size: 1.1rem;
+        color: $loss-red;
+        white-space: nowrap;
+    }
+
+    // ── Strategies — mini tab row ─────────────────────────────────────────────
+
+    &__strat-tabs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 2.4rem;
+        padding: 0.5rem;
+        background: rgba(247, 197, 59, 0.04);
+        border: 1px solid $gold-border;
+        border-radius: 8px;
+    }
+
+    &__strat-tab {
+        padding: 0.55rem 1.3rem;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: $text-muted;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        letter-spacing: 0.01em;
+
+        &:hover:not(&--active) {
+            color: $text-bright;
+            border-color: $gold-border;
+            background: rgba(247, 197, 59, 0.07);
+        }
+
+        &--active {
+            color: #0f0900 !important;
+            font-weight: 700;
+            border-color: transparent !important;
+            box-shadow: 0 0 10px rgba(247, 197, 59, 0.3);
+        }
+    }
+
+    // ── Strategies — content ──────────────────────────────────────────────────
+
+    &__strat-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    &__strat-hero {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.6rem;
+        padding: 1.6rem;
+        background: rgba(247, 197, 59, 0.04);
+        border: 1px solid $gold-border;
+        border-radius: 10px;
+    }
+
+    &__strat-badge {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 6.4rem;
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        margin-top: 0.2rem;
+        box-shadow: 0 0 14px rgba(0,0,0,0.4);
+    }
+
+    &__strat-risk {
+        font-size: 1.2rem;
+        color: $text-muted;
+        margin-bottom: 0.6rem;
+
+        strong { color: $gold; }
+    }
+
+    &__strat-intro {
+        font-size: 1.35rem;
+        line-height: 1.75;
+        color: $text-body;
+        margin: 0;
+    }
+
+    &__strat-tips {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__strat-tip {
+        position: relative;
+        background: rgba(10, 8, 0, 0.5);
+        border-radius: 8px;
+        border: 1px solid rgba(247, 197, 59, 0.14);
+        border-left: 3px solid $gold;
+        padding: 1.4rem 1.6rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            border-color: $gold-border-h;
+            border-left-color: $gold-bright;
+            box-shadow: 0 0 16px rgba(247, 197, 59, 0.08);
+        }
+    }
+
+    &__strat-tip-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: $gold;
+        margin-bottom: 0.7rem;
+    }
+
+    &__strat-tip-body {
+        font-size: 1.3rem;
+        line-height: 1.75;
+        color: $text-body;
+        margin: 0;
+    }
+
+    &__strat-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        background: rgba(247, 197, 59, 0.06);
+        border: 1px solid rgba(247, 197, 59, 0.22);
+        border-radius: 8px;
+        padding: 1.2rem 1.4rem;
+        font-size: 1.25rem;
+        color: $text-body;
+        line-height: 1.65;
+    }
+
+    &__strat-note-icon {
+        font-size: 1.4rem;
+        color: $gold;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+}
+
+/* =============================================================
+   ANALYSIS / CALCULATOR — FUSION LIGHT THEME
+   Ivory × Navy × Gold × Cyan
+   ============================================================= */
+body.theme--light {
+    .analysis {
+        // Page canvas: warm ivory → white → cool periwinkle
+        background: linear-gradient(145deg, #fffef2 0%, #fefefe 40%, #f0f4ff 100%);
+
+        // ── Header ──────────────────────────────────────────────
+        &__header {
+            border-bottom: 1px solid rgb(6 182 212 / 20%);
+
+            &::after {
+                background: linear-gradient(90deg, #06b6d4, transparent);
+            }
+        }
+
+        &__title {
+            background: linear-gradient(90deg, #b8860b 0%, #f7c53b 40%, #ffd96a 50%, #f7c53b 60%, #b8860b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gold-shimmer-anim 3s linear infinite;
+        }
+
+        &__subtitle { color: #4a5a8a; }
+
+        // ── Mode toggle ─────────────────────────────────────────
+        &__mode-btn {
+            border-color: rgb(6 182 212 / 25%);
+            background: rgb(6 182 212 / 4%);
+            color: #4a5a8a;
+
+            &:hover:not(:disabled) {
+                border-color: rgb(6 182 212 / 50%);
+                color: #1a2340;
+                background: rgb(6 182 212 / 8%);
+            }
+
+            &--active {
+                background: #f7c53b;
+                color: #0d1426;
+                border-color: #f7c53b;
+                font-weight: 700;
+            }
+        }
+
+        // ── Primary tool tab bar ────────────────────────────────
+        &__tool-tabs {
+            background: rgb(247 197 59 / 3%);
+            border: 1px solid rgb(247 197 59 / 20%);
+        }
+
+        &__tool-tab {
+            color: #4a5a8a;
+
+            &:hover {
+                color: #1a2340;
+                border-color: rgb(247 197 59 / 25%);
+                background: rgb(247 197 59 / 6%);
+            }
+
+            &--active {
+                background: linear-gradient(135deg, #fffef0 0%, #fff8d6 100%);
+                color: #7a5800;
+                border-color: rgb(247 197 59 / 55%);
+                box-shadow: 0 0 12px rgb(247 197 59 / 14%), inset 0 0 8px rgb(247 197 59 / 4%);
+            }
+        }
+
+        // ── Tool card (main content cards) ──────────────────────
+        &__tool {
+            background: linear-gradient(155deg, #fefef8 0%, #f8faff 50%, #f3f7ff 100%);
+            border: 1px solid rgb(247 197 59 / 25%);
+            box-shadow:
+                0 0 0 1px rgb(6 182 212 / 6%),
+                0 0 24px rgb(6 182 212 / 5%),
+                0 4px 24px rgb(30 45 90 / 8%),
+                inset 0 0 30px rgb(247 197 59 / 2%);
+
+            // Gold top-edge shine
+            &::before {
+                background: linear-gradient(90deg, transparent, #f7c53b 40%, #ffd96a 50%, #f7c53b 60%, transparent);
+                opacity: 0.35;
+            }
+        }
+
+        &__tool-title {
+            background: linear-gradient(90deg, #b8860b 0%, #f7c53b 40%, #ffd96a 50%, #f7c53b 60%, #b8860b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        &__tool-desc { color: #3d4f80; }
+
+        // ── Inputs ──────────────────────────────────────────────
+        &__input {
+            background: #fefef9;
+            border: 1px solid rgb(6 182 212 / 28%);
+            color: #1a2340;
+
+            &::placeholder { color: #8a9bbf; }
+
+            &:focus {
+                border-color: #06b6d4;
+                box-shadow: 0 0 0 3px rgb(6 182 212 / 12%), 0 0 10px rgb(6 182 212 / 6%);
+            }
+        }
+
+        // ── Buttons ─────────────────────────────────────────────
+        &__btn {
+            background: #f7c53b;
+            color: #0d1426;
+
+            &:hover { background: #ffd96a; box-shadow: 0 0 14px rgb(247 197 59 / 40%); }
+
+            &--secondary {
+                background: rgb(6 182 212 / 8%);
+                color: #3d4f80;
+                border: 1px solid rgb(6 182 212 / 25%);
+
+                &:hover { background: rgb(6 182 212 / 14%); color: #1a2340; box-shadow: none; }
+            }
+        }
+
+        &__count-label { color: #4a5a8a; }
+
+        // ── Bar chart ───────────────────────────────────────────
+        &__bar-wrap {
+            background: rgb(247 197 59 / 5%);
+            border: 1px solid rgb(247 197 59 / 10%);
+        }
+
+        &__bar-pct   { color: #6a7ba8; }
+        &__bar-label { color: #1a2340; }
+        &__bar-count { color: #6a7ba8; }
+
+        // ── Stats row ───────────────────────────────────────────
+        &__stats-row { /* inherits from tool card context */ }
+
+        &__stat {
+            background: rgb(247 197 59 / 4%);
+            border: 1px solid rgb(247 197 59 / 18%);
+
+            &:hover { border-color: rgb(247 197 59 / 45%); }
+        }
+
+        &__stat-value {
+            color: #0d1426;
+            &--win  { color: #10b981; }
+            &--loss { color: #ef4444; }
+        }
+
+        &__stat-label { color: #4a5a8a; }
+
+        // ── Trade history ────────────────────────────────────────
+        &__history-title { color: #f7c53b; }
+
+        &__history-list {
+            &::-webkit-scrollbar-track { background: rgb(6 182 212 / 4%); border-radius: 4px; }
+            &::-webkit-scrollbar-thumb { background: rgb(6 182 212 / 25%); border-radius: 4px; }
+        }
+
+        &__history-row {
+            color: #1a2340;
+
+            &--win  { background: rgb(16 185 129 / 7%);  border-left: 3px solid #10b981; }
+            &--loss { background: rgb(239 68  68  / 7%);  border-left: 3px solid #ef4444; }
+        }
+
+        &__history-symbol { color: #6a7ba8; }
+        &__history-time   { color: #8a9bbf; }
+
+        // ── Stake calculator ─────────────────────────────────────
+        &__label   { color: #3d4f80; }
+
+        &__calc-base {
+            color: #3d4f80;
+            strong { color: #f7c53b; }
+        }
+
+        &__step-row { color: #3d4f80; }
+        &__step-num { color: #1a2340; }
+
+        &__step-bar-wrap {
+            background: rgb(247 197 59 / 6%);
+            border: 1px solid rgb(247 197 59 / 10%);
+        }
+
+        &__step-val  { color: #f7c53b; }
+        &__step-warn { color: #ef4444; }
+
+        // ── Strategies ───────────────────────────────────────────
+        &__strat-tabs {
+            background: rgb(6 182 212 / 3%);
+            border: 1px solid rgb(6 182 212 / 18%);
+        }
+
+        &__strat-tab {
+            color: #4a5a8a;
+
+            &:hover:not(&--active) {
+                color: #1a2340;
+                border-color: rgb(6 182 212 / 25%);
+                background: rgb(6 182 212 / 6%);
+            }
+
+            &--active {
+                color: #0d1426 !important;
+            }
+        }
+
+        &__strat-hero {
+            background: rgb(247 197 59 / 3%);
+            border: 1px solid rgb(247 197 59 / 18%);
+        }
+
+        &__strat-risk {
+            color: #4a5a8a;
+            strong { color: #f7c53b; }
+        }
+
+        &__strat-intro { color: #3d4f80; }
+
+        &__strat-tip {
+            background: rgb(254 254 249 / 90%);
+            border: 1px solid rgb(6 182 212 / 15%);
+            border-left: 3px solid #f7c53b;
+
+            &:hover {
+                border-color: rgb(6 182 212 / 30%);
+                border-left-color: #ffd96a;
+                box-shadow: 0 0 14px rgb(247 197 59 / 6%);
+            }
+        }
+
+        &__strat-tip-title { color: #f7c53b; }
+        &__strat-tip-body  { color: #3d4f80; }
+
+        &__strat-note {
+            background: rgb(6 182 212 / 5%);
+            border: 1px solid rgb(6 182 212 / 20%);
+            color: #3d4f80;
+        }
+
+        // Note icon: cyan accent in light mode (gold in dark)
+        &__strat-note-icon { color: #06b6d4; }
+    }
+}
+
+/* =============================================================
+   ANALYSIS / CALCULATOR — DARK THEME (preserved)
+   ============================================================= */
+body.theme--dark {
+    .analysis {
+        background:
+            radial-gradient(ellipse 120% 80% at 50% 0%, rgb(28 20 0 / 88%) 0%, rgb(10 8 1 / 92%) 50%, rgb(4 3 0 / 96%) 100%),
+            url('../../assets/green-abstract-gradient-background.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+}
+
+@keyframes gold-shimmer-anim {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+}
+
+/* Deriv-Homes glass-water treatment, scoped to Calculator. */
+.analysis {
+    background:
+        linear-gradient(180deg, rgb(4 12 24 / 74%) 0%, rgb(4 10 20 / 84%) 55%, rgb(2 6 14 / 92%) 100%),
+        url('../../assets/green-abstract-gradient-background.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    color: #eef6ff;
+
+    @include mobile-or-tablet-screen {
+        background-image:
+            linear-gradient(180deg, rgb(4 12 24 / 78%) 0%, rgb(4 10 20 / 88%) 55%, rgb(2 6 14 / 94%) 100%),
+            url('../../assets/green-abstract-gradient-background.jpg') !important;
+    }
+
+    &__tool,
+    &__card,
+    &__section,
+    &__strat-content {
+        background: linear-gradient(145deg, rgb(255 255 255 / 84%), rgb(255 255 255 / 55%)) !important;
+        border-color: rgb(255 255 255 / 72%) !important;
+        box-shadow:
+            0 1.2rem 2.8rem rgb(5 53 91 / 20%),
+            0 0 1.2rem rgb(49 212 205 / 20%),
+            inset 0 1px rgb(255 255 255 / 72%) !important;
+        backdrop-filter: blur(18px);
+    }
+
+    &__title {
+        color: #f3fbff !important;
+        -webkit-text-fill-color: #f3fbff !important;
+        text-shadow: 0 2px 10px rgb(0 0 0 / 55%);
+    }
+
+    &__subtitle {
+        color: #d7ecf5 !important;
+        -webkit-text-fill-color: #d7ecf5 !important;
+        text-shadow: 0 1px 6px rgb(0 0 0 / 45%);
+    }
+
+    &__tool-title,
+    &__tool-desc,
+    &__section-title,
+    &__strat-title,
+    &__strat-note,
+    &__stat-label,
+    &__history-title {
+        color: #061c3d !important;
+        -webkit-text-fill-color: #061c3d !important;
+    }
+
+    &__btn--primary,
+    &__mode-btn--active {
+        background: #062b56 !important;
+        border-color: #062b56 !important;
+        color: #fff !important;
+    }
+}

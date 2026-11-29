@@ -1,0 +1,276 @@
+@use 'components/shared/styles/devices' as *;
+
+.Toastify {
+    &__toast {
+        background: var(--icon-black-plus);
+        color: var(--general-main-1);
+        min-height: 4.8rem;
+        height: auto;
+        width: fit-content;
+        max-width: min(42rem, calc(100vw - 3rem));
+        text-align: start;
+        padding: 0.8rem;
+        padding-inline-start: 1.6rem;
+        border-radius: 0.8rem;
+        font-size: 1.4rem;
+        font-family: inherit;
+        white-space: normal;
+
+        @include mobile-or-tablet-screen {
+            height: 4.4rem;
+            min-height: 4.4rem;
+            font-size: 1.2rem;
+            line-height: 1.5rem;
+            margin-bottom: 0.5rem;
+            padding: 0.8rem, 1rem;
+        }
+
+        &-container {
+            padding: 0;
+            width: auto;
+            inset-inline-start: 3.5rem;
+            bottom: 6rem;
+
+            @include mobile-or-tablet-screen {
+                inset-inline-start: 0;
+                bottom: 9rem;
+                padding: 0.8rem;
+            }
+        }
+
+        &-body {
+            padding: 0;
+            height: auto;
+            min-width: 0;
+        }
+    }
+
+    &__close-button {
+        padding: 0.5rem 0;
+        margin-inline-start: 1.2rem;
+        opacity: 0.8;
+
+        @include mobile-or-tablet-screen {
+            margin-inline-start: 1.2rem;
+        }
+
+        svg {
+            fill: var(--general-main-1);
+            height: 2.2rem;
+            width: 16px;
+
+            @include mobile-or-tablet-screen {
+                height: 1.6rem;
+            }
+        }
+    }
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+
+    &__message {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        white-space: normal;
+        text-align: start;
+    }
+
+    &__action,
+    &__close {
+        background: transparent;
+        color: var(--general-main-1);
+        font-size: 1.4rem;
+        font-weight: bold;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        word-break: keep-all;
+    }
+
+    &__action {
+        text-decoration: underline;
+        margin-inline-start: 0.4rem;
+    }
+
+    &__close {
+        font-size: 2.2rem;
+        line-height: 1;
+        opacity: 0.8;
+        padding-inline-start: 0.2rem;
+        padding-inline-end: 0.2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+    }
+
+    @include mobile-or-tablet-screen {
+        gap: 0.8rem;
+
+        &__action,
+        &__close {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+.error-toast {
+    background: var(--button-primary-default);
+    color: var(--text-colored-background);
+}
+
+.Toastify__toast-container--top-center {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: 100%;
+    padding: 0 1.6rem;
+    box-sizing: border-box;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Toastify__toast-container--top-center .ai-bots-limit-notification,
+.Toastify__toast-container--top-center .session-complete-toast {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    z-index: 10000;
+    width: min(36rem, calc(100vw - 3.2rem));
+    max-width: calc(100vw - 3.2rem);
+    box-sizing: border-box;
+    min-height: 0;
+    height: auto;
+    padding: 1.6rem 2rem;
+    border: 1px solid rgb(32 212 212 / 45%);
+    border-radius: 1.2rem;
+    background: var(--general-section-1);
+    color: var(--text-general);
+    box-shadow: 0 0 2.4rem rgb(32 212 212 / 25%), 0 0.8rem 2.4rem rgb(0 0 0 / 35%);
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.5;
+
+    @include mobile-or-tablet-screen {
+        font-size: 1.3rem;
+        padding: 1.4rem 1.6rem;
+        width: calc(100vw - 2rem);
+        max-width: calc(100vw - 2rem);
+        margin: 0 !important;
+    }
+}
+
+.Toastify__toast-container--top-center .session-complete-toast {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    z-index: 10000;
+    width: min(20rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgb(32 212 212 / 38%);
+    border-radius: 0.9rem;
+    background: linear-gradient(145deg, #101b21, #070d12);
+    box-shadow: 0 0 2rem rgb(32 212 212 / 20%), 0 1rem 3rem rgb(0 0 0 / 48%);
+}
+
+.session-complete-notification {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+    text-align: center;
+    color: #e7ffff;
+
+    &__close {
+        position: absolute;
+        top: 0.35rem;
+        right: 0.45rem;
+        width: 1.4rem;
+        height: 1.4rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #819397;
+        cursor: pointer;
+        font-size: 1.25rem;
+        line-height: 1;
+    }
+
+    &__eyebrow {
+            color: #8da7ab;
+            font-size: 0.55rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+        }
+
+    &__title {
+            color: #e7ffff;
+            font-size: 0.8rem;
+        }
+
+    &__profit {
+            margin: 0.15rem 0 0.35rem;
+            color: #46e88e;
+            font-size: 1.55rem;
+            line-height: 1;
+            &--negative { color: #ff6565; }
+        }
+
+    &__stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.35rem;
+            margin-bottom: 0.35rem;
+            div {
+                display: grid;
+                gap: 0.25rem;
+                padding: 0.45rem 0.2rem;
+                border: 1px solid rgb(255 255 255 / 10%);
+                border-radius: 0.35rem;
+                background: rgb(255 255 255 / 3%);
+            }
+            span { color: #819397; font-size: 0.45rem; font-weight: 800; }
+            strong { color: #e7ffff; font-size: 0.8rem; }
+        }
+
+    &__continue {
+            min-height: 2rem;
+            margin-top: 0.35rem;
+            border: 0;
+            border-radius: 0.4rem;
+            background: linear-gradient(180deg, #55e8f5, #079bb9);
+            color: #032330;
+            cursor: pointer;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+    }
+}
+
+@include mobile-or-tablet-screen {
+    .Toastify__toast-container--top-center {
+        padding: 0 1rem;
+    }
+}

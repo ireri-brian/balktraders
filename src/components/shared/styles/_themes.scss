@@ -1,0 +1,362 @@
+@use './constants';
+
+:host,
+:root {
+    // Text sizes
+    --text-size-xxxxs: 0.8rem;
+    --text-size-xxxs: 1rem;
+    --text-size-xxs: 1.2rem;
+    --text-size-xs: 1.4rem;
+    --text-size-s: 1.6rem;
+    --text-size-xsm: 1.8rem;
+    --text-size-sm: 2rem;
+    --text-size-m: 2.4rem;
+    --text-size-l: 3.2rem;
+    --text-size-xl: 4.8rem;
+    --text-size-xxl: 6.4rem;
+
+    // Line Height
+    --text-lh-xxs: 1;
+    --text-lh-xs: 1.25;
+    --text-lh-s: 1.4;
+    --text-lh-m: 1.5;
+    --text-lh-l: 1.75;
+    --text-lh-xl: 2;
+    --text-lh-xxl: 2.4;
+
+    // Font Weight
+    --text-weight-lighter: lighter;
+    --text-weight-normal: normal;
+    --text-weight-bold: bold;
+    --text-weight-bolder: bolder;
+
+    // Text Align
+    --text-align-left: start;
+    --text-align-right: right;
+    --text-align-center: center;
+
+    /* Brand colors - dynamically generated from brand.config.json */
+    --brand-white: #ffffff;
+    --brand-dark-grey: #0f172a;
+    --brand-red-coral: #f7c53b; /* legacy compatibility */
+    --brand-orange: #8b5cf6; /* legacy compatibility */
+
+    /* Dynamic brand colors (set by brand configuration) */
+    --brand-primary: #f7c53b;
+    --brand-secondary: #64748b;
+    --brand-tertiary: #8b5cf6;
+    --brand-success: #10b981;
+    --brand-danger: #ef4444;
+    --brand-warning: #f59e0b;
+    --brand-info: #0ea5e9;
+    --brand-neutral: #6b7280;
+
+    /* Brand typography - dynamically generated from brand.config.json */
+    --brand-font-primary: Inter;
+    --brand-font-secondary: Georgia, 'Times New Roman', Times, serif;
+    --brand-font-monospace: 'Courier New', Courier, monospace;
+    /* [/AI] */
+
+    // App Cards gradient background
+    --app-card-virtual: #{constants.$gradient-virtual};
+    --app-card-virtual-swap-free: #{constants.$gradient-virtual-swap-free};
+
+    // Opacity
+    --tw-border-opacity: 1;
+
+    .theme--light {
+        // ─── DBOTPULSE Fusion Light Theme ────────────────────────────────
+        // Gold (premium) × Cyan-Blue (normal) = Warm ivory backgrounds,
+        // deep navy text, gold actions, cyan interactive accents.
+        // ─────────────────────────────────────────────────────────────────
+
+        // Brand overrides for light mode
+        --brand-secondary: #06b6d4;   // cyan replaces slate as the accent
+
+        // General — ivory backgrounds with cool-blue section tint
+        --general-main-1: #fefef9;
+        --general-main-2: #fefef9;
+        --general-main-3: #1e2d5a;
+        --general-main-4: rgb(254 254 249 / 70%);
+        --general-section-1: #eef2ff;
+        --general-section-2: #eef2ff;
+        --general-section-3: #f8f9ff;
+        --general-section-4: #f3f6ff;
+        --general-section-5: #eef2ff;
+        --general-section-6: #eef2ff;
+        --general-disabled: #e2e6f0;
+        --general-hover: #e5eaf8;
+        --general-active: #d8e0f5;
+
+        // Icons and Texts — deep navy palette
+        --text-general: #1a2340;
+        --text-primary: #3d4f80;
+        --text-less-prominent: #4a5a8a;
+        --text-prominent: #0d1426;
+        --text-disabled: #8a9bbf;
+        --text-disabled-1: #b0bbcf;
+        --text-loss-danger: #{constants.$color-red-1};
+        --text-profit-success: #{constants.$color-green-1};
+        --text-warning: #f7c53b;
+        --text-red: #{constants.$color-red};
+        --text-green: #{constants.$color-green-6};
+        --text-blue: #06b6d4;
+        --text-info-blue: #06b6d4;
+        --text-info-blue-background: #e0f9ff;
+        --text-colored-background: #fefef9;
+        --icon-light-background: #3d4f80;
+        --icon-dark-background: #fefef9;
+        --icon-grey-background: #eef2ff;
+        --icon-black-plus: #1a2340;
+        --text-status-info-blue: #06b6d4;
+        --text-hint: #1a2340;
+
+        // Purchase
+        --purchase-main-1: #{constants.$color-green-1};
+        --purchase-section-1: #{constants.$color-green-2};
+        --purchase-main-2: #{constants.$color-red-1};
+        --purchase-section-2: #{constants.$color-red-4};
+        --purchase-disabled-main: #e2e6f0;
+        --purchase-disabled-section: #e5eaf8;
+
+        // Buttons — gold primary, cyan toggles
+        --button-primary-default: #f7c53b;
+        --button-secondary-default: #3d4f80;
+        --button-tertiary-default: transparent;
+        --button-primary-light-default: rgb(247 197 59 / 16%);
+        --button-primary-hover: #e5b22e;
+        --button-secondary-hover: rgb(30 45 90 / 8%);
+        --button-tertiary-hover: rgb(247 197 59 / 8%);
+        --button-primary-light-hover: rgb(247 197 59 / 24%);
+        --button-toggle-primary: #06b6d4;
+        --button-toggle-secondary: #d8e0f5;
+        --button-toggle-alternate: #fefef9;
+
+        // Overlay
+        --overlay-outside-dialog: rgb(13 20 38 / 72%);
+        --overlay-inside-dialog: rgb(254 254 249 / 96%);
+
+        // Shadow — navy-tinted
+        --shadow-menu: rgb(13 20 38 / 16%);
+        --shadow-menu-2: rgb(13 20 38 / 16%);
+        --shadow-drop: rgb(13 20 38 / 8%);
+        --shadow-box: rgb(30 45 90 / 40%);
+
+        // States
+        --state-normal: #fefef9;
+        --state-hover: #e5eaf8;
+        --state-active: #d8e0f5;
+        --state-disabled: #e2e6f0;
+        --checkbox-disabled-grey: #b0bbcf;
+        --sidebar-tab: #b0bbcf;
+
+        // Border — blue-tinted grey
+        --border-normal: #cdd5ef;
+        --border-normal-1: #cdd5ef;
+        --border-normal-2: #cdd5ef;
+        --border-normal-3: #b0bbcf;
+        --border-hover: #3d4f80;
+        --border-hover-1: #1a2340;
+        --border-active: #06b6d4;
+        --border-disabled: #e2e6f0;
+        --border-divider: #eef2ff;
+
+        // Fill
+        --fill-normal: #fefef9;
+        --fill-normal-1: #eef2ff;
+        --fill-hover: #3d4f80;
+        --fill-active: #06b6d4;
+        --fill-disabled: #e2e6f0;
+
+        // Status
+        --status-default: #e2e6f0;
+        --status-adjustment: #3d4f80;
+        --status-danger: #{constants.$color-red-1};
+        --status-success: #{constants.$color-green-1};
+        --status-warning: #f7c53b;
+        --status-warning-transparent: rgb(247 197 59 / 16%);
+        --status-transfer: #06b6d4;
+        --status-info: #06b6d4;
+        --status-colored-background: #fefef9;
+        --status-alert-background: rgb(247 197 59 / 16%);
+
+        // Dashboard
+        --dashboard-swap-free: #{constants.$gradient-color-black-3};
+        --dashboard-app: #{constants.$gradient-color-black-4};
+
+        // Transparentize
+        --transparent-success: rgb(75 180 179 / 92%);
+        --transparent-info: rgb(6 182 212 / 16%);
+        --transparent-hint: rgb(6 182 212 / 8%);
+        --transparent-danger: #{constants.$alpha-color-red-2};
+        --transparent-correct-message: #{constants.$color-green-5};
+        --transparent-fake-message: #{constants.$color-red-6};
+
+        // Gradient
+        --gradient-success: linear-gradient(to top, #fefef9, rgb(75 180 179 / 16%));
+        --gradient-danger: linear-gradient(to top, #fefef9, rgb(236 63 63 / 16%));
+        --contract-gradient-danger: linear-gradient(to top, #fefef9 85%, rgb(236 63 63 / 16%));
+        --gradient-right-edge: linear-gradient(to right, rgb(254 254 249 / 0%) -5%, #fefef9 71%);
+        --gradient-blue: linear-gradient(90deg, #06b6d4 0%, #3b82f6 104.41%);
+        --gradient-gold: #{constants.$gradient-color-gold};
+        --gradient-green: #{constants.$gradient-color-green-4};
+
+        // Badge
+        --badge-white: #fefef9;
+        --badge-blue: #06b6d4;
+        --badge-violet: #3b82f6;
+        --badge-green: #{constants.$color-green-3};
+
+        // TradersHub Banner
+        --traders-hub-banner-border-color: #cdd5ef;
+
+        // Demo view
+        --demo-text-color-1: #eef2ff;
+        --demo-text-color-2: #fefef9;
+
+        // Header
+        --header-background-mt5: #e0f9ff;
+        --header-background-others: #{constants.$color-green-7};
+    }
+
+    .theme--dark {
+        // General
+        --general-main-1: #{constants.$color-black};
+        --general-main-2: #{constants.$color-black-3};
+        --general-main-3: #{constants.$color-black-4};
+        --general-main-4: #{constants.$alpha-color-black-7};
+        --general-section-1: #{constants.$color-black-3};
+        --general-section-2: #{constants.$color-black};
+        --general-section-3: #{constants.$color-black-5};
+        --general-section-4: #{constants.$color-black-5};
+        --general-section-5: #{constants.$color-black-5};
+        --general-section-6: #{constants.$color-grey-7};
+        --general-disabled: #{constants.$color-black-4};
+        --general-hover: #{constants.$color-black-5};
+        --general-active: #{constants.$color-black-8};
+
+        // Icons and Texts
+        --text-prominent: #{constants.$color-white};
+        --text-general: #{constants.$color-grey};
+        --text-less-prominent: #{constants.$color-grey-7};
+        --text-primary: #{constants.$color-grey-1};
+        --text-disabled: #{constants.$color-black-6};
+        --text-disabled-1: #{constants.$color-black-6};
+        --text-profit-success: #{constants.$color-green-3};
+        --text-loss-danger: #{constants.$color-red-2};
+        --text-red: #{constants.$color-red};
+        --text-colored-background: #{constants.$color-white};
+        --text-info-blue: #{constants.$color-blue-6};
+        --text-info-blue-background: #{constants.$color-blue-7};
+        --text-status-info-blue: #{constants.$color-blue};
+        --text-hint: #{constants.$color-grey};
+        --icon-light-background: #{constants.$color-black-9};
+        --icon-dark-background: #{constants.$color-white};
+        --icon-grey-background: #{constants.$color-black-1};
+        --icon-black-plus: #{constants.$color-white};
+
+        // Purchase
+        --purchase-main-1: #{constants.$color-green-3};
+        --purchase-section-1: #{constants.$color-green-4};
+        --purchase-main-2: #{constants.$color-red-2};
+        --purchase-section-2: #{constants.$color-red-3};
+        --purchase-disabled-main: #{constants.$color-black-4};
+        --purchase-disabled-section: #{constants.$color-black};
+
+        // Buttons
+        --button-primary-default: var(--brand-red-coral);
+        --button-secondary-default: #{constants.$color-grey-7};
+        --button-tertiary-default: transparent;
+        --button-primary-light-default: #{constants.$alpha-color-red-2};
+        --button-primary-hover: #{constants.$color-red-5};
+        --button-secondary-hover: #{constants.$alpha-color-white-3};
+        --button-tertiary-hover: #{constants.$alpha-color-red-1};
+        --button-primary-light-hover: #{constants.$alpha-color-red-3};
+        --button-toggle-primary: #{constants.$color-blue-3};
+        --button-toggle-secondary: #{constants.$color-black-8};
+        --button-toggle-alternate: #{constants.$color-black-8};
+        --button-get-started-bg: #{constants.$color-white};
+
+        // Overlay
+        --overlay-outside-dialog: #{constants.$alpha-color-black-1};
+        --overlay-inside-dialog: #{constants.$alpha-color-black-2};
+
+        // Shadow
+        --shadow-menu: #{constants.$alpha-color-black-5};
+        --shadow-menu-2: #{constants.$alpha-color-black-1};
+        --shadow-drop: #{constants.$alpha-color-black-6};
+        --shadow-box: #{constants.$COLOR_DARK_GRAY_3};
+
+        // States
+        --state-normal: #{constants.$color-black};
+        --state-hover: #{constants.$color-black-5};
+        --state-active: #{constants.$color-black-8};
+        --state-disabled: #{constants.$color-black-4};
+        --checkbox-disabled-grey: #{constants.$color-grey-6};
+        --sidebar-tab: #{constants.$color-grey-7};
+
+        // Border
+        --border-normal: #{constants.$color-black-8};
+        --border-normal-1: #{constants.$color-grey-5};
+        --border-normal-2: #{constants.$color-grey-1};
+        --border-normal-3: #{constants.$color-grey-7};
+        --border-hover: #{constants.$color-grey-7};
+        --border-hover-1: #{constants.$color-black-9};
+        --border-active: var(--brand-secondary);
+        --border-disabled: #{constants.$color-black-4};
+        --border-divider: #{constants.$color-grey-13};
+
+        // Fill
+        --fill-normal: #{constants.$color-black};
+        --fill-normal-1: #{constants.$color-black-1};
+        --fill-hover: #{constants.$color-grey-7};
+        --fill-active: var(--brand-secondary);
+        --fill-disabled: #{constants.$color-black-4};
+
+        // Status
+        --status-default: #{constants.$color-grey-3};
+        --status-adjustment: #{constants.$color-grey-1};
+        --status-danger: #{constants.$color-red-2};
+        --status-warning: #{constants.$color-yellow};
+        --status-warning-transparent: #{constants.$alpha-color-yellow-1};
+        --status-success: #{constants.$color-green-3};
+        --status-transfer: #{constants.$color-orange};
+        --status-info: #{constants.$color-blue};
+        --status-colored-background: #{constants.$color-white};
+        --status-alert-background: #{constants.$color-yellow-3};
+
+        // Transparentize
+        --transparent-success: #{constants.$alpha-color-green-2};
+        --transparent-info: #{constants.$alpha-color-blue-1};
+        --transparent-hint: #{constants.$alpha-color-blue-1};
+        --transparent-danger: #{constants.$alpha-color-red-2};
+        --transparent-correct-message: #{constants.$color-green-5};
+        --transparent-fake-message: #{constants.$color-red-6};
+
+        // Gradient
+        --gradient-success: #{constants.$gradient-color-green-2};
+        --gradient-danger: #{constants.$gradient-color-red-2};
+        --contract-gradient-danger: #{constants.$contract-gradient-color-red-2};
+        --gradient-right-edge: #{constants.$gradient-color-black};
+        --gradient-blue: #{constants.$gradient-color-blue-5};
+        --gradient-gold: #{constants.$gradient-color-gold};
+        --gradient-green: #{constants.$gradient-color-green-4};
+
+        // Badge
+        --badge-white: #{constants.$color-white};
+        --badge-blue: #{constants.$color-blue-4};
+        --badge-violet: #{constants.$color-blue-2};
+        --badge-green: #{constants.$color-green-3};
+
+        // TradersHub Banner
+        --traders-hub-banner-border-color: #{constants.$color-black-5};
+
+        // Demo view
+        --demo-text-color-1: #{constants.$color-black-1};
+        --demo-text-color-2: #{constants.$color-black-1};
+
+        // Header
+        --header-background-mt5: #{constants.$color-blue-8};
+        --header-background-others: #{constants.$color-green-7};
+    }
+}
