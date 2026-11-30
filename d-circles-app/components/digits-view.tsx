@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ban } from 'lucide-react';
 import { toast } from 'sonner';
 import { Localize } from '@deriv-com/translations';
@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useIsMobile } from '@/hooks/use-is-mobile';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { formatAmount } from '@/lib/locale-format';
+import { isDigitWinningForContract } from './digit-probability-grid';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
 import { TradeControls } from './trade-controls';
@@ -29,7 +30,15 @@ import type {
   DurationLimits,
   BuyResult,
 } from '@deriv/core';
-import type { ContractMode, TradeType, DigitStats } from '../lib/types';
+import { getLastDigit } from '../lib/digit-stats';
+import type {
+  ContractMode,
+  DigitOutcomeFlash,
+  DigitStats,
+  DigitTradeHighlight,
+  OpenPosition,
+  TradeType,
+} from '../lib/types';
 import { ALL_CONTROL_KEYS } from '../lib/app-config';
 import type { ControlKey, DigitsAppConfig } from '../lib/app-config';
 
@@ -104,6 +113,7 @@ export interface DigitsViewProps {
   buyResult: BuyResult | null;
   buyError: string | null;
   clearBuyResult: () => void;
+  openPositions: OpenPosition[];
   // Branding (used by preview route; no-op in the real app)
   logoSrc?: string;
   appName?: string;
@@ -163,6 +173,7 @@ export function DigitsView({
   buyResult,
   buyError,
   clearBuyResult,
+  openPositions,
   logoSrc,
   appName,
   showAppName,
@@ -197,6 +208,17 @@ export function DigitsView({
   const { localize, locale } = useAppTranslations();
   const digitTradeTypeOptions = getDigitTradeTypeOptions(localize);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  const pendingTradeRef = useRef<DigitTradeHighlight | null>(null);
+  const handledBuyIdsRef = useRef(new Set<number>());
+  const outcomeTokenRef = useRef(0);
+  const [trackedTrades, setTrackedTrades] = useState<
+    Array<{ contractId: number; highlight: DigitTradeHighlight }>
+  >([]);
+  const [outcomeFlash, setOutcomeFlash] = useState<DigitOutcomeFlash | null>(null);
+  const tradeHighlights = useMemo(
+    () => trackedTrades.map(({ highlight }) => highlight),
+    [trackedTrades]
+  );
 
   // Logged-out Buy opens the login/sign-up prompt instead of sending a buy that
   // would fail with a "Purchase Failed" toast. One gate covers every Buy
@@ -211,8 +233,85 @@ export function DigitsView({
       setShowLoginPrompt(true);
       return;
     }
+    pendingTradeRef.current = { contractMode, selectedDigit };
     await buyContract();
-  }, [editMode, authState, buyContract]);
+  }, [editMode, authState, buyContract, contractMode, selectedDigit]);
+
+  useEffect(() => {
+    if (!buyError) return;
+    pendingTradeRef.current = null;
+  }, [buyError]);
+
+  useEffect(() => {
+    if (!buyResult || handledBuyIdsRef.current.has(buyResult.contractId)) return;
+    const purchasedTrade = pendingTradeRef.current;
+    if (!purchasedTrade) return;
+    handledBuyIdsRef.current.add(buyResult.contractId);
+    pendingTradeRef.current = null;
+    setTrackedTrades((current) => [
+      ...current,
+      { contractId: buyResult.contractId, highlight: purchasedTrade },
+    ]);
+  }, [buyResult]);
+
+  useEffect(() => {
+    for (const position of openPositions) {
+      const isClosed =
+        !!position.is_sold || !!position.is_expired || position.status !== 'open';
+      if (!isClosed || !handledBuyIdsRef.current.has(position.contract_id)) continue;
+
+      const trackedTrade = trackedTrades.find((trade) => trade.contractId === position.contract_id);
+      if (!trackedTrade) continue;
+
+      handledBuyIdsRef.current.delete(position.contract_id);
+      setTrackedTrades((current) =>
+        current.filter((trade) => trade.contractId !== position.contract_id)
+      );
+
+      const displayedExitTick = position.exit_tick_display_value?.trim();
+      const exitPrice = displayedExitTick
+        ? Number(displayedExitTick)
+        : position.exit_tick ?? position.exit_spot;
+      const profit = Number(position.profit);
+      const hasProfit = Number.isFinite(profit);
+      const won = profit > 0 || position.status === 'won';
+      if (exitPrice !== undefined && Number.isFinite(exitPrice)) {
+        const exitDigit = getLastDigit(exitPrice, pipSize);
+        setOutcomeFlash({
+          digit: exitDigit,
+          won: isDigitWinningForContract(
+            exitDigit,
+            trackedTrade.highlight.contractMode,
+            trackedTrade.highlight.selectedDigit
+          ),
+          token: ++outcomeTokenRef.current,
+        });
+      }
+
+      const resultTitle = won ? localize('Contract won') : localize('Contract lost');
+      const resultDescription = hasProfit
+        ? localize(won ? 'Profit: +{{amount}} {{currency}}' : 'Loss: -{{amount}} {{currency}}', {
+            amount: formatAmount(Math.abs(profit), locale),
+            currency: position.currency,
+          })
+        : localize('Profit/loss unavailable');
+      toast[won ? 'success' : 'error'](resultTitle, {
+        description: resultDescription,
+        duration: 5000,
+      });
+    }
+  }, [openPositions, trackedTrades, pipSize, localize, locale]);
+
+  useEffect(() => {
+    if (!outcomeFlash) return;
+    const token = outcomeFlash.token;
+    const timer = window.setTimeout(() => {
+      setOutcomeFlash((current) => (current?.token === token ? null : current));
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [outcomeFlash]);
+
+  const hasDigitFeedback = tradeHighlights.length > 0 || outcomeFlash !== null;
 
   // Purchase feedback for the configurable layouts lives HERE, not in
   // ConfigurableDigitsControls: the desktop no-code layout mounts that
@@ -307,6 +406,8 @@ export function DigitsView({
         lastDigit={lastDigit}
         digitStats={digitStats}
         pipSize={pipSize}
+        tradeHighlights={tradeHighlights}
+        outcomeFlash={outcomeFlash}
         tradeType={tradeType}
         onTradeTypeChange={setTradeType}
         contractMode={contractMode}
@@ -451,13 +552,15 @@ export function DigitsView({
 
                   <div className="border-t divide-y divide-border">
                     {/* Digit stats — hidden for Even/Odd */}
-                    {tradeType !== 'even-odd' && (
+                    {(tradeType !== 'even-odd' || hasDigitFeedback) && (
                       <div className="py-4 sm:py-6">
                         <DigitStatsBar
                           digitStats={digitStats}
                           selectedDigit={selectedDigit}
                           activeDigit={lastDigit}
                           onDigitSelect={setSelectedDigit}
+                          tradeHighlights={tradeHighlights}
+                          outcomeFlash={outcomeFlash}
                         />
                       </div>
                     )}
@@ -522,12 +625,14 @@ export function DigitsView({
                     />
                   </div>
                   {/* Digit stats — hidden for Even/Odd */}
-                  {tradeType !== 'even-odd' && (
+                  {(tradeType !== 'even-odd' || hasDigitFeedback) && (
                     <DigitStatsBar
                       digitStats={digitStats}
                       selectedDigit={selectedDigit}
                       activeDigit={lastDigit}
                       onDigitSelect={setSelectedDigit}
+                      tradeHighlights={tradeHighlights}
+                      outcomeFlash={outcomeFlash}
                     />
                   )}
                 </CardContent>

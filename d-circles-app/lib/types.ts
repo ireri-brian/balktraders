@@ -27,6 +27,17 @@ export type ContractMode =
   | 'DIGITEVEN'
   | 'DIGITODD';
 
+export interface DigitTradeHighlight {
+  contractMode: ContractMode;
+  selectedDigit: number;
+}
+
+export interface DigitOutcomeFlash {
+  digit: number;
+  won: boolean;
+  token: number;
+}
+
 export type TradeType = 'matches-differs' | 'over-under' | 'even-odd';
 
 export interface DigitStats {
@@ -37,4 +48,3 @@ export interface DigitStats {
   /** Total number of ticks analyzed */
   totalTicks: number;
 }
-

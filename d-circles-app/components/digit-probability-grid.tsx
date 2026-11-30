@@ -2,13 +2,36 @@
 
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { formatPercent } from '@/lib/locale-format';
-import type { DigitStats } from '../lib/types';
+import type { ContractMode, DigitOutcomeFlash, DigitStats, DigitTradeHighlight } from '../lib/types';
 
 interface DigitProbabilityGridProps {
   digitStats: DigitStats;
   selectedDigit: number;
   activeDigit: number | null;
   onDigitSelect: (digit: number) => void;
+  tradeHighlights?: DigitTradeHighlight[];
+  outcomeFlash?: DigitOutcomeFlash | null;
+}
+
+export function isDigitWinningForContract(
+  digit: number,
+  contractMode: ContractMode,
+  selectedDigit: number
+): boolean {
+  switch (contractMode) {
+    case 'DIGITMATCH':
+      return digit === selectedDigit;
+    case 'DIGITDIFF':
+      return digit !== selectedDigit;
+    case 'DIGITOVER':
+      return digit > selectedDigit;
+    case 'DIGITUNDER':
+      return digit < selectedDigit;
+    case 'DIGITEVEN':
+      return digit % 2 === 0;
+    case 'DIGITODD':
+      return digit % 2 !== 0;
+  }
 }
 
 export function DigitProbabilityGrid({
@@ -16,6 +39,8 @@ export function DigitProbabilityGrid({
   selectedDigit,
   activeDigit,
   onDigitSelect,
+  tradeHighlights = [],
+  outcomeFlash = null,
 }: DigitProbabilityGridProps) {
   const { locale } = useAppTranslations();
   const maxPct = Math.max(...digitStats.percentages);
@@ -42,6 +67,10 @@ export function DigitProbabilityGrid({
       )}
       {digitStats.percentages.map((pct, digit) => {
         const isSelected = digit === selectedDigit;
+        const isTradeHighlight = tradeHighlights.some(({ contractMode, selectedDigit: target }) =>
+          isDigitWinningForContract(digit, contractMode, target)
+        );
+        const isOutcomeDigit = outcomeFlash?.digit === digit;
         const isHighest = digitStats.totalTicks > 0 && hasDistinctExtremes && pct === maxPct;
         const isLowest = digitStats.totalTicks > 0 && hasDistinctExtremes && pct === minPct;
         const arcColor = isHighest
@@ -57,7 +86,15 @@ export function DigitProbabilityGrid({
               aria-label={`${digit}, ${formatPercent(pct, 1, locale)}${activeDigit === digit ? ', current last digit' : ''}`}
               aria-pressed={isSelected}
               onClick={() => onDigitSelect(digit)}
-              className="relative flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#e5e5e5] bg-background p-0 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-14 sm:w-14"
+              className={`relative flex h-12 w-12 items-center justify-center rounded-full border-4 p-0 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-14 sm:w-14 ${
+                isOutcomeDigit
+                  ? outcomeFlash.won
+                    ? 'digit-outcome-win'
+                    : 'digit-outcome-loss'
+                  : isTradeHighlight
+                    ? 'border-green-300 bg-green-50 dark:border-green-700 dark:bg-green-950/40'
+                    : 'border-[#e5e5e5] bg-background'
+              }`}
             >
               <svg
                 aria-hidden="true"
@@ -87,7 +124,11 @@ export function DigitProbabilityGrid({
               </svg>
               <span
                 className={`relative z-10 flex h-full w-full flex-col items-center justify-center rounded-full ${
-                  isSelected ? 'bg-black text-white' : 'bg-background text-foreground'
+                  isSelected
+                    ? 'bg-black text-white'
+                    : isTradeHighlight
+                      ? 'bg-green-50 text-green-950 dark:bg-green-950/40 dark:text-green-100'
+                      : 'bg-background text-foreground'
                 }`}
               >
                 <span className="text-sm font-bold leading-none sm:text-base">{digit}</span>

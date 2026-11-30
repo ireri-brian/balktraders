@@ -48,8 +48,14 @@ import { cn } from '@/lib/utils';
 import type { ActiveSymbol, Tick, ProposalInfo, DurationLimits } from '@deriv/core';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
-import { DigitProbabilityGrid } from './digit-probability-grid';
-import type { ContractMode, TradeType, DigitStats } from '../lib/types';
+import { DigitProbabilityGrid, isDigitWinningForContract } from './digit-probability-grid';
+import type {
+  ContractMode,
+  DigitOutcomeFlash,
+  DigitTradeHighlight,
+  TradeType,
+  DigitStats,
+} from '../lib/types';
 import type { ControlKey, DigitsAppConfig, StyleVariant } from '../lib/app-config';
 
 /** Human labels shown on each draggable block in rearrange mode. */
@@ -197,6 +203,8 @@ export interface ConfigurableDigitsControlsProps {
   lastDigit: number | null;
   digitStats: DigitStats;
   pipSize: number;
+  tradeHighlights?: DigitTradeHighlight[];
+  outcomeFlash?: DigitOutcomeFlash | null;
 
   // Trade controls
   tradeType: TradeType;
@@ -257,6 +265,8 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
     lastDigit,
     digitStats,
     pipSize,
+    tradeHighlights = [],
+    outcomeFlash = null,
     tradeType,
     onTradeTypeChange,
     contractMode,
@@ -479,7 +489,7 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
   // Real control = DigitStatsBar (includes digit selection). All variants keep
   // onDigitSelect / selectedDigit, and digit stats only show for non-even/odd.
   const renderDigitStats = () => {
-    if (tradeType === 'even-odd') return null;
+    if (tradeType === 'even-odd' && tradeHighlights.length === 0 && !outcomeFlash) return null;
     const maxPct = Math.max(...digitStats.percentages);
     const minPct = Math.min(...digitStats.percentages);
 
@@ -491,6 +501,8 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
           selectedDigit={selectedDigit}
           activeDigit={lastDigit}
           onDigitSelect={onDigitSelect}
+          tradeHighlights={tradeHighlights}
+          outcomeFlash={outcomeFlash}
         />
       ),
       // Circular digit selector with percentage rings.
@@ -504,6 +516,8 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
             selectedDigit={selectedDigit}
             activeDigit={lastDigit}
             onDigitSelect={onDigitSelect}
+            tradeHighlights={tradeHighlights}
+            outcomeFlash={outcomeFlash}
           />
         </div>
       ),
@@ -516,6 +530,10 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
           <div className="flex flex-col gap-1">
             {digitStats.percentages.map((pct, digit) => {
               const isSelected = digit === selectedDigit;
+              const isTradeHighlight = tradeHighlights.some(({ contractMode, selectedDigit: target }) =>
+                isDigitWinningForContract(digit, contractMode, target)
+              );
+              const isOutcomeDigit = outcomeFlash?.digit === digit;
               const isHighest = digitStats.totalTicks > 0 && pct === maxPct;
               const isLowest = digitStats.totalTicks > 0 && pct === minPct;
               return (
@@ -525,7 +543,9 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
                   onClick={() => onDigitSelect(digit)}
                   className={cn(
                     'flex h-8 w-full items-center justify-between px-3 text-sm font-medium',
-                    !isSelected && 'bg-muted/50 border-muted-foreground/20',
+                    !isSelected && isTradeHighlight && 'border-green-300 bg-green-50 text-green-950 dark:border-green-700 dark:bg-green-950/40 dark:text-green-100',
+                    !isSelected && !isTradeHighlight && 'bg-muted/50 border-muted-foreground/20',
+                    isOutcomeDigit && (outcomeFlash.won ? 'digit-outcome-win' : 'digit-outcome-loss'),
                   )}
                 >
                   <span>{digit}</span>

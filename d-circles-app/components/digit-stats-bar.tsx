@@ -2,13 +2,15 @@
 
 import { Localize } from '@deriv-com/translations';
 import { DigitProbabilityGrid } from './digit-probability-grid';
-import type { DigitStats } from '../lib/types';
+import type { DigitOutcomeFlash, DigitStats, DigitTradeHighlight } from '../lib/types';
 
 interface DigitStatsBarProps {
   digitStats: DigitStats;
   selectedDigit: number;
   activeDigit: number | null;
   onDigitSelect: (digit: number) => void;
+  tradeHighlights?: DigitTradeHighlight[];
+  outcomeFlash?: DigitOutcomeFlash | null;
 }
 
 export function DigitStatsBar({
@@ -16,6 +18,8 @@ export function DigitStatsBar({
   selectedDigit,
   activeDigit,
   onDigitSelect,
+  tradeHighlights,
+  outcomeFlash,
 }: DigitStatsBarProps) {
   return (
     <div className="h-full flex flex-col min-h-0">
@@ -28,6 +32,8 @@ export function DigitStatsBar({
           selectedDigit={selectedDigit}
           activeDigit={activeDigit}
           onDigitSelect={onDigitSelect}
+          tradeHighlights={tradeHighlights}
+          outcomeFlash={outcomeFlash}
         />
       </div>
     </div>

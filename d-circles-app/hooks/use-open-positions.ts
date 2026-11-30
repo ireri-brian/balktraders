@@ -25,6 +25,8 @@ export interface OpenPosition {
   tick_count: number;
   /** Live tick stream for a running tick contract — each entry is one elapsed tick. */
   tick_stream?: Array<{ epoch: number; tick: number; tick_display_value: string }>;
+  /** Raw exit tick returned with the final proposal_open_contract update. */
+  exit_tick?: number;
   /** Entry spot price — used for chart marker positioning. */
   entry_spot?: number;
   /** Entry tick epoch (seconds) — may differ slightly from date_start. */
@@ -33,6 +35,8 @@ export interface OpenPosition {
   current_spot_time?: number;
   /** Exit spot price — populated on the final POC update when a contract closes. */
   exit_spot?: number;
+  /** Formatted exit tick — preserves trailing zeros for last-digit extraction. */
+  exit_tick_display_value?: string;
   /** Exit spot epoch — populated on the final POC update when a contract closes. */
   exit_spot_time?: number;
 }

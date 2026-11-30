@@ -17,8 +17,39 @@
 .nocode-drag-hint {
   animation: nocode-drag-hint 1s ease-in-out 2;
 }
+
+@keyframes digit-outcome-win {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(34 197 94 / 0.65), 0 0 18px rgb(34 197 94 / 0.55);
+  }
+}
+
+@keyframes digit-outcome-loss {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(239 68 68 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(239 68 68 / 0.65), 0 0 18px rgb(239 68 68 / 0.55);
+  }
+}
+
+.digit-outcome-win {
+  animation: digit-outcome-win 500ms ease-out;
+}
+
+.digit-outcome-loss {
+  animation: digit-outcome-loss 500ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nocode-drag-hint {
+  .nocode-drag-hint,
+  .digit-outcome-win,
+  .digit-outcome-loss {
     animation: none;
   }
 }
