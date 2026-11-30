@@ -27,7 +27,10 @@ if (!derivAppId) {
 export default defineConfig({
   plugins: [
     pluginSass({
-      sassLoaderOptions: { sourceMap: true },
+      sassLoaderOptions: {
+        sourceMap: true,
+        sassOptions: { loadPaths: [path.resolve(__dirname, './src')] },
+      },
       exclude: /node_modules/,
     }),
     pluginReact(),

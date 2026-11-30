@@ -17,10 +17,9 @@
         "noUnusedParameters": false,
         "noFallthroughCasesInSwitch": true,
         "allowJs": true,
-        "baseUrl": "./src",
         "paths": {
-            "@/*": ["./*"],
-            "Stores/*": ["./stores/*"]
+            "@/*": ["./src/*"],
+            "Stores/*": ["./src/stores/*"]
         },
         "esModuleInterop": true,
         "types": ["jest", "node", "@testing-library/jest-dom"]
