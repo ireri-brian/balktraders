@@ -92,8 +92,8 @@ export function DigitProbabilityGrid({
               className={`relative flex h-12 w-12 items-center justify-center rounded-full border-4 p-0 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-14 sm:w-14 ${
                 isOutcomeDigit
                   ? outcomeFlash.won
-                    ? 'digit-outcome-win'
-                    : 'digit-outcome-loss'
+                    ? 'digit-outcome-win border-green-500'
+                    : 'digit-outcome-loss border-red-500'
                   : isTradeHighlight
                     ? 'border-green-300 bg-green-50 dark:border-green-700 dark:bg-green-950/40'
                     : 'border-[#e5e5e5] bg-background'
@@ -132,6 +132,12 @@ export function DigitProbabilityGrid({
                     : isTradeHighlight
                       ? 'bg-green-50 text-green-950 dark:bg-green-950/40 dark:text-green-100'
                       : 'bg-background text-foreground'
+                } ${
+                  isOutcomeDigit
+                    ? outcomeFlash.won
+                      ? 'digit-outcome-content-win'
+                      : 'digit-outcome-content-loss'
+                    : ''
                 }`}
               >
                 <span className="text-sm font-bold leading-none sm:text-base">{digit}</span>
