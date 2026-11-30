@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { formatPercent } from '@/lib/locale-format';
 import type { ContractMode, DigitOutcomeFlash, DigitStats, DigitTradeHighlight } from '../lib/types';
@@ -42,6 +43,7 @@ export function DigitProbabilityGrid({
   tradeHighlights = [],
   outcomeFlash = null,
 }: DigitProbabilityGridProps) {
+  const gridRef = useRef<HTMLDivElement>(null);
   const { locale } = useAppTranslations();
   const maxPct = Math.max(...digitStats.percentages);
   const minPct = Math.min(...digitStats.percentages);
@@ -49,8 +51,52 @@ export function DigitProbabilityGrid({
   const hasDistinctExtremes = maxPct !== minPct;
   const cursorRow = activeDigit !== null && activeDigit >= 5;
 
+  useEffect(() => {
+    if (!outcomeFlash) return;
+    const circle = gridRef.current?.querySelector<HTMLButtonElement>(
+      `[data-outcome-token="${outcomeFlash.token}"]`
+    );
+    if (!circle || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const color = outcomeFlash.won ? '22, 163, 74' : '220, 38, 38';
+    const animation = circle.animate(
+      [
+        { transform: 'scale(1) rotate(0deg)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
+        {
+          transform: 'scale(1.75) rotate(-12deg)',
+          boxShadow: `0 0 0 12px rgba(${color}, 0.62), 0 0 48px 24px rgba(${color}, 1)`,
+          offset: 0.18,
+        },
+        {
+          transform: 'scale(1.45) rotate(12deg)',
+          boxShadow: `0 0 0 16px rgba(${color}, 0.32), 0 0 36px 16px rgba(${color}, 0.82)`,
+          offset: 0.34,
+        },
+        {
+          transform: 'scale(1.8) rotate(-10deg)',
+          boxShadow: `0 0 0 10px rgba(${color}, 0.68), 0 0 54px 26px rgba(${color}, 1)`,
+          offset: 0.52,
+        },
+        {
+          transform: 'scale(1.5) rotate(10deg)',
+          boxShadow: `0 0 0 15px rgba(${color}, 0.36), 0 0 38px 18px rgba(${color}, 0.86)`,
+          offset: 0.7,
+        },
+        {
+          transform: 'scale(1.7) rotate(-7deg)',
+          boxShadow: `0 0 0 9px rgba(${color}, 0.56), 0 0 46px 22px rgba(${color}, 0.96)`,
+          offset: 0.86,
+        },
+        { transform: 'scale(1) rotate(0deg)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
+      ],
+      { duration: 900, easing: 'cubic-bezier(0.2, 1.4, 0.4, 1)' }
+    );
+
+    return () => animation.cancel();
+  }, [outcomeFlash]);
+
   return (
-    <div className="relative grid w-full grid-cols-5 place-items-center gap-y-2 pb-2">
+    <div ref={gridRef} className="relative grid w-full grid-cols-5 place-items-center gap-y-2 pb-2">
       {activeDigit !== null && activeDigit >= 0 && activeDigit <= 9 && (
         <span
           aria-hidden="true"
@@ -82,21 +128,29 @@ export function DigitProbabilityGrid({
         return (
           <div
             key={digit}
-            className={`flex justify-center ${isOutcomeDigit ? 'relative z-30' : ''}`}
+            className={`flex justify-center ${isOutcomeDigit ? 'relative z-40' : ''}`}
           >
             <button
               type="button"
+              data-outcome-token={isOutcomeDigit ? outcomeFlash.token : undefined}
               aria-label={`${digit}, ${formatPercent(pct, 1, locale)}${activeDigit === digit ? ', current last digit' : ''}`}
               aria-pressed={isSelected}
               onClick={() => onDigitSelect(digit)}
-              className={`relative flex h-12 w-12 items-center justify-center rounded-full border-4 p-0 text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-14 sm:w-14 ${
+              style={
                 isOutcomeDigit
-                  ? outcomeFlash.won
-                    ? 'digit-outcome-win border-green-500'
-                    : 'digit-outcome-loss border-red-500'
-                  : isTradeHighlight
+                  ? {
+                      backgroundColor: outcomeFlash.won ? '#16a34a' : '#dc2626',
+                      borderColor: outcomeFlash.won ? '#16a34a' : '#dc2626',
+                      color: '#fff',
+                    }
+                  : undefined
+              }
+              className={`relative flex h-12 w-12 items-center justify-center rounded-full border-4 p-0 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-14 sm:w-14 ${
+                !isOutcomeDigit && isTradeHighlight
                     ? 'border-green-300 bg-green-50 dark:border-green-700 dark:bg-green-950/40'
-                    : 'border-[#e5e5e5] bg-background'
+                    : !isOutcomeDigit
+                      ? 'border-[#e5e5e5] bg-background'
+                      : ''
               }`}
             >
               <svg
@@ -127,23 +181,19 @@ export function DigitProbabilityGrid({
               </svg>
               <span
                 className={`relative z-10 flex h-full w-full flex-col items-center justify-center rounded-full ${
-                  isSelected
+                  isOutcomeDigit
+                    ? 'bg-transparent text-white'
+                    : isSelected
                     ? 'bg-black text-white'
                     : isTradeHighlight
                       ? 'bg-green-50 text-green-950 dark:bg-green-950/40 dark:text-green-100'
                       : 'bg-background text-foreground'
-                } ${
-                  isOutcomeDigit
-                    ? outcomeFlash.won
-                      ? 'digit-outcome-content-win'
-                      : 'digit-outcome-content-loss'
-                    : ''
                 }`}
               >
                 <span className="text-sm font-bold leading-none sm:text-base">{digit}</span>
                 <span
                   className={`mt-0.5 font-mono text-[9px] leading-none sm:text-[10px] ${
-                    isSelected ? 'text-white/80' : 'text-muted-foreground'
+                    isOutcomeDigit ? 'text-white/90' : isSelected ? 'text-white/80' : 'text-muted-foreground'
                   }`}
                 >
                   {formatPercent(pct, 1, locale)}

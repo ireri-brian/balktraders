@@ -13,7 +13,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useIsMobile } from '@/hooks/use-is-mobile';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { formatAmount } from '@/lib/locale-format';
-import { isDigitWinningForContract } from './digit-probability-grid';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
 import { TradeControls } from './trade-controls';
@@ -269,9 +268,17 @@ export function DigitsView({
       );
 
       const displayedExitTick = position.exit_tick_display_value?.trim();
-      const exitPrice = displayedExitTick
-        ? Number(displayedExitTick)
-        : position.exit_tick ?? position.exit_spot;
+      const finalStreamTick = position.tick_stream?.[position.tick_stream.length - 1];
+      const exitPrice = [
+        displayedExitTick ? Number(displayedExitTick) : undefined,
+        position.exit_tick,
+        position.exit_spot,
+        finalStreamTick?.tick_display_value
+          ? Number(finalStreamTick.tick_display_value)
+          : undefined,
+        finalStreamTick?.tick,
+        lastDigit,
+      ].find((value): value is number => typeof value === 'number' && Number.isFinite(value));
       const profit = Number(position.profit);
       const hasProfit = Number.isFinite(profit);
       const won = profit > 0 || position.status === 'won';
@@ -279,11 +286,7 @@ export function DigitsView({
         const exitDigit = getLastDigit(exitPrice, pipSize);
         setOutcomeFlash({
           digit: exitDigit,
-          won: isDigitWinningForContract(
-            exitDigit,
-            trackedTrade.highlight.contractMode,
-            trackedTrade.highlight.selectedDigit
-          ),
+          won,
           token: ++outcomeTokenRef.current,
         });
       }
@@ -311,14 +314,14 @@ export function DigitsView({
         duration: 5000,
       });
     }
-  }, [openPositions, trackedTrades, pipSize, localize, locale]);
+  }, [openPositions, trackedTrades, pipSize, lastDigit, localize, locale]);
 
   useEffect(() => {
     if (!outcomeFlash) return;
     const token = outcomeFlash.token;
     const timer = window.setTimeout(() => {
       setOutcomeFlash((current) => (current?.token === token ? null : current));
-    }, 500);
+    }, 900);
     return () => window.clearTimeout(timer);
   }, [outcomeFlash]);
 
