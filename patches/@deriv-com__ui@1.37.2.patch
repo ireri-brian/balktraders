@@ -1,0 +1,49 @@
+diff --git a/dist/components/AppLayout/LanguagesSwitcher/DesktopLanguagesModal.js b/dist/components/AppLayout/LanguagesSwitcher/DesktopLanguagesModal.js
+index d840697bc8b7aa36ac6250dcf862814212594e45..f5d43b0a4b9d651056b46cf876a0454bbfbffda8 100644
+--- a/dist/components/AppLayout/LanguagesSwitcher/DesktopLanguagesModal.js
++++ b/dist/components/AppLayout/LanguagesSwitcher/DesktopLanguagesModal.js
+@@ -52,7 +52,7 @@ import "../Notifications/index.js";
+ import "../PlatformSwitcher/index.js";
+ import "../PlatformSwitcher/PlatformSwitcherItem.js";
+ import "./MobileLanguagesDrawer.js";
+-import "../Submenu /index.js";
++import "../Submenu/index.js";
+ import "../../ContextMenu/index.js";
+ import { LanguageItem as n } from "./LanguageItem.js";
+ const c = ({
+diff --git a/dist/components/AppLayout/index.d.ts b/dist/components/AppLayout/index.d.ts
+index e9a1082187b74002492167c53f885029c160c63d..562edcaad1b1551dab84c06833d6d1928563ff53 100644
+--- a/dist/components/AppLayout/index.d.ts
++++ b/dist/components/AppLayout/index.d.ts
+@@ -10,4 +10,4 @@ export { PlatformSwitcher } from './PlatformSwitcher';
+ export { PlatformSwitcherItem } from './PlatformSwitcher/PlatformSwitcherItem';
+ export { DesktopLanguagesModal } from './LanguagesSwitcher/DesktopLanguagesModal';
+ export { MobileLanguagesDrawer } from './LanguagesSwitcher/MobileLanguagesDrawer';
+-export { Submenu } from './Submenu ';
++export { Submenu } from './Submenu';
+diff --git a/dist/components/AppLayout/index.js b/dist/components/AppLayout/index.js
+index 7f12c7659a165c8f12597cae450efc4b3a9f7d70..474d7b01adca61a692440f0877143b777c885454 100644
+--- a/dist/components/AppLayout/index.js
++++ b/dist/components/AppLayout/index.js
+@@ -10,7 +10,7 @@ import { PlatformSwitcher as S } from "./PlatformSwitcher/index.js";
+ import { PlatformSwitcherItem as L } from "./PlatformSwitcher/PlatformSwitcherItem.js";
+ import { DesktopLanguagesModal as b } from "./LanguagesSwitcher/DesktopLanguagesModal.js";
+ import { MobileLanguagesDrawer as I } from "./LanguagesSwitcher/MobileLanguagesDrawer.js";
+-import { Submenu as k } from "./Submenu /index.js";
++import { Submenu as k } from "./Submenu/index.js";
+ export {
+   e as AccountSwitcher,
+   m as DerivLogo,
+diff --git a/dist/main.js b/dist/main.js
+index a4bc959fdf2388c6b664ebd4de948528dea2524f..33489791b1a3fe6ad400e1489f23ed1d67076f9f 100644
+--- a/dist/main.js
++++ b/dist/main.js
+@@ -39,7 +39,7 @@ import { PlatformSwitcher as Mr } from "./components/AppLayout/PlatformSwitcher/
+ import { PlatformSwitcherItem as Lr } from "./components/AppLayout/PlatformSwitcher/PlatformSwitcherItem.js";
+ import { DesktopLanguagesModal as hr } from "./components/AppLayout/LanguagesSwitcher/DesktopLanguagesModal.js";
+ import { MobileLanguagesDrawer as Ar } from "./components/AppLayout/LanguagesSwitcher/MobileLanguagesDrawer.js";
+-import { Submenu as Cr } from "./components/AppLayout/Submenu /index.js";
++import { Submenu as Cr } from "./components/AppLayout/Submenu/index.js";
+ import { ContextMenu as Nr } from "./components/ContextMenu/index.js";
+ export {
+   e as Accordion,

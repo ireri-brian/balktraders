@@ -76,9 +76,18 @@ also regenerate brand CSS — see Branding below.)
 npm run build
 ```
 
-This produces a static build in the `dist/` directory (Rsbuild output — there is no
-`.next`/`out`). Serve the contents of `dist/` from any web server or static host.
-SmartCharts engine assets are copied into `dist/js/smartcharts/` during the build.
+This produces a static build in the `dist/` directory. The build also exports the
+isolated D-Circles template to `dist/d-circles/`; the existing D-Circles modal opens
+that same-origin route. The template uses the site's Deriv app ID, environment,
+referral link, app name, and OAuth scopes from the `NEXT_PUBLIC_DERIV_*` variables.
+Because its OAuth state is app-specific, register `https://<your-domain>/d-circles/`
+as a Deriv redirect URI, or set `NEXT_PUBLIC_DERIV_CIRCLES_REDIRECT_URI` to another
+registered D-Circles callback URL. The preview build is served at
+`/bot/preview/d-circles/` and needs that callback registered if OAuth is tested there.
+The template defaults to the light theme.
+
+Serve the contents of `dist/` from any web server or static host. SmartCharts engine
+assets are copied into `dist/js/smartcharts/` during the build.
 
 ## Google Drive integration (optional)
 

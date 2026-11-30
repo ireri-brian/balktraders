@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "rsbuild dev",
-    "build": "rsbuild build",
+    "build": "node scripts/build-d-circles.cjs && node scripts/fix-deriv-ui-paths.cjs && rsbuild build",
     "test": "jest",
     "type-check": "tsc --noEmit",
     "generate:brand-css": "node scripts/generate-brand-css.cjs",

@@ -108,6 +108,7 @@ export default defineConfig({
       { from: path.join(smartchartsDist, 'assets/fonts/*'), to: 'assets/fonts/[name][ext]' },
       { from: path.join(smartchartsDist, 'assets/shaders/*'), to: 'assets/shaders/[name][ext]' },
       { from: path.join(__dirname, 'public') },
+      { from: path.join(__dirname, 'd-circles-app', 'out'), to: 'd-circles' },
     ],
   },
   html: { template: './index.html' },

@@ -93,6 +93,7 @@ const AppWrapper = observer(() => {
     const hash = [
         'dashboard',
         'bot_builder',
+        'd_circles',
         'free_bots',
         'bulk_trader',
         'signal_zone',
@@ -428,6 +429,27 @@ const AppWrapper = observer(() => {
                                 }
                                 id='id-bot-builder'
                             />
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedCircleStarCaptionBoldIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='D-CIRCLES' />
+                                    </>
+                                }
+                                id='id-d-circles'
+                            >
+                                <div className='external-tab-frame'>
+                                    <iframe
+                                        src={`${process.env.NEXT_PUBLIC_APP_BUILD === 'true' ? '/bot/preview' : ''}/d-circles/`}
+                                        title='D-Circles'
+                                        allow='clipboard-read; clipboard-write'
+                                    />
+                                </div>
+                            </div>
                             <div
                                 label={
                                     <>
