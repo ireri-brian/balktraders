@@ -1036,9 +1036,9 @@ export default function DigitFlowApp() {
         <div className="w-full pt-12 pb-8 flex flex-col items-center justify-center gap-2 border-t border-white/10 mt-8 opacity-70">
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-[#A67C52] transition-all hover:opacity-100 brand-vibrate">
             <div className="w-2 h-2 rounded-full bg-[#A67C52] animate-pulse shadow-[0_0_10px_rgba(166,124,82,0.5)]" />
-            Created by Alex
+            Created by Dev IRERI
           </div>
-          <span className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-[0.1em]">© 2025 DBOT-PULSE TAC HUB</span>
+          <span className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-[0.1em]">© 2026 IRERI Developers Inc </span>
         </div>
       </main>
     </div>
