@@ -61,6 +61,7 @@ export default function ReportsPage() {
   return (
     <main className="flex flex-col bg-background max-lg:h-dvh max-lg:overflow-y-auto lg:min-h-dvh">
       <Header
+        hideHeader={process.env.NEXT_PUBLIC_DERIV_EMBEDDED === 'true'}
         authState={authState}
         accounts={accounts}
         activeAccount={activeAccount}

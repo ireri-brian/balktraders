@@ -9,7 +9,6 @@ import { Localize } from '@deriv-com/translations';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { formatBalance } from '@/lib/locale-format';
 import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { LanguageSwitcher } from '@/components/custom/language-switcher';
 import type { AuthState, DerivAccount } from '@deriv/core';
@@ -37,23 +36,8 @@ interface HeaderProps {
   showAppName?: boolean;
   /** Optional controls rendered to the left of the login/logout button (e.g. a theme toggle). */
   actions?: React.ReactNode;
-}
-
-function AccountLabel({ type }: { type: 'demo' | 'real' }) {
-  return (
-    <span
-      className={cn(
-        'text-sm font-medium whitespace-nowrap truncate',
-        type === 'demo' ? 'text-orange-500' : 'text-emerald-600'
-      )}
-    >
-      {type === 'demo' ? (
-        <Localize i18n_default_text="Demo account" />
-      ) : (
-        <Localize i18n_default_text="Real account" />
-      )}
-    </span>
-  );
+  /** Suppress app chrome when D-Circles is embedded inside the main site. */
+  hideHeader?: boolean;
 }
 
 function resolveHeaderAppName(appName?: string): string {
@@ -243,23 +227,20 @@ function MobileAuthButtons({
 
 export function Header({
   authState,
-  accounts,
-  activeAccount,
   onLogin,
   onLogout,
-  onSwitchAccount,
   onSignUp,
   logoSrc,
   appName,
   showAppName,
   actions,
+  hideHeader = false,
 }: HeaderProps) {
-  const { localize, locale } = useAppTranslations();
+  const { localize } = useAppTranslations();
   const [logoError, setLogoError] = useState(false);
   const resolvedName = resolveHeaderAppName(appName);
   const shouldShowName = resolveShowAppName(showAppName);
   const logoLetter = resolvedName.charAt(0).toUpperCase() || 'D';
-  const [accountSwitcherOpen, setAccountSwitcherOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const [menuTop, setMenuTop] = useState(0);
@@ -284,6 +265,8 @@ export function Header({
       mq?.removeEventListener('change', closeIfLg);
     };
   }, [mobileMenuOpen]);
+
+  if (hideHeader) return null;
 
   const headerBar = (
       <header ref={headerRef} className="sticky top-0 z-50 flex items-center justify-between px-4 py-3 border-b bg-background/80 backdrop-blur-sm">
@@ -312,56 +295,6 @@ export function Header({
           {actions}
           <LanguageSwitcher />
         </div>
-        {isAuthenticated && activeAccount && (
-          <Popover open={accountSwitcherOpen} onOpenChange={setAccountSwitcherOpen}>
-            <PopoverTrigger asChild>
-              <button className="flex min-w-0 items-center gap-2 rounded-lg border border-border px-3 hover:bg-muted/50 transition-colors">
-                <div className="min-w-0 text-left">
-                  <AccountLabel type={activeAccount.account_type} />
-                  <p className="text-base font-bold text-foreground whitespace-nowrap truncate">
-                    {formatBalance(activeAccount.balance, locale)} {activeAccount.currency}
-                  </p>
-                </div>
-                <svg
-                  className={cn(
-                    'w-4 h-4 text-muted-foreground transition-transform',
-                    accountSwitcherOpen && 'rotate-180'
-                  )}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="z-[100] w-64 p-2">
-              <div className="space-y-1">
-                {accounts.map((account) => (
-                  <button
-                    key={account.account_id}
-                    onClick={() => {
-                      onSwitchAccount(account.account_id);
-                      setAccountSwitcherOpen(false);
-                    }}
-                    className={cn(
-                      'w-full text-left rounded-lg px-3 py-2.5 transition-colors',
-                      account.account_id === activeAccount.account_id
-                        ? 'bg-muted'
-                        : 'hover:bg-muted/50'
-                    )}
-                  >
-                    <AccountLabel type={account.account_type} />
-                    <p className="text-base font-bold text-foreground">
-                      {formatBalance(account.balance, locale)} {account.currency}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </PopoverContent>
-          </Popover>
-        )}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <AuthButtons
             isAuthenticated={isAuthenticated}

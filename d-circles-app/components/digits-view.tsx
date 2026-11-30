@@ -247,6 +247,7 @@ export function DigitsView({
     const noopAsync = async () => {};
     return (
       <Header
+        hideHeader={process.env.NEXT_PUBLIC_DERIV_EMBEDDED === 'true'}
         authState={authState}
         accounts={accounts}
         activeAccount={activeAccount}
