@@ -1,11 +1,11 @@
 {
     "brand_name": "BALKTRADERS",
-    "brand_domain": "dbotpulse.site",
+    "brand_domain": "beta.balktraders.site",
     "brand_hostname": {
-        "staging": "staging.dbotpulse.site",
-        "production": "dbotpulse.site"
+        "staging": "staging.balktraders.site",
+        "production": "beta.balktraders.site"
     },
-    "domain_name": "dbotpulse.site",
+    "domain_name": "beta.balktraders.site",
     "colors": {
         "primary": "#d62828",
         "secondary": "#7fa9d1",
@@ -87,15 +87,19 @@
         },
         "hostname": {
             "production": {
-                "com": "dbotpulse.site"
+                "com": "beta.balktraders.site"
             },
             "staging": {
-                "com": "staging.dbotpulse.site"
+                "com": "staging.balktraders.site"
+
             }
         },
         "auth2_url": {
             "production": "https://auth.deriv.com/oauth2/",
             "staging": "https://staging-auth.deriv.com/oauth2/"
+        },
+        "documentation": {
+            "api": "https://developers.deriv.com/docs/"
         },
         "derivws": {
             "url": {

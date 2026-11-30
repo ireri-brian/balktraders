@@ -39,20 +39,24 @@ export const WS_SERVERS = {
 
 // Helper to check if we're on production.
 // NEXT_PUBLIC_DERIV_ENV is the authoritative signal (set at build/deploy time and
-// also read by vendored deriv-core for OAuth), so a deployed partner domain resolves the
-// same environment for WebSocket and OAuth. Falls back to hostname detection when
-// the env var is unset (e.g. local dev).
+// also read by vendored deriv-core for OAuth). When unset, local/staging hosts use
+// staging and public custom domains default to production.
 export const isProduction = () => {
-    const env = process.env.NEXT_PUBLIC_DERIV_ENV;
+    const env = process.env.NEXT_PUBLIC_DERIV_ENV?.trim().toLowerCase();
     if (env === 'production') return true;
     if (env === 'preview' || env === 'staging') return false;
 
     const hostname = window.location.hostname;
     const productionDomains = Object.values(PRODUCTION_DOMAINS) as string[];
-    return productionDomains.includes(hostname);
+    if (productionDomains.includes(hostname)) return true;
+
+    // Partner domains such as beta.balktraders.site are not listed in the
+    // upstream brand config. Treat unknown public hosts as production, while
+    // keeping local and explicitly staging hosts on the staging API.
+    return !isLocal() && !hostname.includes('staging');
 };
 
-export const isLocal = () => /localhost(:\d+)?$/i.test(window.location.hostname);
+export const isLocal = () => /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(window.location.hostname);
 
 export const getCurrentRedirectUri = (): string => {
     const configuredRedirectUri = process.env.NEXT_PUBLIC_DERIV_REDIRECT_URI?.trim();

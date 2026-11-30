@@ -15,12 +15,21 @@ jest.mock('@/services/derivws-accounts.service', () => ({
     },
 }));
 
-import { getSocketURL, WS_SERVERS } from './config';
+import { getSocketURL, isProduction, WS_SERVERS } from './config';
 
 describe('Deriv WebSocket fallback URLs', () => {
     const originalEnvironment = process.env.NEXT_PUBLIC_DERIV_ENV;
+    const originalLocation = window.location;
 
-    afterAll(() => {
+    const setHostname = (hostname: string) => {
+        Object.defineProperty(window, 'location', {
+            configurable: true,
+            value: { ...originalLocation, hostname },
+        });
+    };
+
+    afterEach(() => {
+        Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
         if (originalEnvironment === undefined) {
             delete process.env.NEXT_PUBLIC_DERIV_ENV;
         } else {
@@ -36,5 +45,35 @@ describe('Deriv WebSocket fallback URLs', () => {
 
         await expect(getSocketURL()).resolves.toBe(expectedUrl);
         expect(new URL(expectedUrl).protocol).toBe('wss:');
+    });
+
+    it('uses production for a custom public host when the environment is blank', async () => {
+        process.env.NEXT_PUBLIC_DERIV_ENV = '';
+        setHostname('beta.balktraders.site');
+
+        expect(isProduction()).toBe(true);
+        await expect(getSocketURL()).resolves.toBe(WS_SERVERS.PRODUCTION);
+    });
+
+    it('keeps localhost on staging when the environment is blank', () => {
+        process.env.NEXT_PUBLIC_DERIV_ENV = '';
+        setHostname('localhost');
+
+        expect(isProduction()).toBe(false);
+    });
+
+    it('keeps explicitly staged hosts on staging when the environment is blank', () => {
+        process.env.NEXT_PUBLIC_DERIV_ENV = '';
+        setHostname('staging.balktraders.site');
+
+        expect(isProduction()).toBe(false);
+    });
+
+    it('uses staging for the legacy staging environment value', async () => {
+        process.env.NEXT_PUBLIC_DERIV_ENV = 'staging';
+        setHostname('beta.balktraders.site');
+
+        expect(isProduction()).toBe(false);
+        await expect(getSocketURL()).resolves.toBe(WS_SERVERS.STAGING);
     });
 });
