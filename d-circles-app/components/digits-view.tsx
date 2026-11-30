@@ -456,6 +456,7 @@ export function DigitsView({
                         <DigitStatsBar
                           digitStats={digitStats}
                           selectedDigit={selectedDigit}
+                          activeDigit={lastDigit}
                           onDigitSelect={setSelectedDigit}
                         />
                       </div>
@@ -525,6 +526,7 @@ export function DigitsView({
                     <DigitStatsBar
                       digitStats={digitStats}
                       selectedDigit={selectedDigit}
+                      activeDigit={lastDigit}
                       onDigitSelect={setSelectedDigit}
                     />
                   )}

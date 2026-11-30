@@ -179,19 +179,31 @@ export function useTicks(
         if (disposed) return;
       }
 
-      const historyResponse = await socket.send<TicksHistoryResponse>({
-        ticks_history: symbol,
-        end: 'latest',
-        start: 1,
-        count: tickCount,
-        style: 'ticks',
-      });
-      if (disposed) return;
-
       setPipSize(ps);
-      const historyPrices = historyResponse.history?.prices ?? [];
-      pricesRef.current = historyPrices;
-      setPrices([...historyPrices]);
+      try {
+        const historyResponse = await socket.send<TicksHistoryResponse>({
+          ticks_history: symbol,
+          end: 'latest',
+          start: 1,
+          count: tickCount,
+          style: 'ticks',
+        });
+        if (disposed) return;
+
+        const historyPrices = historyResponse.history?.prices ?? [];
+        pricesRef.current = historyPrices;
+        setPrices([...historyPrices]);
+      } catch (err) {
+        if (disposed) return;
+        console.warn('[useTicks] tick history unavailable; continuing with live ticks', {
+          symbol,
+          code: isDerivApiError(err) ? err.code : undefined,
+          msgType: isDerivApiError(err) ? err.msgType : undefined,
+          error: err,
+        });
+      }
+
+      if (disposed) return;
 
       const sub = await subscribeTicks(allowFamilyForget);
       if (!sub) return;

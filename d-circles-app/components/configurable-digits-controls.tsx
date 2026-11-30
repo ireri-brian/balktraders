@@ -48,6 +48,7 @@ import { cn } from '@/lib/utils';
 import type { ActiveSymbol, Tick, ProposalInfo, DurationLimits } from '@deriv/core';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
+import { DigitProbabilityGrid } from './digit-probability-grid';
 import type { ContractMode, TradeType, DigitStats } from '../lib/types';
 import type { ControlKey, DigitsAppConfig, StyleVariant } from '../lib/app-config';
 
@@ -488,49 +489,22 @@ export function ConfigurableDigitsControls(props: ConfigurableDigitsControlsProp
         <DigitStatsBar
           digitStats={digitStats}
           selectedDigit={selectedDigit}
+          activeDigit={lastDigit}
           onDigitSelect={onDigitSelect}
         />
       ),
-      // Compact grid of 0–9 selectable <Button>s, each with its percentage.
+      // Circular digit selector with percentage rings.
       b: () => (
         <div className="space-y-1.5">
           <span className="text-xs text-muted-foreground">
             <Localize i18n_default_text="Last digit prediction" />
           </span>
-          <div className="grid grid-cols-5 gap-1.5">
-            {digitStats.percentages.map((pct, digit) => {
-              const isSelected = digit === selectedDigit;
-              const isHighest = digitStats.totalTicks > 0 && pct === maxPct;
-              const isLowest = digitStats.totalTicks > 0 && pct === minPct;
-              return (
-                <Button
-                  key={digit}
-                  variant={isSelected ? 'default' : 'outline'}
-                  onClick={() => onDigitSelect(digit)}
-                  className={cn(
-                    'flex h-12 flex-col items-center justify-center gap-0 rounded-lg p-0',
-                    !isSelected && 'bg-muted/50 border-muted-foreground/20',
-                  )}
-                >
-                  <span className="text-base font-semibold leading-none">{digit}</span>
-                  <span
-                    className={cn(
-                      'mt-0.5 font-mono text-[10px] leading-none',
-                      isSelected
-                        ? 'text-primary-foreground/80'
-                        : isHighest
-                          ? 'text-green-500 font-semibold'
-                          : isLowest
-                            ? 'text-red-500 font-semibold'
-                            : 'text-muted-foreground',
-                    )}
-                  >
-                    {formatPercent(pct, 1, locale)}
-                  </span>
-                </Button>
-              );
-            })}
-          </div>
+          <DigitProbabilityGrid
+            digitStats={digitStats}
+            selectedDigit={selectedDigit}
+            activeDigit={lastDigit}
+            onDigitSelect={onDigitSelect}
+          />
         </div>
       ),
       // Compact list — one selectable row per digit with its percentage.
