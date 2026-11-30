@@ -58,9 +58,18 @@ export function DigitProbabilityGrid({
     );
     if (!circle || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const color = outcomeFlash.won ? '22, 163, 74' : '220, 38, 38';
-    const animation = circle.animate(
-      [
+    const color = outcomeFlash.won ? '37, 99, 235' : '220, 38, 38';
+    const keyframes: Keyframe[] = outcomeFlash.won
+      ? [
+          { transform: 'scale(1)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
+          {
+            transform: 'scale(1.9)',
+            boxShadow: `0 0 0 14px rgba(${color}, 0.62), 0 0 54px 26px rgba(${color}, 1)`,
+            offset: 0.55,
+          },
+          { transform: 'scale(1)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
+        ]
+      : [
         { transform: 'scale(1) rotate(0deg)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
         {
           transform: 'scale(1.75) rotate(-12deg)',
@@ -88,9 +97,11 @@ export function DigitProbabilityGrid({
           offset: 0.86,
         },
         { transform: 'scale(1) rotate(0deg)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
-      ],
-      { duration: 300, easing: 'cubic-bezier(0.2, 1.4, 0.4, 1)' }
-    );
+      ];
+    const animation = circle.animate(keyframes, {
+      duration: outcomeFlash.won ? 1000 : 300,
+      easing: 'cubic-bezier(0.2, 1.4, 0.4, 1)',
+    });
 
     return () => animation.cancel();
   }, [outcomeFlash]);
@@ -139,8 +150,8 @@ export function DigitProbabilityGrid({
               style={
                 isOutcomeDigit
                   ? {
-                      backgroundColor: outcomeFlash.won ? '#16a34a' : '#dc2626',
-                      borderColor: outcomeFlash.won ? '#16a34a' : '#dc2626',
+                      backgroundColor: outcomeFlash.won ? '#2563eb' : '#dc2626',
+                      borderColor: outcomeFlash.won ? '#2563eb' : '#dc2626',
                       color: '#fff',
                     }
                   : undefined
