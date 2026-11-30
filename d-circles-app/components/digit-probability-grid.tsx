@@ -89,7 +89,7 @@ export function DigitProbabilityGrid({
         },
         { transform: 'scale(1) rotate(0deg)', boxShadow: `0 0 0 0 rgba(${color}, 0)` },
       ],
-      { duration: 900, easing: 'cubic-bezier(0.2, 1.4, 0.4, 1)' }
+      { duration: 300, easing: 'cubic-bezier(0.2, 1.4, 0.4, 1)' }
     );
 
     return () => animation.cancel();

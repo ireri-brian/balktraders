@@ -321,7 +321,7 @@ export function DigitsView({
     const token = outcomeFlash.token;
     const timer = window.setTimeout(() => {
       setOutcomeFlash((current) => (current?.token === token ? null : current));
-    }, 900);
+    }, 300);
     return () => window.clearTimeout(timer);
   }, [outcomeFlash]);
 
