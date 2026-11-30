@@ -80,7 +80,10 @@ export function DigitProbabilityGrid({
             : null;
 
         return (
-          <div key={digit} className="flex justify-center">
+          <div
+            key={digit}
+            className={`flex justify-center ${isOutcomeDigit ? 'relative z-30' : ''}`}
+          >
             <button
               type="button"
               aria-label={`${digit}, ${formatPercent(pct, 1, locale)}${activeDigit === digit ? ', current last digit' : ''}`}

@@ -290,10 +290,21 @@ export function DigitsView({
 
       const resultTitle = won ? localize('Contract won') : localize('Contract lost');
       const resultDescription = hasProfit
-        ? localize(won ? 'Profit: +{{amount}} {{currency}}' : 'Loss: -{{amount}} {{currency}}', {
-            amount: formatAmount(Math.abs(profit), locale),
-            currency: position.currency,
-          })
+        ? (
+            <div className="flex flex-col gap-1">
+              <span
+                className={`text-3xl font-black tracking-tight ${
+                  won ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+                }`}
+              >
+                {won ? '+' : '-'}{formatAmount(Math.abs(profit), locale)}{' '}
+                <span className="text-base font-bold">{position.currency}</span>
+              </span>
+              <span className="text-xs font-medium text-muted-foreground">
+                {localize(won ? 'Realized profit' : 'Realized loss')}
+              </span>
+            </div>
+          )
         : localize('Profit/loss unavailable');
       toast[won ? 'success' : 'error'](resultTitle, {
         description: resultDescription,
