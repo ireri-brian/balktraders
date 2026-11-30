@@ -117,6 +117,7 @@ export default defineConfig({
     port: 5000,
     strictPort: true,
     allowedHosts: 'all',
+    historyApiFallback: true,
   },
   dev: { hmr: true },
   tools: {

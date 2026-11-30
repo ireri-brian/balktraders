@@ -17,7 +17,7 @@ const Layout = observer(() => {
     const { isDesktop } = useDevice();
     const store = useStore();
     const is_quick_strategy_active = store?.quick_strategy?.is_open;
-    const isCallbackPage = window.location.pathname === '/callback';
+    const isCallbackPage = window.location.pathname.endsWith('/callback');
 
     const checkClientAccount = JSON.parse(localStorage.getItem('clientAccounts') ?? '{}');
     const getQueryParams = new URLSearchParams(window.location.search);

@@ -10,6 +10,7 @@ import {
 } from '@/external/deriv-core';
 import type { AuthConfig } from '@/external/deriv-core';
 import { DerivWSAccountsService } from '@/services/derivws-accounts.service';
+import { isPreviewMode, PREVIEW_BASE_PATH } from '@/utils/is-preview-mode';
 import brandConfig from '../../../../../brand.config.json';
 
 // =============================================================================
@@ -58,9 +59,8 @@ export const getCurrentRedirectUri = (): string => {
     if (configuredRedirectUri) return configuredRedirectUri;
 
     if (typeof window === 'undefined') return '';
-    const { origin, pathname } = window.location;
-    const sanitizedPath = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
-    return `${origin}${sanitizedPath}`;
+    const callbackPath = isPreviewMode() ? `${PREVIEW_BASE_PATH}/callback` : '/callback';
+    return `${window.location.origin}${callbackPath}`;
 };
 
 const getDefaultServerURL = () => {
