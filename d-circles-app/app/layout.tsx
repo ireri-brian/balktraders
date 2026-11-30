@@ -13,7 +13,7 @@ export function generateMetadata(): Metadata {
   const faviconUri = buildFaviconUri();
   return {
     title: process.env.NEXT_PUBLIC_DERIV_APP_NAME?.trim() || 'Deriv Digits Trading App',
-    description: 'A white-label trading application powered by Deriv',
+    description: 'A white-label trading application powered by IRERI developers Inc.',
     ...(faviconUri ? { icons: { icon: faviconUri } } : {}),
   };
 }
