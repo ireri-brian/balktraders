@@ -103,6 +103,7 @@ function App() {
         console.log('[OAuth] Handling callback. redirect_uri used:', redirectUri);
 
         const handleCallback = async () => {
+            let authenticationSucceeded = false;
             try {
                 const authInfo = await handleOAuthCallback(window.location.href, {
                     clientId: process.env.NEXT_PUBLIC_DERIV_APP_ID || '',
@@ -125,6 +126,7 @@ function App() {
 
                     const { api_base } = await import('@/external/bot-skeleton');
                     await api_base.init(true);
+                    authenticationSucceeded = true;
                 } else {
                     console.error('[OAuth] No accounts returned after authentication');
                 }
@@ -135,6 +137,9 @@ function App() {
                 window.alert(`Login error: ${msg}\n\nOpen the browser console (F12) for details.`);
             } finally {
                 cleanupUrl(getCurrentRedirectUri());
+                if (authenticationSucceeded) {
+                    window.location.replace(isPreviewMode() ? `${PREVIEW_BASE_PATH}/` : '/');
+                }
             }
         };
 
