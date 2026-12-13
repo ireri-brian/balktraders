@@ -309,6 +309,11 @@ const AppWrapper = observer(() => {
             setTourDialogVisibility(false);
         }
         if (init_render.current) {
+            if (Number(active_hash_tab) === DBOT_TABS.MANUAL_TRADER) {
+                const manualTraderPath = `${process.env.NEXT_PUBLIC_APP_BUILD === 'true' ? '/bot/preview' : ''}/manual-trader/`;
+                window.location.replace(manualTraderPath);
+                return;
+            }
             setActiveTab(Number(active_hash_tab));
             if (!isDesktop) handleTabChange(Number(active_hash_tab));
             init_render.current = false;
@@ -373,6 +378,11 @@ const AppWrapper = observer(() => {
 
     const handleTabChange = React.useCallback(
         (tab_index: number) => {
+            if (tab_index === DBOT_TABS.MANUAL_TRADER) {
+                const manualTraderPath = `${process.env.NEXT_PUBLIC_APP_BUILD === 'true' ? '/bot/preview' : ''}/manual-trader/`;
+                window.location.assign(manualTraderPath);
+                return;
+            }
             setActiveTab(tab_index);
         },
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -443,13 +453,7 @@ const AppWrapper = observer(() => {
                                 }
                                 id='id-manual-trader'
                             >
-                                <div className='external-tab-frame'>
-                                    <iframe
-                                        src={`${process.env.NEXT_PUBLIC_APP_BUILD === 'true' ? '/bot/preview' : ''}/manual-trader/`}
-                                        title='Deriv Manual Trader'
-                                        allow='clipboard-read; clipboard-write'
-                                    />
-                                </div>
+                                <div className='external-tab-frame' />
                             </div>
                             <div
                                 label={

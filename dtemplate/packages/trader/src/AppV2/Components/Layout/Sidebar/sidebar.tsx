@@ -98,8 +98,9 @@ const Sidebar = observer(() => {
 
     const handleHomeClick = () => {
         closeSidebarFlyout();
+        const homePath = window.location.pathname.startsWith('/bot/preview/') ? '/bot/preview/' : '/';
         sendBridgeEvent('trading:home', () => {
-            window.location.href = getHomeUrl();
+            window.location.assign(homePath);
         });
     };
 

@@ -63,6 +63,20 @@ const MenuPage = observer(() => {
                 })}
             >
                 <div className='header__menu-mobile-body-wrapper'>
+                    <div
+                        className='menu-page__item'
+                        onClick={() => {
+                            const homePath = window.location.pathname.startsWith('/bot/preview/')
+                                ? '/bot/preview/'
+                                : '/';
+                            window.location.assign(homePath);
+                        }}
+                    >
+                        <MenuLink
+                            icon={<StandaloneChevronLeftRegularIcon iconSize='sm' />}
+                            text={localize('Back to Dashboard')}
+                        />
+                    </div>
                     {/* [AI] Reports Section — only for logged-in users */}
                     {is_logged_in && (
                         <div className='header__menu-section'>

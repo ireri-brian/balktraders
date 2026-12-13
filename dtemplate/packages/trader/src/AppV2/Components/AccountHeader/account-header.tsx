@@ -174,9 +174,9 @@ const AccountHeader = observer(
             </React.Fragment>
         );
 
-        // Unified auth: the host site owns login, signup, and account switching.
-        // Never render a separate login/signup bar or duplicate account header.
-        return null;
+        // Unified auth: never show separate login/signup buttons, and hide when embedded.
+        // In standalone full-screen mode (/manual-trader/), show the balance/switcher when logged in.
+        if (isEmbeddedMode() || !is_logged_in) return null;
 
         const shouldShowLoader = isLoading || is_switching_account;
 
