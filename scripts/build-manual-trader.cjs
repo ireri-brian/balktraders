@@ -43,10 +43,9 @@ function runNpm(args, customEnv = env) {
 }
 
 if (!fs.existsSync(path.join(traderRoot, 'node_modules', 'webpack-cli', 'package.json'))) {
-  runNpm(['ci', '--no-audit', '--no-fund', '--include=dev'], {
+  runNpm(['ci', '--no-audit', '--no-fund', '--include=dev', '--ignore-scripts'], {
     ...env,
     NODE_ENV: 'development',
-    HUSKY: '0',
   });
 }
 
