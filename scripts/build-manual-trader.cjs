@@ -29,13 +29,13 @@ function runNode(args, cwd = traderRoot) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-function runNpm(args) {
+function runNpm(args, customEnv = env) {
   const command = process.platform === 'win32' ? process.env.ComSpec ?? 'cmd.exe' : 'npm';
   const commandArgs =
     process.platform === 'win32' ? ['/d', '/s', '/c', ['npm', ...args].join(' ')] : args;
   const result = spawnSync(command, commandArgs, {
     cwd: traderRoot,
-    env,
+    env: customEnv,
     stdio: 'inherit',
   });
   if (result.error) throw result.error;
@@ -43,7 +43,11 @@ function runNpm(args) {
 }
 
 if (!fs.existsSync(path.join(traderRoot, 'node_modules', 'webpack-cli', 'package.json'))) {
-  runNpm(['ci', '--no-audit', '--no-fund']);
+  runNpm(['ci', '--no-audit', '--no-fund', '--include=dev'], {
+    ...env,
+    NODE_ENV: 'development',
+    HUSKY: '0',
+  });
 }
 
 runNode([path.join(traderRoot, 'scripts', 'generate-colors.js')]);
