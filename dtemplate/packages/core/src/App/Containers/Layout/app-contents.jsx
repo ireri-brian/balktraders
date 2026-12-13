@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 
 import { ThemedScrollbars } from '@deriv/components';
-import { redirectToLogin } from '@deriv/shared';
 import { observer, useStore } from '@deriv/stores';
 import { useDevice } from '@deriv-com/ui';
 
@@ -31,20 +30,10 @@ const AppContents = observer(({ children }) => {
     const child_ref = React.useRef(null);
 
     React.useEffect(() => {
-        const run = async () => {
-            if (should_redirect_user_to_login && client.is_client_store_initialized) {
-                const hasAccountId = !!localStorage.getItem('account_id');
-
-                if (hasAccountId) {
-                    setShouldRedirectToLogin(false);
-                } else {
-                    setShouldRedirectToLogin(false);
-                    await redirectToLogin(common.current_language);
-                }
-            }
-        };
-        run();
-    }, [should_redirect_user_to_login, is_logged_in, setShouldRedirectToLogin, client.is_client_store_initialized]);
+        if (should_redirect_user_to_login && client.is_client_store_initialized) {
+            setShouldRedirectToLogin(false);
+        }
+    }, [should_redirect_user_to_login, setShouldRedirectToLogin, client.is_client_store_initialized]);
 
     React.useEffect(() => {
         if (scroll_ref.current) setAppContentsScrollRef(scroll_ref);

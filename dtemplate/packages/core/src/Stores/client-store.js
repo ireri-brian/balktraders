@@ -17,7 +17,8 @@ import { getInitialLanguage, localize } from '@deriv-com/translations';
 
 import { requestRestLogout, WS } from 'Services';
 import { fetchAccounts, fetchOTP } from '../Services/accounts-api';
-import { clearTokens, generateOAuthURL, getStoredToken, isEmbeddedMode } from '../Services/oauth';
+import { clearTokens, generateOAuthURL, getDirectApiToken, getStoredToken, isEmbeddedMode } from '../Services/oauth';
+import BinarySocketGeneral from '../Services/socket-general';
 
 import { getClientAccountType } from './Helpers/client';
 import { buildCurrenciesList } from './Modules/Trading/Helpers/currency';
@@ -363,6 +364,21 @@ export default class ClientStore extends BaseStore {
                 // eslint-disable-next-line no-console
                 console.error('[Auth] Account init failed:', error);
                 clearTokens();
+            }
+        } else if (getDirectApiToken()) {
+            this.setIsLoggingIn(true);
+            try {
+                const auth_res = await BinarySocket.send({ authorize: getDirectApiToken() });
+                if (auth_res?.error) {
+                    throw new Error(auth_res.error.message || 'Direct API token auth failed');
+                }
+                if (auth_res?.authorize) {
+                    BinarySocketGeneral.authorizeAccount(auth_res);
+                }
+            } catch (error) {
+                // eslint-disable-next-line no-console
+                console.error('[Auth] Direct API token init failed:', error);
+                this.setIsLoggingIn(false);
             }
         }
 

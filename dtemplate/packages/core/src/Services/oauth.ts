@@ -135,20 +135,23 @@ export const storeTokens = (access_token: string, refresh_token?: string, expire
 };
 
 export const bootstrapEmbeddedAuth = (): boolean => {
-    if (window.self === window.top) return false;
-    setEmbeddedMode();
+    if (window.self !== window.top) {
+        setEmbeddedMode();
+    }
 
     try {
         const info = JSON.parse(localStorage.getItem(AUTH_INFO_KEY) ?? 'null');
         if (!info?.access_token) return false;
 
-        const expires_at = Number(info.expires_at);
-        const expires_in = Number.isFinite(expires_at)
-            ? Math.floor(expires_at - Date.now() / 1000)
+        const raw_expires_at = Number(info.expires_at);
+        const expires_at_sec =
+            Number.isFinite(raw_expires_at) && raw_expires_at > 1e12 ? raw_expires_at / 1000 : raw_expires_at;
+        const expires_in = Number.isFinite(expires_at_sec)
+            ? Math.floor(expires_at_sec - Date.now() / 1000)
             : Number(info.expires_in);
-        if (!Number.isFinite(expires_in) || expires_in <= 0) return false;
+        if ((!Number.isFinite(expires_in) || expires_in <= 0) && !info.refresh_token) return false;
 
-        storeTokens(info.access_token, info.refresh_token, expires_in);
+        storeTokens(info.access_token, info.refresh_token, expires_in > 0 ? expires_in : undefined);
         return true;
     } catch (error) {
         // A malformed host session must not prevent the trader from loading.
@@ -158,9 +161,20 @@ export const bootstrapEmbeddedAuth = (): boolean => {
     }
 };
 
+export const getDirectApiToken = (): string | null => {
+    try {
+        return localStorage.getItem('api_token_direct') || sessionStorage.getItem('api_token_direct') || null;
+    } catch {
+        return null;
+    }
+};
+
 export const getStoredToken = (): string | null => {
     try {
-        const info = JSON.parse(sessionStorage.getItem(AUTH_INFO_KEY) ?? 'null');
+        let info = JSON.parse(sessionStorage.getItem(AUTH_INFO_KEY) ?? 'null');
+        if (!info && bootstrapEmbeddedAuth()) {
+            info = JSON.parse(sessionStorage.getItem(AUTH_INFO_KEY) ?? 'null');
+        }
         if (!info) return null;
         if (info.expires_at && Date.now() >= info.expires_at) {
             clearTokens();

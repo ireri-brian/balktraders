@@ -20,31 +20,31 @@ if (
 
 if (window.self !== window.top) {
     setEmbeddedMode();
-    bootstrapEmbeddedAuth();
-
-    let reload_pending = false;
-    const reloadTrader = () => {
-        if (reload_pending) return;
-        reload_pending = true;
-        window.location.reload();
-    };
-
-    window.addEventListener('storage', event => {
-        if (event.key === 'active_loginid') {
-            reloadTrader();
-            return;
-        }
-
-        if (event.key !== 'auth_info') return;
-        const had_token = !!getStoredToken();
-        if (!event.newValue) {
-            clearTokens();
-            reloadTrader();
-        } else if (bootstrapEmbeddedAuth() && !had_token) {
-            reloadTrader();
-        }
-    });
 }
+bootstrapEmbeddedAuth();
+
+let reload_pending = false;
+const reloadTrader = () => {
+    if (reload_pending) return;
+    reload_pending = true;
+    window.location.reload();
+};
+
+window.addEventListener('storage', event => {
+    if (event.key === 'active_loginid') {
+        reloadTrader();
+        return;
+    }
+
+    if (event.key !== 'auth_info') return;
+    const had_token = !!getStoredToken();
+    if (!event.newValue) {
+        clearTokens();
+        reloadTrader();
+    } else if (bootstrapEmbeddedAuth() && !had_token) {
+        reloadTrader();
+    }
+});
 
 const initApp = async () => {
     // Read ?token= from URL before store init so client-store finds it on boot

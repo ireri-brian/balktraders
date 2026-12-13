@@ -42,9 +42,9 @@ const AccountActionsComponent = observer(() => {
         }
     }, [isLoading, accounts, error, setIsSwitchingAccount]);
 
-    // Embedded mode: the parent app is the account display/switcher, so hide the
-    // classic account bar (balance, loginid, switcher, deposit) inside the iframe.
-    if (isEmbeddedMode()) return null;
+    // Unified auth: the host site owns login, signup, and account switching.
+    // Never render a separate login/signup bar or duplicate account header.
+    return null;
 
     // Determine account types available
     const hasOnlyDemoAccounts = accounts.length > 0 && accounts.every(acc => acc.account_type === 'demo');

@@ -174,48 +174,11 @@ const AccountHeader = observer(
             </React.Fragment>
         );
 
-        if (!is_logged_in) {
-            const handleLoginClick = async () => {
-                await redirectToLogin(common.current_language);
-            };
-            const signup_url = getSignupUrl();
-
-            return (
-                <div className='account-header'>
-                    <div className='account-header__logged-out'>
-                        {signup_url && (
-                            <Button
-                                className='account-header__signup'
-                                onClick={() => window.open(signup_url, '_blank', 'noopener,noreferrer')}
-                                aria-label={localize('Sign up')}
-                                type='button'
-                                secondary
-                            >
-                                <Text size='xs' weight='bold'>
-                                    <Localize i18n_default_text='Sign up' />
-                                </Text>
-                            </Button>
-                        )}
-                        <Button
-                            className='account-header__login'
-                            onClick={handleLoginClick}
-                            aria-label={localize('Log in')}
-                            type='button'
-                        >
-                            <Text size='xs' weight='bold' color='white'>
-                                <Localize i18n_default_text='Log in' />
-                            </Text>
-                        </Button>
-                    </div>
-                </div>
-            );
-        }
+        // Unified auth: the host site owns login, signup, and account switching.
+        // Never render a separate login/signup bar or duplicate account header.
+        return null;
 
         const shouldShowLoader = isLoading || is_switching_account;
-
-        // Embedded mode: the parent app is the account display/switcher, so hide
-        // balance, account type, switcher, and deposit button inside the iframe.
-        if (isEmbeddedMode()) return null;
 
         return (
             <React.Fragment>

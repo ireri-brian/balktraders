@@ -188,18 +188,22 @@ const Sidebar = observer(() => {
                   },
               ]
             : []),
-        {
-            id: 'account',
-            icon: isAccountActive ? (
-                <StandaloneCircleUserFillIcon fill='var(--color-nav-item-active)' iconSize='sm' />
-            ) : (
-                <StandaloneCircleUserRegularIcon fill='var(--color-text-primary)' iconSize='sm' />
-            ),
-            label: localize('Account'),
-            onClick: handleAccountToggle,
-            isActive: isAccountActive,
-            dataTestId: 'dt_sidebar_account',
-        },
+        ...(!isEmbeddedMode()
+            ? [
+                  {
+                      id: 'account',
+                      icon: isAccountActive ? (
+                          <StandaloneCircleUserFillIcon fill='var(--color-nav-item-active)' iconSize='sm' />
+                      ) : (
+                          <StandaloneCircleUserRegularIcon fill='var(--color-text-primary)' iconSize='sm' />
+                      ),
+                      label: localize('Account'),
+                      onClick: handleAccountToggle,
+                      isActive: isAccountActive,
+                      dataTestId: 'dt_sidebar_account',
+                  },
+              ]
+            : []),
     ];
 
     const getFlyoutContent = () => {
@@ -238,19 +242,6 @@ const Sidebar = observer(() => {
                 })}
                 data-testid='dt_sidebar'
             >
-                {/* Logo Section */}
-                <div className='sidebar__header'>
-                    {/* [AI] */}
-                    <img
-                        src={`/${is_dark_mode_on ? getBrandLogoDark() : getBrandLogo()}`}
-                        alt={getBrandName()}
-                        width={32}
-                        height={32}
-                        data-testid='dt_sidebar_brand_logo'
-                    />
-                    {/* [/AI] */}
-                </div>
-                <div className='sidebar__separator' />
                 {/* Main Navigation */}
                 <nav className='sidebar__nav'>
                     <div className='sidebar__nav-main'>

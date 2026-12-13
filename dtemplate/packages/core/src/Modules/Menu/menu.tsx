@@ -170,20 +170,6 @@ const MenuPage = observer(() => {
                         )}
                     </div>
 
-                    {/* Sign up — only shown to logged-out users when signup_url is configured */}
-                    {!is_logged_in && !isBridgeAvailable && getSignupUrl() && (
-                        <div
-                            className='menu-page__item'
-                            onClick={() => window.open(getSignupUrl(), '_blank', 'noopener,noreferrer')}
-                        >
-                            <MenuLink
-                                icon={<StandaloneUserPlusRegularIcon iconSize='sm' />}
-                                text={localize('Sign up')}
-                                suffix_icon={<StandaloneChevronRightRegularIcon iconSize='sm' />}
-                            />
-                        </div>
-                    )}
-
                     {/* Log out */}
                     {is_logged_in && !isBridgeAvailable && (
                         <div className='menu-page__item header__menu-logout' onClick={handleLogout}>

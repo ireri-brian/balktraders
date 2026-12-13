@@ -2,7 +2,6 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { Dialog, Text } from '@deriv/components';
-import { redirectToLogin } from '@deriv/shared';
 import { observer, useStore } from '@deriv/stores';
 import { Localize } from '@deriv-com/translations';
 
@@ -28,10 +27,11 @@ const RedirectToLoginModal = observer(() => {
     const header = url_params.get('header');
 
     const showModal = async () => {
-        setVisible(true);
-        if (window.localStorage.getItem('is_redirecting') !== 'true') {
-            await redirectToLogin(common.current_language);
+        if (window.self === window.top) {
+            window.location.replace('/');
+            return;
         }
+        setVisible(false);
     };
 
     React.useEffect(() => {

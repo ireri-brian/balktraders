@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { useMobileBridge } from '@deriv/api';
-import { getBrandUrl, isEmptyObject, mapErrorMessage, redirectToLogin, redirectToSignUp } from '@deriv/shared';
+import { getBrandUrl, isEmptyObject, mapErrorMessage } from '@deriv/shared';
 import { observer, useStore } from '@deriv/stores';
 import { ActionSheet, Modal, Text } from '@deriv-com/quill-ui';
 import { Localize } from '@deriv-com/translations';
@@ -70,17 +70,13 @@ const ServiceErrorSheet = observer(() => {
         if (is_authorization_required) {
             return {
                 primaryAction: {
-                    content: <Localize i18n_default_text='Create free account' />,
+                    content: <Localize i18n_default_text='OK' />,
                     onAction: () => {
                         resetServicesError();
-                        redirectToSignUp(current_language);
-                    },
-                },
-                secondaryAction: {
-                    content: <Localize i18n_default_text='Login' />,
-                    onAction: () => {
-                        resetServicesError();
-                        redirectToLogin(current_language);
+                        onClose();
+                        if (window.self === window.top) {
+                            window.location.replace('/');
+                        }
                     },
                 },
             };
@@ -127,12 +123,6 @@ const ServiceErrorSheet = observer(() => {
             primaryButtonLabel: action_button_props.primaryAction?.content,
             primaryButtonCallback: action_button_props.primaryAction?.onAction,
         };
-
-        if (action_button_props.secondaryAction) {
-            props.showSecondaryButton = true;
-            props.secondaryButtonLabel = action_button_props.secondaryAction.content;
-            props.secondaryButtonCallback = action_button_props.secondaryAction.onAction;
-        }
 
         return props;
     };

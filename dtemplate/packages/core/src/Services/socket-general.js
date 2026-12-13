@@ -1,7 +1,7 @@
 import { getPropertyValue, getSocketURL, mapErrorMessage } from '@deriv/shared';
 import { localize } from '@deriv-com/translations';
 
-import { clearTokens, generateOAuthURL } from './oauth';
+import { clearTokens } from './oauth';
 import WS from './ws-methods';
 
 import ServerTime from '_common/base/server_time';
@@ -100,10 +100,9 @@ const BinarySocketGeneral = (() => {
                 break;
             }
             case 'InvalidToken': {
-                // Do NOT reload — that causes an infinite loop when the token is gone.
-                // Instead clear tokens and redirect to a fresh OAuth login.
+                // Do NOT start a separate OAuth login or reload — the host site owns authentication.
                 clearTokens();
-                generateOAuthURL().then(url => window.location.replace(url));
+                client_store.cleanUp();
                 break;
             }
             default:
