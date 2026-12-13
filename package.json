@@ -7,8 +7,9 @@
     "node": "24.x"
   },
   "scripts": {
+    "predev": "node scripts/build-manual-trader.cjs --dev && node scripts/copy-manual-trader.cjs --dev",
     "dev": "rsbuild dev",
-    "build": "node scripts/build-d-circles.cjs && node scripts/fix-deriv-ui-paths.cjs && rsbuild build",
+    "build": "node scripts/build-d-circles.cjs && node scripts/build-manual-trader.cjs && node scripts/fix-deriv-ui-paths.cjs && rsbuild build && node scripts/copy-manual-trader.cjs",
     "test": "jest",
     "type-check": "tsc --noEmit",
     "generate:brand-css": "node scripts/generate-brand-css.cjs",

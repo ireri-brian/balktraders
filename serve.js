@@ -42,30 +42,34 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
-      const fallback = path.join(rootDir, 'index.html');
-      fs.readFile(fallback, (fallbackErr, content) => {
-        if (fallbackErr) {
-          res.writeHead(404);
-          res.end('Not found');
-          return;
-        }
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(content);
-      });
-      return;
-    }
+    const resolvedFilePath = !err && stats.isDirectory() ? path.join(filePath, 'index.html') : filePath;
 
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = mimeTypes[ext] || 'application/octet-stream';
-    fs.readFile(filePath, (readErr, content) => {
-      if (readErr) {
-        res.writeHead(500);
-        res.end('Server error');
+    fs.stat(resolvedFilePath, (resolvedErr, resolvedStats) => {
+      if (resolvedErr || !resolvedStats.isFile()) {
+        const fallback = path.join(rootDir, 'index.html');
+        fs.readFile(fallback, (fallbackErr, content) => {
+          if (fallbackErr) {
+            res.writeHead(404);
+            res.end('Not found');
+            return;
+          }
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.end(content);
+        });
         return;
       }
-      res.writeHead(200, { 'Content-Type': contentType });
-      res.end(content);
+
+      const ext = path.extname(resolvedFilePath).toLowerCase();
+      const contentType = mimeTypes[ext] || 'application/octet-stream';
+      fs.readFile(resolvedFilePath, (readErr, content) => {
+        if (readErr) {
+          res.writeHead(500);
+          res.end('Server error');
+          return;
+        }
+        res.writeHead(200, { 'Content-Type': contentType });
+        res.end(content);
+      });
     });
   });
 });

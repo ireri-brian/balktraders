@@ -7,3 +7,10 @@ out/
 .env.*.local
 *.log
 .env.production
+/public/manual-trader/
+/public/bot/preview/manual-trader/
+/ireri
+.ire
+*.ire
+
+

@@ -93,6 +93,7 @@ const AppWrapper = observer(() => {
     const hash = [
         'dashboard',
         'bot_builder',
+        'manual_trader',
         'd_circles',
         'free_bots',
         'bulk_trader',
@@ -429,6 +430,27 @@ const AppWrapper = observer(() => {
                                 }
                                 id='id-bot-builder'
                             />
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedChartLineCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='MANUAL TRADER' />
+                                    </>
+                                }
+                                id='id-manual-trader'
+                            >
+                                <div className='external-tab-frame'>
+                                    <iframe
+                                        src={`${process.env.NEXT_PUBLIC_APP_BUILD === 'true' ? '/bot/preview' : ''}/manual-trader/`}
+                                        title='Deriv Manual Trader'
+                                        allow='clipboard-read; clipboard-write'
+                                    />
+                                </div>
+                            </div>
                             <div
                                 label={
                                     <>
