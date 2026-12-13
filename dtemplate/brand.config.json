@@ -1,0 +1,74 @@
+{
+    "brand_name": "BALKTRADERS",
+    "brand_logo": "brand/platform-logo.svg",
+    "brand_logo_dark": "brand/platform-logo.svg",
+    "brand_domain": "balktraders.site",
+    "brand_hostname": {
+        "staging": "staging.balktraders.site",
+        "production": "beta.balktraders.site"
+    },
+    "platform": {
+        "name": "BALKTRADERS",
+        "description": "Trade with confidence.",
+        "logo": "brand/platform-logo.svg",
+        "home_url": "https://beta.balktraders.site",
+        "help_centre_url": "https://trade.deriv.com/help-centre"
+    },
+    "signup_url": {
+        "production": "https://home.deriv.com/dashboard/signup",
+        "staging": "https://staging-home.deriv.com/dashboard/signup"
+    },
+    "deposit_url": {
+        "staging": "https://staging.dtrader-template.pages.dev/transfer",
+        "production": "https://deriv-dtrader-ten.vercel.app/transfer"
+    },
+    "auth": {
+        "staging": "https://staging-auth.deriv.com",
+        "production": "https://auth.deriv.com",
+        "oauth_scopes": [
+            "trade",
+            "account_manage"
+        ],
+        "oauth_redirect_uri_staging": "https://staging.balktraders.site/manual-trader/",
+        "oauth_redirect_uri_production": "https://beta.balktraders.site/manual-trader/",
+        "oauth_app_id": "",
+        "oauth_client_id": "34dW9DIkkb8AWcPRK27Mh"
+    },
+    "derivws": {
+        "staging": "https://staging-api.derivws.com",
+        "production": "https://api.derivws.com"
+    },
+    "api_core": {
+        "staging": "staging-api-core.deriv.com",
+        "production": "api-core.deriv.com"
+    },
+    "api": {
+        "staging": "staging-api.deriv.com",
+        "production": "api.deriv.com"
+    },
+    "app_id": {
+        "staging": 16929,
+        "production": 16929
+    },
+    "colors": {
+        "primary": "#d62828",
+        "secondary": "#7fa9d1",
+        "tertiary": "#d9eaf7",
+        "success": "#648eaa",
+        "danger": "#b4232d",
+        "warning": "#f59e0b",
+        "info": "#7fa9d1",
+        "neutral": "#6b7280",
+        "black": "#0f172a",
+        "white": "#ffffff"
+    },
+    "color_variants": {
+        "auto_generate": true,
+        "lighten_percentage": 10,
+        "darken_percentage": 10
+    },
+    "features": {
+        "dark_mode": true,
+        "language_switcher": false
+    }
+}
