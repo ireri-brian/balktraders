@@ -2,6 +2,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/manual-trader", "destination": "/manual-trader/index.html" },
+    { "source": "/manual-trader/(.*)", "destination": "/manual-trader/index.html" },
     { "source": "/callback", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],

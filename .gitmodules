@@ -1,0 +1,3 @@
+[submodule "dtemplate"]
+	path = dtemplate
+	url = https://github.com/KYALO-STAR/deriv-dtrader-template
