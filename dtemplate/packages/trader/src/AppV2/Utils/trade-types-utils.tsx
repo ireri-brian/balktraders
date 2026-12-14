@@ -51,6 +51,30 @@ export const CONTRACT_LIST = {
 };
 
 export const AVAILABLE_CONTRACTS: TAvailableContract[] = [
+    // Digit Based
+    {
+        tradeType: 'Over/Under',
+        id: CONTRACT_LIST.OVER_UNDER,
+        for: [TRADE_TYPES.OVER_UNDER],
+        is_popular: true,
+        category: 'digit_based',
+        tooltip: <Localize i18n_default_text='Earn when final digit is over or under your number.' />,
+    },
+    {
+        tradeType: 'Even/Odd',
+        id: CONTRACT_LIST.EVEN_ODD,
+        for: [TRADE_TYPES.EVEN_ODD],
+        category: 'digit_based',
+        tooltip: <Localize i18n_default_text='Earn when final digit is even or odd.' />,
+    },
+    {
+        tradeType: 'Matches/Differs',
+        id: CONTRACT_LIST.MATCHES_DIFFERS,
+        for: [TRADE_TYPES.MATCH_DIFF],
+        is_popular: true,
+        category: 'digit_based',
+        tooltip: <Localize i18n_default_text='Earn when final digit matches or differs.' />,
+    },
     // Directional
     {
         tradeType: 'Rise/Fall',
@@ -108,30 +132,6 @@ export const AVAILABLE_CONTRACTS: TAvailableContract[] = [
         for: [TRADE_TYPES.TOUCH],
         category: 'directional',
         tooltip: <Localize i18n_default_text='Earn if price touches or avoids your barrier before expiry.' />,
-    },
-    // Digit Based
-    {
-        tradeType: 'Matches/Differs',
-        id: CONTRACT_LIST.MATCHES_DIFFERS,
-        for: [TRADE_TYPES.MATCH_DIFF],
-        is_popular: true,
-        category: 'digit_based',
-        tooltip: <Localize i18n_default_text='Earn when final digit matches or differs.' />,
-    },
-    {
-        tradeType: 'Over/Under',
-        id: CONTRACT_LIST.OVER_UNDER,
-        for: [TRADE_TYPES.OVER_UNDER],
-        is_popular: true,
-        category: 'digit_based',
-        tooltip: <Localize i18n_default_text='Earn when final digit is over or under your number.' />,
-    },
-    {
-        tradeType: 'Even/Odd',
-        id: CONTRACT_LIST.EVEN_ODD,
-        for: [TRADE_TYPES.EVEN_ODD],
-        category: 'digit_based',
-        tooltip: <Localize i18n_default_text='Earn when final digit is even or odd.' />,
     },
 ];
 
