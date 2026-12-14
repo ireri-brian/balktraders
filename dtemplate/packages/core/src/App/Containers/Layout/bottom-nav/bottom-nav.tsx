@@ -121,11 +121,9 @@ const BottomNav = observer(({ className }: BottomNavProps) => {
         const item = bottomNavItems[index];
 
         if (item.action === 'home') {
+            const homePath = window.location.pathname.startsWith('/bot/preview/') ? '/bot/preview/' : '/';
             sendBridgeEvent('trading:home', () => {
-                const brandUrl = getBrandUrl();
-                const lang_param = current_language ? `&lang=${encodeURIComponent(current_language)}` : '';
-                const curr = encodeURIComponent(currency || '');
-                window.location.href = `${brandUrl}/home?source=options&acc=options&curr=${curr}${lang_param}`;
+                window.location.assign(homePath);
             });
             return;
         }
