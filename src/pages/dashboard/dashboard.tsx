@@ -10,6 +10,7 @@ import OnboardTourHandler from '../tutorials/dbot-tours/onboarding-tour';
 import Announcements from './announcements';
 import Cards from './cards';
 import InfoPanel from './info-panel';
+import InteractiveHub from './interactive-hub';
 
 type TMobileIconGuide = {
     handleTabChange: (active_number: number) => void;
@@ -63,6 +64,7 @@ const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
                         </div>
                         <Cards has_dashboard_strategies={has_dashboard_strategies} is_mobile={!isDesktop} />
                     </div>
+                    <InteractiveHub handleTabChange={handleTabChange} />
                 </div>
             </div>
             <InfoPanel />

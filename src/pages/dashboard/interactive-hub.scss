@@ -1,0 +1,441 @@
+@use 'components/shared/styles/mixins' as *;
+
+.interactive-hub {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-bottom: 3.2rem;
+    width: 100%;
+
+    &__hero {
+        align-items: center;
+        background:
+            radial-gradient(circle at 90% 15%, rgb(214 40 40 / 22%), transparent 45%),
+            linear-gradient(135deg, rgb(15 23 42 / 90%), rgb(20 38 68 / 86%));
+        border: 1px solid rgb(127 169 209 / 28%);
+        border-radius: 1.6rem;
+        box-shadow: 0 1.2rem 3.2rem rgb(2 6 14 / 35%);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+        justify-content: space-between;
+        padding: 2.2rem 2.4rem;
+        backdrop-filter: blur(14px);
+
+        @include mobile-or-tablet-screen {
+            padding: 1.6rem;
+        }
+    }
+
+    &__hero-copy {
+        flex: 1 1 36rem;
+    }
+
+    &__eyebrow {
+        align-items: center;
+        background: rgb(214 40 40 / 18%);
+        border: 1px solid rgb(214 40 40 / 45%);
+        border-radius: 999px;
+        color: #ff8a8a;
+        display: inline-flex;
+        font-size: 1.1rem;
+        font-weight: 700;
+        gap: 0.5rem;
+        letter-spacing: 0.06em;
+        margin-bottom: 1rem;
+        padding: 0.35rem 1rem;
+    }
+
+    &__hero-title {
+        color: #f8fafc;
+        font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0 0 0.7rem;
+    }
+
+    &__hero-sub {
+        color: #cbd5e1;
+        font-size: 1.35rem;
+        line-height: 1.5;
+        margin: 0;
+        max-width: 62rem;
+    }
+
+    &__hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        @include mobile-or-tablet-screen {
+            width: 100%;
+        }
+    }
+
+    &__cta {
+        align-items: center;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        cursor: pointer;
+        display: inline-flex;
+        font-size: 1.35rem;
+        font-weight: 700;
+        gap: 0.6rem;
+        justify-content: center;
+        padding: 1rem 1.8rem;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+
+        &--primary {
+            background: linear-gradient(135deg, #ff444f, #d62828);
+            box-shadow: 0 0.6rem 1.8rem rgb(214 40 40 / 35%);
+            color: #fff;
+
+            &:hover {
+                box-shadow: 0 0.8rem 2.2rem rgb(214 40 40 / 50%);
+                transform: translateY(-1px);
+            }
+        }
+
+        &--secondary {
+            background: rgb(255 255 255 / 10%);
+            border-color: rgb(255 255 255 / 26%);
+            color: #f8fafc;
+
+            &:hover {
+                background: rgb(255 255 255 / 18%);
+                transform: translateY(-1px);
+            }
+        }
+
+        @include mobile-or-tablet-screen {
+            flex: 1 1 auto;
+            padding: 0.9rem 1.4rem;
+        }
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+    }
+
+    &__section-head {
+        align-items: flex-end;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        justify-content: space-between;
+    }
+
+    &__section-title {
+        color: #f8fafc;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.3rem;
+    }
+
+    &__section-desc {
+        color: #94a3b8;
+        font-size: 1.3rem;
+        margin: 0;
+    }
+
+    &__pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+
+        @include mobile-or-tablet-screen {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 0.4rem;
+            width: 100%;
+        }
+    }
+
+    &__pill {
+        background: rgb(15 23 42 / 65%);
+        border: 1px solid rgb(148 163 184 / 25%);
+        border-radius: 999px;
+        color: #cbd5e1;
+        cursor: pointer;
+        font-size: 1.25rem;
+        font-weight: 600;
+        padding: 0.6rem 1.3rem;
+        transition: all 150ms ease;
+        white-space: nowrap;
+
+        &:hover {
+            border-color: rgb(127 169 209 / 60%);
+            color: #fff;
+        }
+
+        &--active {
+            background: #ff444f;
+            border-color: #ff444f;
+            color: #fff;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        gap: 1.2rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        @include tablet-screen {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @include mobile-screen {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__card {
+        align-items: flex-start;
+        background: rgb(15 23 42 / 72%);
+        border: 1px solid rgb(148 163 184 / 20%);
+        border-radius: 1.4rem;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1.6rem;
+        text-align: left;
+        transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+        backdrop-filter: blur(10px);
+
+        &:hover {
+            background: rgb(22 34 58 / 88%);
+            border-color: rgb(127 169 209 / 55%);
+            transform: translateY(-2px);
+
+            .interactive-hub__card-arrow {
+                opacity: 1;
+                transform: translate(2px, -2px);
+            }
+        }
+
+        &--red .interactive-hub__card-icon {
+            background: rgb(255 68 79 / 16%);
+            color: #ff6b73;
+        }
+
+        &--blue .interactive-hub__card-icon {
+            background: rgb(56 189 248 / 16%);
+            color: #7dd3fc;
+        }
+
+        &--emerald .interactive-hub__card-icon {
+            background: rgb(16 185 129 / 16%);
+            color: #6ee7b7;
+        }
+
+        &--amber .interactive-hub__card-icon {
+            background: rgb(245 158 11 / 16%);
+            color: #fcd34d;
+        }
+    }
+
+    &__card-top {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    &__card-icon {
+        align-items: center;
+        border-radius: 1rem;
+        display: inline-flex;
+        height: 3.6rem;
+        justify-content: center;
+        width: 3.6rem;
+    }
+
+    &__card-badge {
+        background: rgb(255 255 255 / 8%);
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 999px;
+        color: #cbd5e1;
+        font-size: 1.05rem;
+        font-weight: 600;
+        padding: 0.25rem 0.8rem;
+    }
+
+    &__card-title {
+        align-items: center;
+        color: #f8fafc;
+        display: flex;
+        font-size: 1.5rem;
+        font-weight: 700;
+        gap: 0.4rem;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    &__card-arrow {
+        color: #94a3b8;
+        opacity: 0.65;
+        transition: transform 150ms ease, opacity 150ms ease;
+    }
+
+    &__card-desc {
+        color: #94a3b8;
+        font-size: 1.25rem;
+        line-height: 1.45;
+        margin: 0;
+    }
+
+    &__markets {
+        background: rgb(15 23 42 / 78%);
+        border: 1px solid rgb(148 163 184 / 22%);
+        border-radius: 1.6rem;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+    }
+
+    &__markets-tabs {
+        border-bottom: 1px solid rgb(148 163 184 / 18%);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        @include mobile-or-tablet-screen {
+            display: flex;
+            overflow-x: auto;
+        }
+    }
+
+    &__market-tab {
+        align-items: flex-start;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        color: #94a3b8;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 1.3rem 1.6rem;
+        text-align: left;
+        transition: all 150ms ease;
+        white-space: nowrap;
+
+        span {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        small {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        &:hover {
+            background: rgb(255 255 255 / 4%);
+            color: #f8fafc;
+        }
+
+        &--active {
+            background: rgb(255 68 79 / 10%);
+            border-bottom-color: #ff444f;
+            color: #fff;
+        }
+    }
+
+    &__market-panel {
+        align-items: flex-end;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+        justify-content: space-between;
+        padding: 2rem;
+
+        @include mobile-or-tablet-screen {
+            padding: 1.5rem;
+        }
+    }
+
+    &__market-info {
+        display: flex;
+        flex: 1 1 42rem;
+        flex-direction: column;
+        gap: 1.2rem;
+
+        p {
+            color: #cbd5e1;
+            font-size: 1.35rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+    }
+
+    &__market-header {
+        align-items: center;
+        display: flex;
+        gap: 1rem;
+
+        h5 {
+            color: #f8fafc;
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 0;
+        }
+    }
+
+    &__market-status {
+        background: rgb(16 185 129 / 16%);
+        border: 1px solid rgb(16 185 129 / 40%);
+        border-radius: 999px;
+        color: #6ee7b7;
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 0.25rem 0.9rem;
+    }
+
+    &__tags-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    &__tags-label {
+        color: #94a3b8;
+        font-size: 1.15rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    &__tag {
+        background: rgb(255 255 255 / 7%);
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 0.7rem;
+        color: #e2e8f0;
+        font-size: 1.2rem;
+        font-weight: 500;
+        padding: 0.4rem 0.9rem;
+
+        &--contract {
+            background: rgb(127 169 209 / 14%);
+            border-color: rgb(127 169 209 / 32%);
+            color: #bae6fd;
+        }
+    }
+
+    &__market-action {
+        display: flex;
+
+        @include mobile-or-tablet-screen {
+            width: 100%;
+        }
+    }
+}
+
