@@ -147,7 +147,7 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
                     </span>
                     <div className='acc-info__content'>
                         <div className='acc-info__account-type-header'>
-                            <Text as='p' size='xs' className='acc-info__account-type acc-info__account-type--visually-hidden'>
+                            <Text as='p' size='xs' className='acc-info__account-type'>
                                 {isActiveAccountMarketingCR ? (
                                     <Localize i18n_default_text='Real account' />
                                 ) : isVirtual ? (
@@ -195,48 +195,69 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
             </AccountInfoWrapper>
 
             {isOpen && (
-                <div className='acc-dropdown' role='listbox'>
-                    {formattedAccounts.map(account => (
-                        <div key={account.loginid}>
-                            <div
-                                role='option'
-                                aria-selected={account.isActive}
-                                tabIndex={0}
-                                className={classNames('acc-dropdown__account', {
-                                    'acc-dropdown__account--selected': account.isActive,
-                                    'acc-dropdown__account--virtual': account.isVirtual,
-                                })}
-                                onClick={() => !account.isActive && handleAccountSelect(account.loginid)}
-                                onKeyDown={e => {
-                                    if (!account.isActive && (e.key === 'Enter' || e.key === ' ')) {
-                                        e.preventDefault();
-                                        handleAccountSelect(account.loginid);
-                                    }
-                                }}
-                            >
-                                <Text
-                                    size='xxxs'
-                                    className={classNames('acc-dropdown__account-type', {
-                                        'acc-dropdown__account-type--virtual': account.isVirtual,
-                                    })}
-                                >
-                                    {account.isVirtual ? (
-                                        <Localize i18n_default_text='Demo account' />
-                                    ) : (
-                                        <Localize i18n_default_text='Real account' />
-                                    )}
-                                </Text>
-                                <Text size='xs' weight='bold' className='acc-dropdown__balance'>
-                                    {account.currency ? (
-                                        `${account.balance} ${getCurrencyDisplayCode(account.currency)}`
-                                    ) : (
-                                        <Localize i18n_default_text='No currency assigned' />
-                                    )}
-                                </Text>
-                            </div>
+                <div className='acc-dropdown'>
+                    <p id='dt_acc_dropdown_heading' className='acc-dropdown__heading'>
+                        <Localize i18n_default_text='Choose an account type' />
+                    </p>
+                    <div className='acc-dropdown__options' role='listbox' aria-labelledby='dt_acc_dropdown_heading'>
+                        {[
+                            { type: 'real', isVirtual: false },
+                            { type: 'demo', isVirtual: true },
+                        ].map(group => {
+                            const accounts = formattedAccounts.filter(account => account.isVirtual === group.isVirtual);
+                            if (accounts.length === 0) return null;
 
-                        </div>
-                    ))}
+                            const groupTitleId = `dt_acc_dropdown_${group.type}_heading`;
+                            return (
+                                <div
+                                    key={group.type}
+                                    className='acc-dropdown__group'
+                                    role='group'
+                                    aria-labelledby={groupTitleId}
+                                >
+                                    <p id={groupTitleId} className='acc-dropdown__group-title'>
+                                        {group.isVirtual ? (
+                                            <Localize i18n_default_text='Demo accounts' />
+                                        ) : (
+                                            <Localize i18n_default_text='Real accounts' />
+                                        )}
+                                    </p>
+                                    {accounts.map(account => (
+                                        <div
+                                            key={account.loginid}
+                                            role='option'
+                                            aria-selected={account.isActive}
+                                            tabIndex={0}
+                                            className={classNames('acc-dropdown__account', {
+                                                'acc-dropdown__account--selected': account.isActive,
+                                                'acc-dropdown__account--virtual': account.isVirtual,
+                                            })}
+                                            onClick={() => !account.isActive && handleAccountSelect(account.loginid)}
+                                            onKeyDown={e => {
+                                                if (!account.isActive && (e.key === 'Enter' || e.key === ' ')) {
+                                                    e.preventDefault();
+                                                    handleAccountSelect(account.loginid);
+                                                }
+                                            }}
+                                        >
+                                            <Text size='xs' weight='bold' className='acc-dropdown__balance'>
+                                                {account.currency ? (
+                                                    `${account.balance} ${getCurrencyDisplayCode(account.currency)}`
+                                                ) : (
+                                                    <Localize i18n_default_text='No currency assigned' />
+                                                )}
+                                            </Text>
+                                            {account.isActive && (
+                                                <span className='acc-dropdown__selected-indicator' aria-hidden='true'>
+                                                    <Localize i18n_default_text='Current' />
+                                                </span>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            );
+                        })}
+                    </div>
                 </div>
             )}
         </div>

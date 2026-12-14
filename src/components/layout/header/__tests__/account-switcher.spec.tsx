@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import AccountSwitcher from '../account-switcher';
 
 const mockCheckAndRegenerateWebSocket = jest.fn();
@@ -111,7 +111,7 @@ describe('AccountSwitcher', () => {
         expect(screen.getByText('Real account')).toBeInTheDocument();
         expect(screen.queryByText('CR123')).not.toBeInTheDocument();
         expect(screen.queryByText('✓')).not.toBeInTheDocument();
-        expect(screen.getByText('R')).toBeInTheDocument();
+        expect(screen.getByTestId('dt_acc_info').querySelector('img')).toHaveAttribute('src', '/real.svg');
         expect(screen.getByTestId('dt_balance')).toHaveTextContent('100.00 USD');
     });
 
@@ -119,6 +119,13 @@ describe('AccountSwitcher', () => {
         render(<AccountSwitcher activeAccount={mockActiveAccount} />);
         fireEvent.click(screen.getByTestId('dt_acc_info'));
         expect(screen.getByRole('listbox')).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'Demo accounts' })).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'Real accounts' })).toBeInTheDocument();
+    });
+
+    it('shows the active account type in the header', () => {
+        render(<AccountSwitcher activeAccount={mockActiveAccount} />);
+        expect(screen.getByText('Real account')).toBeVisible();
     });
 
     it('does not open dropdown when bot is running via run_panel', () => {
@@ -174,6 +181,31 @@ describe('AccountSwitcher', () => {
         const inactiveOption = options.find(o => o.getAttribute('aria-selected') === 'false');
         if (inactiveOption) fireEvent.click(inactiveOption);
         expect(setItemSpy).toHaveBeenCalledWith('active_loginid', 'VRTC456');
+        expect(mockCheckAndRegenerateWebSocket).toHaveBeenCalledTimes(1);
+        setItemSpy.mockRestore();
+    });
+
+    it('switches from a demo account to a real account from the grouped dropdown', () => {
+        const { useApiBase } = require('@/hooks/useApiBase');
+        useApiBase.mockReturnValue({ accountList: mockAccountList, activeLoginid: 'VRTC456' });
+        const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
+
+        render(
+            <AccountSwitcher
+                activeAccount={{
+                    ...mockActiveAccount,
+                    loginid: 'VRTC456',
+                    balance: '9992.15',
+                    isVirtual: true,
+                    is_virtual: 1,
+                }}
+            />
+        );
+        fireEvent.click(screen.getByTestId('dt_acc_info'));
+        fireEvent.click(within(screen.getByRole('group', { name: 'Real accounts' })).getByRole('option'));
+
+        expect(setItemSpy).toHaveBeenCalledWith('active_loginid', 'CR123');
+        expect(setItemSpy).toHaveBeenCalledWith('account_type', 'real');
         expect(mockCheckAndRegenerateWebSocket).toHaveBeenCalledTimes(1);
         setItemSpy.mockRestore();
     });

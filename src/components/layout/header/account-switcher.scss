@@ -142,18 +142,7 @@
         line-height: 1;
         margin: 0;
         font-size: var(--text-size-xxs);
-
-        &--visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
+        color: #a7f5cf;
     }
 
     &__avatar {
@@ -824,16 +813,47 @@
     box-shadow: 0 8px 16px 0 var(--shadow-menu);
     overflow: hidden;
 
+    &__heading {
+        margin: 0;
+        padding: 1rem 1.6rem 0.6rem;
+        color: var(--text-less-prominent);
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    &__options {
+        padding-bottom: 0.4rem;
+    }
+
+    &__group {
+        padding: 0 0.6rem 0.5rem;
+
+        & + & {
+            border-top: 1px solid var(--general-section-1);
+        }
+    }
+
+    &__group-title {
+        margin: 0;
+        padding: 0.7rem 1rem 0.35rem;
+        color: var(--text-less-prominent);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
     &__account {
         display: flex;
-        flex-direction: column;
-        padding: .8rem 1.6rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 4.4rem;
+        padding: 0.8rem 1rem;
         cursor: pointer;
         background: var(--general-main-2);
-
-        &:not(:last-child) {
-            border-bottom: 1px solid var(--general-section-1);
-        }
+        border-radius: 0.6rem;
+        transition: background-color 160ms ease;
 
         &:hover:not(.acc-dropdown__account--selected) {
             background: var(--state-hover);
@@ -845,21 +865,17 @@
         }
     }
 
-    &__account-type {
-        color: var(--status-success);
-        margin-bottom: 0.1rem;
-        line-height: 1.2;
-        font-size: 1.4rem;
-
-        &--virtual {
-            color: $color-yellow;
-        }
-    }
-
     &__balance {
         color: var(--text-prominent);
         line-height: 1.4;
         font-size: 1.2rem;
+    }
+
+    &__selected-indicator {
+        flex: 0 0 auto;
+        color: #a7f5cf;
+        font-size: 1rem;
+        font-weight: 700;
     }
 
     // ── Marketing demo reset button ──────────────────────────────────────────
