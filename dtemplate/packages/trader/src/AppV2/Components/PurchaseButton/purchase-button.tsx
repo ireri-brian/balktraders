@@ -107,6 +107,25 @@ const PurchaseButton = observer(({ onPurchaseSuccess }: TPurchaseButtonProps = {
     const is_modal_error = checkIsServiceModalError({ services_error });
     const is_accu_sell_disabled = !is_valid_to_sell || active_accu_contract?.is_sell_requested;
 
+    const getSingleButtonLabel = (trade_type: string) => {
+        switch (trade_type.toUpperCase()) {
+            case 'DIGITOVER':
+                return localize('Buy Over');
+            case 'DIGITUNDER':
+                return localize('Buy Under');
+            case 'DIGITMATCH':
+                return localize('Buy Matches');
+            case 'DIGITDIFF':
+                return localize('Buy Differs');
+            case 'DIGITEVEN':
+                return localize('Buy Even');
+            case 'DIGITODD':
+                return localize('Buy Odd');
+            default:
+                return localize('Buy');
+        }
+    };
+
     const getButtonType = (index: number, trade_type: string) => {
         const tab_index = getTradeTypeTabsList(contract_type).findIndex(tab => tab.contract_type === trade_type);
         const button_index = tab_index < 0 ? index : tab_index;
@@ -223,10 +242,8 @@ const PurchaseButton = observer(({ onPurchaseSuccess }: TPurchaseButtonProps = {
                                     size='lg'
                                     label={
                                         is_single_button
-                                            ? // [AI]
-                                              localize('Buy')
-                                            : // [/AI]
-                                              getContractTypeDisplay(trade_type, {
+                                            ? getSingleButtonLabel(trade_type)
+                                            : getContractTypeDisplay(trade_type, {
                                                   isHighLow: is_high_low,
                                                   showButtonName: true,
                                               })
