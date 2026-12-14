@@ -1,1 +1,17 @@
-callback 
+1. Mobile Navigation (Biggest UX Win)
+main.tsx currently has 14 horizontal tabs (dashboard, bot_builder, manual_trader, d_circles, free_bots, bulk_trader, signal_zone, scanner, matches_hub, chart, deriv_t_view, copy_trading, analysis, tutorial).
+On a phone, scrolling a 14-tab strip is hard to discover. Grouping into 4–5 clean mobile bottom-nav categories (e.g. Home, Bots, Manual, Tools/Signals, More) would make it feel like a native mobile app.
+2. Fix Pre-Existing TypeScript / Runtime Bugs
+Running npm run type-check earlier surfaced ~14 pre-existing TS errors, including potential runtime crashes like:
+Cannot find name 'isMobile' in src/components/trade-animation/trade-animation.tsx
+Cannot find name 'isDemoAccount' in src/pages/copy-trading/index.tsx
+Type mismatches in src/components/over-under-engine/index.tsx and src/stores/copy-trading-store.ts
+Fixing those would prevent silent/random crashes on mobile.
+3. Logged-Out & Demo/Real Clarity on /manual-trader/
+If a user bookmarks /manual-trader/ and opens it while logged out, adding a slim top banner/pill ("Log in on Balktraders to trade" → /) avoids confusion.
+Making Demo vs. Real visually unmistakable on mobile (e.g., colored pill/badge) helps prevent accidental real-account trades.
+4. Mobile Load Speed & Caching (vercel.json)
+Currently vercel.json only sets Cache-Control: public, max-age=31536000, immutable on /static/(.*).
+Adding immutable caching for /manual-trader/js/(.*) and /manual-trader/css/(.*) (which are content-hashed) will make repeat mobile visits to Manual Trader load much faster on cellular connections.
+5. Build Speed (When Ready)
+Parallelizing reports + trader in build-manual-trader.cjs and turning off .js.map generation in production would noticeably speed up Vercel deploys without changing how anything works.

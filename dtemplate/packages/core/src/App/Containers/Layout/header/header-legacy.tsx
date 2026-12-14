@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
 
-import { DerivProductBrandLightDerivTraderLogoIcon } from '@deriv/quill-icons';
 import { observer, useStore } from '@deriv/stores';
 import { useDevice } from '@deriv-com/ui';
 
@@ -36,8 +35,23 @@ const HeaderLegacy = observer(() => {
         >
             <div className='header__menu-items'>
                 {isMobile && (
-                    <div className='header__logo'>
-                        <DerivProductBrandLightDerivTraderLogoIcon height='32px' width='32px' />
+                    <div
+                        className='header__logo'
+                        onClick={() => {
+                            const homePath = window.location.pathname.startsWith('/bot/preview/')
+                                ? '/bot/preview/'
+                                : '/';
+                            window.location.assign(homePath);
+                        }}
+                        style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                    >
+                        <img
+                            src={`${window.location.pathname.startsWith('/bot/preview/') ? '/bot/preview' : ''}/balktraders-logo.png`}
+                            alt='BALKTRADERS'
+                            height={32}
+                            width={32}
+                            style={{ borderRadius: 6, objectFit: 'contain' }}
+                        />
                     </div>
                 )}
                 {is_logging_in ? (

@@ -42,9 +42,9 @@ const AccountActionsComponent = observer(() => {
         }
     }, [isLoading, accounts, error, setIsSwitchingAccount]);
 
-    // Unified auth: the host site owns login, signup, and account switching.
-    // Never render a separate login/signup bar or duplicate account header.
-    return null;
+    // Unified auth: never show separate login/signup buttons, and hide when embedded.
+    // In standalone full-screen mode (/manual-trader/), show the balance/switcher when logged in.
+    if (isEmbeddedMode() || !is_logged_in) return null;
 
     // Determine account types available
     const hasOnlyDemoAccounts = accounts.length > 0 && accounts.every(acc => acc.account_type === 'demo');
