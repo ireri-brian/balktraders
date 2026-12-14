@@ -6,6 +6,7 @@ import LocalStorageSyncWrapper from '@/components/localStorage-sync-wrapper';
 import RoutePromptDialog from '@/components/route-prompt-dialog';
 import DevToolsGuard from '@/components/devtools-guard/devtools-guard';
 import IndexNavigatorLoader from '@/components/loader/index-navigator-loader';
+import ChunkLoader from '@/components/loader/chunk-loader';
 import { useAccountSwitching } from '@/hooks/useAccountSwitching';
 import { useLanguageFromURL } from '@/hooks/useLanguageFromURL';
 import { StoreProvider } from '@/hooks/useStore';
@@ -38,8 +39,14 @@ const router = createBrowserRouter(
         <Route
             path='/'
             element={
-                    <Suspense
-                    fallback={<IndexNavigatorLoader />}
+                <Suspense
+                    fallback={
+                        sessionStorage.getItem('balktraders_session_loaded') === '1' ? (
+                            <ChunkLoader />
+                        ) : (
+                            <IndexNavigatorLoader />
+                        )
+                    }
                 >
                     <TranslationProvider defaultLang='EN' i18nInstance={i18nInstance}>
                         <LanguageHandler>

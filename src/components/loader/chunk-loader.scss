@@ -1,0 +1,26 @@
+.chunk-loader-overlay {
+    align-items: center;
+    background: rgb(8 13 23 / 38%);
+    backdrop-filter: blur(2px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    inset: 0;
+    justify-content: center;
+    position: fixed;
+    z-index: 9999;
+
+    &__svg {
+        background: transparent;
+        display: block;
+        height: 9.6rem;
+        width: 9.6rem;
+    }
+
+    &__message {
+        color: #f8fafc;
+        font-size: 1.4rem;
+        font-weight: 500;
+        text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
+    }
+}

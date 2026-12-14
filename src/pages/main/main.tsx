@@ -111,6 +111,7 @@ const AppWrapper = observer(() => {
     const navigate = useNavigate();
     const [left_tab_shadow, setLeftTabShadow] = useState<boolean>(false);
     const [right_tab_shadow, setRightTabShadow] = useState<boolean>(false);
+    const [is_navigating_manual_trader, setIsNavigatingManualTrader] = useState<boolean>(false);
 
     // Trade type modal state
     const [tradeTypeModalState, setTradeTypeModalState] = useState(getModalState());
@@ -379,6 +380,7 @@ const AppWrapper = observer(() => {
     const handleTabChange = React.useCallback(
         (tab_index: number) => {
             if (tab_index === DBOT_TABS.MANUAL_TRADER) {
+                setIsNavigatingManualTrader(true);
                 const manualTraderPath = `${process.env.NEXT_PUBLIC_APP_BUILD === 'true' ? '/bot/preview' : ''}/manual-trader/`;
                 window.location.assign(manualTraderPath);
                 return;
@@ -401,6 +403,7 @@ const AppWrapper = observer(() => {
     // [/AI]
     return (
         <React.Fragment>
+            {is_navigating_manual_trader && <ChunkLoader />}
             <div className='main'>
                 <div
                     className={classNames('main__container', {
