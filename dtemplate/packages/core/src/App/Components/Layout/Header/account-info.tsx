@@ -28,15 +28,14 @@ const AccountInfo = observer(
 
         // Get client data from store
         const { client } = useStore();
-        const { loginid, balance, currency } = client;
+        const { loginid, balance, currency, is_virtual } = client;
 
         // Dropdown open/close state
         const [is_dropdown_open, setIsDropdownOpen] = React.useState(false);
         const dropdown_ref = React.useRef<HTMLDivElement>(null);
 
-        const accountType = getAccountType();
-        const accountTypeHeader = accountType === 'real' ? localize('Real account') : localize('Demo account');
-        const isDemoAccount = accountType === 'demo';
+        const isDemoAccount = Boolean(is_virtual ?? getAccountType() === 'demo');
+        const accountTypeHeader = isDemoAccount ? localize('Demo account') : localize('Real account');
 
         const formattedBalance = balance != null ? formatMoney(currency, balance, true) : undefined;
 

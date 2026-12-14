@@ -611,8 +611,8 @@ export default class ClientStore extends BaseStore {
         sessionStorage.setItem('active_loginid', account_id);
 
         // Update account_type so is_virtual computed reflects the switched account immediately.
-        // DEM-prefixed IDs are demo accounts; all others are real.
-        const switched_account_type = account_id.startsWith('DEM') ? 'demo' : 'real';
+        // DEM/VRT-prefixed IDs are demo accounts; all others are real.
+        const switched_account_type = /^(DEM|VRT)/i.test(account_id) ? 'demo' : 'real';
         localStorage.setItem('account_type', switched_account_type);
 
         // Update the store's loginid immediately so components don't render stale data
@@ -632,11 +632,13 @@ export default class ClientStore extends BaseStore {
         try {
             const ws_url = await fetchOTP(account_id);
             BinarySocket.setWSUrl(ws_url);
+            BinarySocket.closeAndOpenNewConnection();
+            await BinarySocket.wait('balance');
         } catch (error) {
             // eslint-disable-next-line no-console
-            console.error('[Auth] Failed to fetch OTP for account switch:', error);
+            console.error('[Auth] Failed to switch account:', error);
+        } finally {
+            this.root_store.ui.setIsSwitchingAccount(false);
         }
-
-        BinarySocket.closeAndOpenNewConnection();
     }
 }

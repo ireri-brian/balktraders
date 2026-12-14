@@ -56,6 +56,7 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
             // Route marketing accounts through their demo account for trading
             const tradingLoginid = getMarketingTradingAccount(selectedLoginid);
             localStorage.setItem('active_loginid', tradingLoginid);
+            localStorage.setItem('account_type', isDemoAccount(tradingLoginid) ? 'demo' : 'real');
             client?.checkAndRegenerateWebSocket();
             setIsOpen(false);
         },

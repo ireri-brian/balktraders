@@ -378,33 +378,11 @@ export default class ClientStore {
                 const { DerivWSAccountsService } = await import('@/services/derivws-accounts.service');
                 DerivWSAccountsService.clearCache();
 
-                this.account_list = [];
-
-                this.accounts = {};
-                this.setIsLoggedIn(false);
-
-                this.balance = '0';
-                this.currency = 'USD';
-
-                this.all_accounts_balance = null;
-
-                localStorage.removeItem('accountsList');
-                localStorage.removeItem('authToken');
-                localStorage.removeItem('clientAccounts');
-                localStorage.removeItem('account_type'); // Clear account type on logout
-                removeCookies('client_information');
-
-                setIsAuthorized(false);
-                setAccountList([]);
-                setAuthData(null);
-
-                this.setIsLoggingOut(false);
-
-                // disable livechat
-                window.LC_API?.close_chat?.();
-                window.LiveChatWidget?.call('hide');
+                const isDemo = active_login_id.startsWith('VRT') || active_login_id.startsWith('VRTC') || active_login_id.startsWith('DEM');
+                localStorage.setItem('account_type', isDemo ? 'demo' : 'real');
 
                 // Force create a new connection with the current active login ID
+                // without flashing a logged-out / 0-balance state during the switch.
                 // Wrap the potentially failing init call in a try-catch
                 try {
                     await api_base.init(true); // ✅ Await the async call
