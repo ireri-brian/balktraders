@@ -1563,3 +1563,20 @@ body.theme--dark .bot-dashboard .tab__dashboard .tab__dashboard__table__block:ho
 .bot-dashboard .tab__dashboard .tab__dashboard__table__block:hover {
     box-shadow: none !important;
 }
+
+.bot-dashboard {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    .tab__dashboard {
+        height: auto !important;
+        min-height: 100%;
+        overflow: visible !important;
+
+        &__content {
+            height: auto !important;
+            overflow: visible !important;
+            padding-inline: clamp(1.2rem, 3vw, 3.2rem);
+        }
+    }
+}
