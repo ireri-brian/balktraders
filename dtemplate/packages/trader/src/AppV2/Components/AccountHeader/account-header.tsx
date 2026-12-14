@@ -118,6 +118,17 @@ const AccountHeader = observer(
                         })}
                         onClick={hasOnlyDemoAccounts ? undefined : toggleDropdown}
                     >
+                        <img
+                            src={`${window.location.pathname.startsWith('/bot/preview/') ? '/bot/preview' : ''}/${is_virtual ? 'demo.svg' : 'real.svg'}`}
+                            alt=''
+                            style={{
+                                width: 24,
+                                height: 24,
+                                flexShrink: 0,
+                                objectFit: 'contain',
+                                marginInlineEnd: 8,
+                            }}
+                        />
                         <div
                             className={classNames('account-header__content', {
                                 'account-header__content--active': is_dropdown_open,

@@ -8,6 +8,7 @@ import { useApiBase } from '@/hooks/useApiBase';
 import { useMarketingBalance } from '@/hooks/useMarketingBalance';
 import { useStore } from '@/hooks/useStore';
 import { isDemoAccount } from '@/utils/account-helpers';
+import { isPreviewMode, PREVIEW_BASE_PATH } from '@/utils/is-preview-mode';
 import { getMarketingTradingAccount } from '@/utils/marketing-balance';
 import { Localize } from '@deriv-com/translations';
 import { TAccountSwitcher } from './common/types';
@@ -137,7 +138,11 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
                 >
                     <span className='acc-info__id' aria-hidden='true'></span>
                     <span className='acc-info__avatar' aria-hidden='true'>
-                        {isVirtual && !isActiveAccountMarketingCR ? 'D' : 'R'}
+                        <img
+                            src={`${isPreviewMode() ? PREVIEW_BASE_PATH : ''}/${isVirtual && !isActiveAccountMarketingCR ? 'demo.svg' : 'real.svg'}`}
+                            alt=''
+                            className='acc-info__avatar-img'
+                        />
                     </span>
                     <div className='acc-info__content'>
                         <div className='acc-info__account-type-header'>

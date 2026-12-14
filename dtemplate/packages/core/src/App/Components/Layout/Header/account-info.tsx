@@ -76,6 +76,17 @@ const AccountInfo = observer(
                                 })}
                                 onClick={hasOnlyDemoAccounts ? undefined : toggleDropdown}
                             >
+                                <img
+                                    src={`${window.location.pathname.startsWith('/bot/preview/') ? '/bot/preview' : ''}/${isDemoAccount ? 'demo.svg' : 'real.svg'}`}
+                                    alt=''
+                                    style={{
+                                        width: '2.4rem',
+                                        height: '2.4rem',
+                                        flexShrink: 0,
+                                        objectFit: 'contain',
+                                        marginInlineEnd: '0.6rem',
+                                    }}
+                                />
                                 <div className='acc-info__content'>
                                     <div className='acc-info__account-type-header'>
                                         <Text

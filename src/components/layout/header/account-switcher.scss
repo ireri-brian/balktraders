@@ -169,6 +169,14 @@
         font-size: 1.5rem;
         font-weight: 900;
         box-shadow: inset 0 0 0.7rem rgb(59 130 246 / 18%);
+        overflow: hidden;
+
+        &-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
     }
 
     &--is-virtual {

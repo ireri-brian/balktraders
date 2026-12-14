@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Demo trading D logo</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#168BFF"/>
+      <stop offset=".55" stop-color="#0757E8"/>
+      <stop offset="1" stop-color="#092B9B"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#08A9F4"/>
+      <stop offset="1" stop-color="#36D5FF"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#00BFA5"/>
+      <stop offset="1" stop-color="#24E58B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Letter D: a bold rounded geometric mark with a transparent counter -->
+  <path fill="url(#blue)" fill-rule="evenodd" d="
+    M15 13 H57
+    C82 13 98 29 98 52
+    C98 68 90 81 77 89
+    C70 94 62 98 53 100
+    L15 106 Z
+    M29 29 V88
+    L51 85
+    C70 81 82 69 82 52
+    C82 38 72 29 56 29 Z"/>
+
+  <!-- Rising bars inside the D -->
+  <path fill="url(#bars)" d="
+    M34 72 Q34 69 37 69 H43 Q46 69 46 72 V86 L34 88 Z
+    M50 59 Q50 56 53 56 H59 Q62 56 62 59 V83 L50 85 Z
+    M66 46 Q66 43 69 43 H75 Q78 43 78 46 V78 L66 82 Z"/>
+
+  <!-- Upward momentum stroke and arrowhead -->
+  <path fill="url(#arrow)" d="
+    M8 91
+    C29 101 57 96 80 82
+    C94 73 104 61 111 47
+    L103 44
+    Q101 43 103 41
+    L119 29
+    Q122 27 123 31
+    L126 52
+    Q126 55 123 53
+    L116 49
+    C107 69 94 85 76 96
+    C51 111 24 112 8 98
+    Q5 95 8 91 Z"/>
+</svg>
