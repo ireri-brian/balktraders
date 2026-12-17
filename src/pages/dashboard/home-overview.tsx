@@ -224,7 +224,7 @@ const HomeOverview = observer(({ handleTabChange }: THomeOverviewProps) => {
                     </div>
                 </div>
                 <div className='pulse-home__portrait'>
-                    <img src='/assets/pulse-happy-trader.jpg' alt='Smiling woman enjoying a quiet moment' />
+                    <img src='/assets/pulse-trading-phone.png' alt='Hand holding a smartphone showing a trading chart' />
                     <div className='pulse-home__portrait-caption'>
                         <span className='pulse-home__portrait-caption-icon' aria-hidden='true'>
                             <svg viewBox='0 0 24 24'>
