@@ -138,6 +138,8 @@ const Tabs = ({
     };
 
     const valid_children = children.filter(child => child);
+    const is_main_navigation = className === 'main__tabs';
+    const active_child_id = valid_children[active_tab_index]?.props?.id;
 
     if (is_scrollable) {
         tab_width = 'unset';
@@ -156,6 +158,9 @@ const Tabs = ({
         >
             <div className={classNames({ [`dc-tabs__list--header--${className}`]: className })}>
                 <ul
+                    role={is_main_navigation ? 'tablist' : undefined}
+                    aria-label={is_main_navigation ? 'Trading tools' : undefined}
+                    aria-orientation={is_main_navigation ? 'horizontal' : undefined}
                     className={classNames('dc-tabs__list', {
                         'dc-tabs__list--top': top,
                         'dc-tabs__list--border-bottom': has_bottom_line,
@@ -222,6 +227,10 @@ const Tabs = ({
                 className={classNames('dc-tabs__content', {
                     [`dc-tabs__content--${className}`]: className,
                 })}
+                id={is_main_navigation && active_child_id ? `${active_child_id}-panel` : undefined}
+                role={is_main_navigation ? 'tabpanel' : undefined}
+                aria-labelledby={is_main_navigation ? active_child_id : undefined}
+                tabIndex={is_main_navigation ? 0 : undefined}
             >
                 {React.Children.map(children, (child, index) => {
                     if (!child) return null;

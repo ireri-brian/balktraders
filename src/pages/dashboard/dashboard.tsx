@@ -11,6 +11,7 @@ import Announcements from './announcements';
 import Cards from './cards';
 import InfoPanel from './info-panel';
 import InteractiveHub from './interactive-hub';
+import HomeOverview from './home-overview';
 
 type TMobileIconGuide = {
     handleTabChange: (active_number: number) => void;
@@ -31,6 +32,7 @@ const DashboardComponent = observer(({ handleTabChange }: TMobileIconGuide) => {
                 })}
             >
                 <div className='tab__dashboard__content'>
+                    <HomeOverview handleTabChange={handleTabChange} />
                     {client.is_logged_in && (
                         <Announcements is_mobile={!isDesktop} is_tablet={isTablet} handleTabChange={handleTabChange} />
                     )}

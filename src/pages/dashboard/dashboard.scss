@@ -1574,9 +1574,13 @@ body.theme--dark .bot-dashboard .tab__dashboard .tab__dashboard__table__block:ho
         overflow: visible !important;
 
         &__content {
+            box-sizing: border-box;
             height: auto !important;
+            max-width: 100%;
+            min-width: 0;
             overflow: visible !important;
             padding-inline: clamp(1.2rem, 3vw, 3.2rem);
+            width: 100%;
         }
     }
 }

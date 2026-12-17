@@ -6,7 +6,25 @@ import { useStore } from '@/hooks/useStore';
 import { DBOT_TABS } from '@/constants/bot-contents';
 import { Localize } from '@deriv-com/translations';
 import OverUnderEngine from '@/components/over-under-engine';
+import { createFolderBotEntries, type BotEntry, type MiniTab } from './bot-catalog';
 import './free-bots.scss';
+
+type BotXmlModule = { default: string };
+type BotXmlContext = {
+    (request: string): Promise<BotXmlModule>;
+    keys(): string[];
+};
+
+const free_bot_xml_context = (
+    require as typeof require & {
+        context: (
+            directory: string,
+            recursive: boolean,
+            pattern: RegExp,
+            mode: 'lazy'
+        ) => BotXmlContext;
+    }
+).context('./bots/', false, /\.xml$/, 'lazy');
 
 const BookmarkIcon = () => (
     <svg viewBox='0 0 24 24' width='13' height='13' fill='none' stroke='currentColor' strokeWidth='2'>
@@ -19,8 +37,6 @@ const LoadBotIcon = () => (
         <path d='M12 3v12m0 0-4-4m4 4 4-4M4 21h16' strokeLinecap='round' strokeLinejoin='round' />
     </svg>
 );
-
-type MiniTab = 'POPULAR' | 'NORMAL' | 'PREMIUM' | 'CLASSICS' | 'AI BOTS' | 'NEW BOTS';
 
 const MINI_TABS: MiniTab[] = ['POPULAR', 'NORMAL', 'PREMIUM', 'CLASSICS', 'AI BOTS', 'NEW BOTS'];
 
@@ -60,75 +76,7 @@ const TAB_CONFIG: Record<MiniTab, { badge: string; cardBorder: string }> = {
     },
 };
 
-type BotEntry = {
-    id: string;
-    xml_file: string;
-    name: string;
-    description: string;
-    tab: MiniTab;
-    difficulty: string;
-};
-
-// ─── Add bots here ────────────────────────────────────────────────────────────
-// Each entry needs: id (unique), xml_file (filename in src/xml/ without .xml),
-// name, description, tab, difficulty ('Beginner' | 'Intermediate' | 'Advanced')
-const FREE_BOTS: BotEntry[] = [
-    {
-        id: 'under_8_pro_v1',
-        xml_file: 'under_8_pro_v1',
-        name: 'Under 8 Pro V1',
-        description: 'Premium digit-under strategy configured to target results below 8 with automated stake and risk controls.',
-        tab: 'PREMIUM',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'sixth_wave_under',
-        xml_file: 'sixth_wave_under',
-        name: 'Sixth Wave Under',
-        description: 'Wave-based digit-under strategy with automated entry logic and configurable trade management.',
-        tab: 'PREMIUM',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'even_odd_pulse',
-        xml_file: 'even_odd_pulse',
-        name: 'Even/Odd Pulse',
-        description: 'Premium Even/Odd strategy that monitors digit patterns and manages entries with pulse-based conditions.',
-        tab: 'PREMIUM',
-        difficulty: 'Intermediate',
-    },
-    {
-        id: 'navigator_entry_loop',
-        xml_file: 'navigator_entry_loop',
-        name: 'Navigator Entry Loop',
-        description: 'Entry-loop strategy that waits for its configured market conditions before placing trades.',
-        tab: 'PREMIUM',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'candle_mine_version',
-        xml_file: 'candle_mine_version',
-        name: 'Candle-Mine Version',
-        description: 'Candle-pattern strategy that uses recent price action to identify and manage trading opportunities.',
-        tab: 'PREMIUM',
-        difficulty: 'Intermediate',
-    },
-    {
-        id: 'third_wave',
-        xml_file: 'third_wave',
-        name: 'Third Wave',
-        description: 'Premium wave strategy with automated trade conditions and configurable stake progression.',
-        tab: 'PREMIUM',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'digit_5_pivot',
-        xml_file: 'digit_5_pivot',
-        name: 'Digit 5 Pivot',
-        description: 'Digit-focused pivot strategy that identifies its configured entry conditions before executing trades.',
-        tab: 'PREMIUM',
-        difficulty: 'Advanced',
-    },
+const CURATED_BOTS: BotEntry[] = [
     {
         id: 'even_odd_switcher',
         xml_file: 'even_odd_switcher',
@@ -137,136 +85,12 @@ const FREE_BOTS: BotEntry[] = [
         tab: 'NORMAL',
         difficulty: 'Intermediate',
     },
-    {
-        id: 'default_navigator',
-        xml_file: 'default_navigator',
-        name: 'Default Navigator',
-        description: 'A standard strategy with configurable automated entry and trade-management settings.',
-        tab: 'NORMAL',
-        difficulty: 'Beginner',
-    },
-    {
-        id: 'speed_bot',
-        xml_file: 'speed_bot',
-        name: 'Speed Bot',
-        description: 'Fast automated strategy designed for rapid trade execution with configurable risk controls.',
-        tab: 'NORMAL',
-        difficulty: 'Beginner',
-    },
-    {
-        id: 'dominator',
-        xml_file: 'dominator',
-        name: 'Dominator',
-        description: 'Automated digit strategy with configurable entry conditions, stake management, and risk controls.',
-        tab: 'NORMAL',
-        difficulty: 'Intermediate',
-    },
-    {
-        id: 'dominator_vol_2',
-        xml_file: 'dominator_vol_2',
-        name: 'Dominator Vol 2',
-        description: 'Second Dominator configuration with automated trading conditions and configurable stake management.',
-        tab: 'NORMAL',
-        difficulty: 'Intermediate',
-    },
-    // ─── CLASSICS ────────────────────────────────────────────────────────────────
-    {
-        id: 'in_even_odd_pa_bot',
-        xml_file: 'in_even_odd_pa_bot',
-        name: 'IN Even/Odd PA Bot',
-        description: 'Classic Even/Odd strategy built around price-action entry conditions and automated trade management.',
-        tab: 'CLASSICS',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'auto_c4_pro_2',
-        xml_file: 'auto_c4_pro_2',
-        name: 'Auto C4 Pro 2',
-        description: 'Automated Classic C4 strategy with configurable digit-trading conditions and stake progression.',
-        tab: 'CLASSICS',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'candle_mine_version_2',
-        xml_file: 'candle_mine_version_2',
-        name: 'Candle-Mine Version 2',
-        description: 'Candle-pattern strategy that uses recent price action to identify and manage trading opportunities.',
-        tab: 'CLASSICS',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'digit_eliminator',
-        xml_file: 'digit_eliminator',
-        name: 'Digit Eliminator',
-        description: 'Classic digit strategy with elimination-based entries and configurable recovery controls.',
-        tab: 'CLASSICS',
-        difficulty: 'Intermediate',
-    },
-    {
-        id: 'even_odd_combo',
-        xml_file: 'even_odd_combo',
-        name: 'Even Odd Combo',
-        description: 'Classic combined Even/Odd strategy with automated trade entries and configurable stake management.',
-        tab: 'CLASSICS',
-        difficulty: 'Intermediate',
-    },
-    {
-        id: 'only_ups_only_downs',
-        xml_file: 'only_ups_only_downs',
-        name: 'Only Ups, Only Downs',
-        description: 'Classic Rise/Fall strategy focused on directional price movements with automated entries.',
-        tab: 'CLASSICS',
-        difficulty: 'Intermediate',
-    },
-    {
-        id: 'over_1_auto',
-        xml_file: 'over_1_auto',
-        name: 'Over 1 Auto',
-        description: 'Automated digit-over strategy configured to target results above 1 with risk controls.',
-        tab: 'CLASSICS',
-        difficulty: 'Beginner',
-    },
-    {
-        id: 'over_dominator',
-        xml_file: 'over_dominator',
-        name: 'Over Dominator',
-        description: 'Classic digit-over strategy with automated entry logic and configurable stake progression.',
-        tab: 'CLASSICS',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'rise_and_fall_macd',
-        xml_file: 'rise_and_fall_macd',
-        name: 'Rise and Fall MACD',
-        description: 'Rise/Fall strategy that uses MACD indicator conditions to guide market entries.',
-        tab: 'CLASSICS',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'rise_and_fall_changer',
-        xml_file: 'rise_and_fall_changer',
-        name: 'Rise and Fall Changer',
-        description: 'Adaptive Rise/Fall strategy that changes direction according to its configured market conditions.',
-        tab: 'CLASSICS',
-        difficulty: 'Advanced',
-    },
-    {
-        id: 'digit_scanner',
-        xml_file: 'digit_scanner',
-        name: 'Digit Scanner',
-        description: 'Digit Matches strategy for the 1HZ100V Volatility Index with configurable stake, martingale, take-profit, and stop-loss settings.',
-        tab: 'NEW BOTS',
-        difficulty: 'Intermediate',
-    },
 ];
 
+const FREE_BOTS = [...CURATED_BOTS, ...createFolderBotEntries(free_bot_xml_context.keys())];
+
 const POPULAR_BOT_IDS = new Set([
-    'default_navigator',
-    'speed_bot',
-    'dominator',
     'even_odd_switcher',
-    'under_8_pro_v1',
-    'digit_eliminator',
 ]);
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -281,7 +105,10 @@ const FreeBots = observer(() => {
     const handleImport = async (bot: BotEntry) => {
         setImporting(bot.id);
         try {
-            const xml_module = await import(`../../xml/${bot.xml_file}.xml`);
+            const xml_module =
+                bot.source === 'folder'
+                    ? await free_bot_xml_context(`./${bot.xml_file}.xml`)
+                    : await import(`../../xml/${bot.xml_file}.xml`);
             const block_string = xml_module.default;
             const workspace = (window as any).Blockly?.derivWorkspace;
 

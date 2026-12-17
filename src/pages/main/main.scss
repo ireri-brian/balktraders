@@ -382,6 +382,21 @@ html {
         }
     }
 
+    .dc-tabs__content--main__tabs:has(.pulse-home) {
+        height: 100%;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .dc-tabs__content--main__tabs:has(.pulse-home) {
+            scroll-behavior: auto;
+        }
+    }
+
     &__tabs-wrapper {
         height: 100%;
         min-height: 100%;
@@ -1033,11 +1048,12 @@ html {
 
 .bot-builder {
     position: absolute;
-    top: 6.6rem;
+    top: calc(var(--main-nav-row-height, 5.6rem) + 1.7rem);
     inset-inline-start: 1.6rem;
     z-index: -1;
     background: var(--general-main-1);
     height: var(--tab-content-height);
+    transition: top 240ms ease;
 
     .injectionDiv {
         .blocklyTrash {
@@ -1064,10 +1080,20 @@ html {
     }
 
     @include mobile-or-tablet-screen {
-        top: 5.6rem;
+        top: 0.1rem;
         inset-inline-start: 0;
         width: 100vw;
         height: var(--tab-content-height-mobile);
+    }
+}
+
+.bot-dashboard:has(.main__tabs-wrapper--nav-hidden) .bot-builder {
+    top: 1.7rem;
+}
+
+@include mobile-or-tablet-screen {
+    .bot-dashboard:has(.main__tabs-wrapper--nav-hidden) .bot-builder {
+        top: 0.1rem;
     }
 }
 

@@ -233,18 +233,18 @@
     }
 }
 
-@keyframes navigator-run-pulse {
+@keyframes warm-run-pulse {
     0%, 100% {
         box-shadow:
-            0 0 0 1px rgb(110 231 183 / 28%),
-            0 8px 20px rgb(4 120 87 / 30%),
-            inset 0 1px 0 rgb(255 255 255 / 20%);
+            0 0 0 1px rgb(169 71 44 / 24%),
+            0 8px 18px rgb(112 52 33 / 24%),
+            inset 0 1px 0 rgb(255 250 243 / 18%);
     }
     50% {
         box-shadow:
-            0 0 0 1px rgb(167 243 208 / 48%),
-            0 10px 24px rgb(4 120 87 / 40%),
-            inset 0 1px 0 rgb(255 255 255 / 26%);
+            0 0 0 1px rgb(206 139 98 / 40%),
+            0 10px 22px rgb(112 52 33 / 30%),
+            inset 0 1px 0 rgb(255 250 243 / 22%);
     }
 }
 
@@ -271,14 +271,14 @@
 .animation__run-button {
     background: linear-gradient(
         110deg,
-        #0f172a 0%,
-        #047857 42%,
-        #10b981 58%,
-        #0f172a 100%
+        #78341f 0%,
+        #a9472c 42%,
+        #8f3e28 58%,
+        #78341f 100%
     ) !important;
     background-size: 180% auto !important;
-    animation: navigator-run-shimmer 5s linear infinite, navigator-run-pulse 2.8s ease-in-out infinite !important;
-    border: 1px solid rgb(110 231 183 / 68%) !important;
+    animation: navigator-run-shimmer 5s linear infinite, warm-run-pulse 2.8s ease-in-out infinite !important;
+    border: 1px solid rgb(234 217 197 / 75%) !important;
     border-radius: 6px 0 0 6px !important;
     color: #fff !important;
     font-weight: 700 !important;
@@ -291,7 +291,7 @@
     }
 
     svg path {
-        fill: #a7f3d0 !important;
+        fill: #fffaf3 !important;
     }
 
     &::after {
@@ -301,7 +301,7 @@
         background: linear-gradient(
             105deg,
             transparent 35%,
-            rgb(167 243 208 / 20%) 50%,
+            rgb(255 250 243 / 22%) 50%,
             transparent 65%
         );
         background-size: 200% 100%;
@@ -312,18 +312,18 @@
     &:hover {
         background: linear-gradient(
             110deg,
-            #0f172a 0%,
-            #059669 42%,
-            #34d399 58%,
-            #0f172a 100%
+            #873a26 0%,
+            #b45131 42%,
+            #973f29 58%,
+            #873a26 100%
         ) !important;
-        border-color: #a7f3d0 !important;
+        border-color: #ead9c5 !important;
         transform: translateY(-1px);
         transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     &:focus-visible {
-        outline: 2px solid #6ee7b7;
+        outline: 2px solid #ce8b62;
         outline-offset: 2px;
     }
 

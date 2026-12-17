@@ -112,9 +112,186 @@ const AppWrapper = observer(() => {
     const [left_tab_shadow, setLeftTabShadow] = useState<boolean>(false);
     const [right_tab_shadow, setRightTabShadow] = useState<boolean>(false);
     const [is_navigating_manual_trader, setIsNavigatingManualTrader] = useState<boolean>(false);
+    const [is_main_navigation_hidden, setIsMainNavigationHidden] = useState(false);
+    const main_navigation_hide_timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const main_navigation_scroll_positions = React.useRef(new WeakMap<HTMLElement, number>());
 
     // Trade type modal state
     const [tradeTypeModalState, setTradeTypeModalState] = useState(getModalState());
+
+    const scheduleMainNavigationHide = React.useCallback(() => {
+        if (main_navigation_hide_timer.current) {
+            clearTimeout(main_navigation_hide_timer.current);
+        }
+        main_navigation_hide_timer.current = setTimeout(() => {
+            const focusedTab = document.querySelector('.main__tabs-wrapper .dc-tabs__item:focus');
+            if (!focusedTab) setIsMainNavigationHidden(true);
+        }, 5000);
+    }, []);
+
+    const revealMainNavigation = React.useCallback(() => {
+        setIsMainNavigationHidden(false);
+        scheduleMainNavigationHide();
+    }, [scheduleMainNavigationHide]);
+
+    useEffect(() => {
+        main_navigation_scroll_positions.current = new WeakMap();
+        revealMainNavigation();
+        return () => {
+            if (main_navigation_hide_timer.current) {
+                clearTimeout(main_navigation_hide_timer.current);
+            }
+        };
+    }, [active_tab, revealMainNavigation]);
+
+    useEffect(() => {
+        let lastTouchY: number | null = null;
+        let dCirclesFrame: HTMLIFrameElement | null = null;
+        let dCirclesWindow: Window | null = null;
+
+        const handleScroll = (event: Event) => {
+            const target =
+                event.target instanceof HTMLElement
+                    ? event.target
+                    : event.target instanceof Document
+                      ? event.target.scrollingElement
+                      : null;
+            if (!(target instanceof HTMLElement)) return;
+            const currentScrollTop = target.scrollTop;
+            const previousScrollTop = main_navigation_scroll_positions.current.get(target);
+
+            if (typeof previousScrollTop === 'number') {
+                if (currentScrollTop > previousScrollTop + 2) {
+                    setIsMainNavigationHidden(true);
+                } else if (currentScrollTop < previousScrollTop - 2) {
+                    revealMainNavigation();
+                }
+            }
+
+            main_navigation_scroll_positions.current.set(target, currentScrollTop);
+        };
+
+        const handleWheel = (event: WheelEvent) => {
+            if (event.target instanceof Element && event.target.closest('.dc-tabs__list--main__tabs')) return;
+            if (event.deltaY > 0) {
+                setIsMainNavigationHidden(true);
+            } else if (event.deltaY < 0) {
+                revealMainNavigation();
+            }
+        };
+
+        const handleTouchStart = (event: TouchEvent) => {
+            lastTouchY = event.touches[0]?.clientY ?? null;
+        };
+
+        const handleTouchMove = (event: TouchEvent) => {
+            const currentTouchY = event.touches[0]?.clientY;
+            if (typeof currentTouchY !== 'number' || lastTouchY === null) return;
+
+            if (currentTouchY < lastTouchY - 8) {
+                setIsMainNavigationHidden(true);
+            } else if (currentTouchY > lastTouchY + 8) {
+                revealMainNavigation();
+            }
+            lastTouchY = currentTouchY;
+        };
+
+        const handleDcirclesTouchMove = (event: TouchEvent) => {
+            const currentTouchY = event.touches[0]?.clientY;
+            if (typeof currentTouchY !== 'number' || lastTouchY === null) return;
+
+            if (Math.abs(currentTouchY - lastTouchY) > 8) {
+                revealMainNavigation();
+            }
+            lastTouchY = currentTouchY;
+        };
+
+        const detachDcirclesNavigationListeners = () => {
+            if (!dCirclesWindow) return;
+            dCirclesWindow.removeEventListener('touchstart', handleTouchStart, true);
+            dCirclesWindow.removeEventListener('touchmove', handleDcirclesTouchMove, true);
+            dCirclesWindow = null;
+        };
+
+        const attachDcirclesNavigationListeners = () => {
+            detachDcirclesNavigationListeners();
+            dCirclesWindow = dCirclesFrame?.contentWindow ?? null;
+            dCirclesWindow?.addEventListener('touchstart', handleTouchStart, { capture: true, passive: true });
+            dCirclesWindow?.addEventListener('touchmove', handleDcirclesTouchMove, { capture: true, passive: true });
+        };
+
+        const handleDcirclesFrameLoad = () => attachDcirclesNavigationListeners();
+        const syncDcirclesFrame = () => {
+            const frame = document.querySelector<HTMLIFrameElement>(
+                '.dc-tabs__content--main__tabs iframe[title="D-Circles"]'
+            );
+            if (frame === dCirclesFrame) return;
+
+            dCirclesFrame?.removeEventListener('load', handleDcirclesFrameLoad);
+            detachDcirclesNavigationListeners();
+            dCirclesFrame = frame;
+            dCirclesFrame?.addEventListener('load', handleDcirclesFrameLoad);
+            attachDcirclesNavigationListeners();
+        };
+
+        const handlePointerMove = (event: PointerEvent) => {
+            const navigationBounds = document.querySelector('.main__tabs-wrapper')?.getBoundingClientRect();
+            if (!navigationBounds) return;
+
+            if (event.clientY <= navigationBounds.top + 36) {
+                revealMainNavigation();
+            }
+        };
+
+        const handleFocusIn = () => revealMainNavigation();
+        const handleFocusOut = () => scheduleMainNavigationHide();
+        const dCirclesFrameObserver = new MutationObserver(syncDcirclesFrame);
+        dCirclesFrameObserver.observe(document.querySelector('.dc-tabs__content--main__tabs') ?? document.body, {
+            childList: true,
+            subtree: true,
+        });
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            const target = event.target;
+            if (
+                !(target instanceof HTMLElement) ||
+                target.isContentEditable ||
+                target.closest('input, textarea, select, [contenteditable="true"], .main__tabs-wrapper [role="tab"]')
+            ) {
+                return;
+            }
+
+            if (event.key === 'PageUp' || event.key === 'Home') {
+                revealMainNavigation();
+            } else if (event.key === 'PageDown' || event.key === 'End') {
+                setIsMainNavigationHidden(true);
+            }
+        };
+
+        document.addEventListener('scroll', handleScroll, true);
+        document.addEventListener('wheel', handleWheel, { passive: true });
+        document.addEventListener('touchstart', handleTouchStart, { passive: true });
+        document.addEventListener('touchmove', handleTouchMove, { passive: true });
+        document.addEventListener('pointermove', handlePointerMove, { passive: true });
+        document.addEventListener('focusin', handleFocusIn);
+        document.addEventListener('focusout', handleFocusOut);
+        document.addEventListener('keydown', handleKeyDown);
+        syncDcirclesFrame();
+
+        return () => {
+            dCirclesFrameObserver.disconnect();
+            dCirclesFrame?.removeEventListener('load', handleDcirclesFrameLoad);
+            detachDcirclesNavigationListeners();
+            document.removeEventListener('scroll', handleScroll, true);
+            document.removeEventListener('wheel', handleWheel);
+            document.removeEventListener('touchstart', handleTouchStart);
+            document.removeEventListener('touchmove', handleTouchMove);
+            document.removeEventListener('pointermove', handlePointerMove);
+            document.removeEventListener('focusin', handleFocusIn);
+            document.removeEventListener('focusout', handleFocusOut);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [active_tab, revealMainNavigation, scheduleMainNavigationHide]);
 
     /**
      * Helper function to get modal props with enhanced type safety and clear documentation
@@ -412,7 +589,11 @@ const AppWrapper = observer(() => {
                             isDesktop && is_drawer_open && active_tab !== DASHBOARD,
                     })}
                 >
-                    <div className='main__tabs-wrapper'>
+                    <div
+                        className={classNames('main__tabs-wrapper', {
+                            'main__tabs-wrapper--nav-hidden': is_main_navigation_hidden,
+                        })}
+                    >
                         {!isDesktop && left_tab_shadow && <span className='tabs-shadow tabs-shadow--left' />}{' '}
                         <Tabs active_index={active_tab} className='main__tabs' onTabItemClick={handleTabChange} top is_scrollable>
                             <div
