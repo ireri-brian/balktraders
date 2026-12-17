@@ -117,6 +117,7 @@ const HomeOverview = observer(({ handleTabChange }: THomeOverviewProps) => {
     const [balancesVisible, setBalancesVisible] = useState(true);
 
     const accounts = accountList ?? [];
+    const isUnconnectedVisitor = accounts.length === 0 && !activeLoginid;
     const isAccountActive = (account: TAccount) =>
         account.loginid === activeLoginid ||
         (isMarketingActive && account.loginid === marketingCRLoginid && activeLoginid === marketingDemoLoginid);
@@ -159,6 +160,19 @@ const HomeOverview = observer(({ handleTabChange }: THomeOverviewProps) => {
         }
     };
 
+    const handleCreateAccount = async () => {
+        try {
+            const oauthUrl = await generateOAuthURL('registration');
+            if (oauthUrl) {
+                window.location.assign(oauthUrl);
+            } else {
+                console.error('Unable to generate the account sign-up URL.');
+            }
+        } catch (error) {
+            console.error('Unable to start account sign-up:', error);
+        }
+    };
+
     const accountCards = [
         {
             type: 'Real account',
@@ -192,9 +206,23 @@ const HomeOverview = observer(({ handleTabChange }: THomeOverviewProps) => {
                         trade.
                     </p>
                     <div className='pulse-home__hero-actions'>
+                        {isUnconnectedVisitor && (
+                            <button
+                                type='button'
+                                className='pulse-home__button pulse-home__button--primary'
+                                onClick={handleCreateAccount}
+                            >
+                                Create a Deriv account
+                                <svg viewBox='0 0 20 20' aria-hidden='true'>
+                                    <path d='M4 10h11M10 5l5 5-5 5' />
+                                </svg>
+                            </button>
+                        )}
                         <button
                             type='button'
-                            className='pulse-home__button pulse-home__button--primary'
+                            className={`pulse-home__button ${
+                                isUnconnectedVisitor ? 'pulse-home__button--quiet' : 'pulse-home__button--primary'
+                            }`}
                             onClick={() => handleTabChange(DBOT_TABS.MANUAL_TRADER)}
                         >
                             Open Manual Trader

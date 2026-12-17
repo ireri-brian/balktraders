@@ -1,5 +1,6 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { DBOT_TABS } from '@/constants/bot-contents';
+import { generateOAuthURL } from '@/components/shared';
 import HomeOverview from '../home-overview';
 
 const mockAccounts = [
@@ -7,6 +8,7 @@ const mockAccounts = [
     { loginid: 'VRTC456', currency: 'USD', balance: 9992.15, is_virtual: 1 },
 ];
 const mockCheckAndRegenerateWebSocket = jest.fn();
+const mockGenerateOAuthURL = generateOAuthURL as jest.Mock;
 const mockUseApiBase = jest.fn(() => ({ accountList: mockAccounts, activeLoginid: 'CR123' }));
 
 jest.mock('@/hooks/useApiBase', () => ({
@@ -46,6 +48,7 @@ jest.mock('@/utils/marketing-balance', () => ({
 describe('HomeOverview', () => {
     beforeEach(() => {
         jest.clearAllMocks();
+        mockGenerateOAuthURL.mockReset();
         window.localStorage.clear();
         mockUseApiBase.mockReturnValue({ accountList: mockAccounts, activeLoginid: 'CR123' });
     });
@@ -79,5 +82,17 @@ describe('HomeOverview', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Open Manual Trader' }));
 
         expect(handleTabChange).toHaveBeenCalledWith(DBOT_TABS.MANUAL_TRADER);
+    });
+
+    it('starts referral-aware registration for a visitor without an account', async () => {
+        mockUseApiBase.mockReturnValue({ accountList: [], activeLoginid: '' });
+        mockGenerateOAuthURL.mockResolvedValue('');
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+        render(<HomeOverview handleTabChange={jest.fn()} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Create a Deriv account' }));
+
+        await waitFor(() => expect(mockGenerateOAuthURL).toHaveBeenCalledWith('registration'));
+        errorSpy.mockRestore();
     });
 });
