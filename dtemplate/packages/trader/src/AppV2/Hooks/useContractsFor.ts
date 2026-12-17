@@ -1,7 +1,13 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 
 import { useMobileBridge, useQuery } from '@deriv/api';
-import { cloneObject, getContractCategoriesConfig, getContractTypesConfig, setTradeURLParams } from '@deriv/shared';
+import {
+    cloneObject,
+    getContractCategoriesConfig,
+    getContractTypesConfig,
+    setTradeURLParams,
+    TRADE_TYPES,
+} from '@deriv/shared';
 import { useStore } from '@deriv/stores';
 
 import { checkContractTypePrefix } from 'AppV2/Utils/contract-type';
@@ -22,6 +28,7 @@ const useContractsFor = () => {
     const { loginid } = client;
     const { isMobileApp } = useMobileBridge();
     const nativeAppAllowedTradeTypes = useNativeAppAllowedTradeTypes();
+    const has_applied_initial_contract_default = useRef(false);
 
     // Helper function to get underlying_symbol from active_symbols
     const getUnderlyingSymbol = useCallback(
@@ -104,13 +111,21 @@ const useContractsFor = () => {
     );
 
     const processNewContractType = useCallback(
-        (new_contract_type: string) => {
+        async (new_contract_type: string, should_set_default_barrier = false) => {
             const has_contract_type_changed = contract_type != new_contract_type && new_contract_type;
             if (has_contract_type_changed) {
-                onChange({
+                await onChange({
                     target: {
                         name: 'contract_type',
                         value: new_contract_type,
+                    },
+                });
+            }
+            if (should_set_default_barrier) {
+                await onChange({
+                    target: {
+                        name: 'barrier_1',
+                        value: '3',
                     },
                 });
             }
@@ -211,8 +226,18 @@ const useContractsFor = () => {
                 const trade_types = getTradeTypes(available_categories);
                 setTradeTypes(trade_types);
 
+                const is_initial_selection = !has_applied_initial_contract_default.current;
+                const should_select_default_over_under =
+                    is_initial_selection && trade_types.some(type => type.value === TRADE_TYPES.OVER_UNDER);
+                has_applied_initial_contract_default.current = true;
                 const new_contract_type = getNewContractType(trade_types);
-                processNewContractType(new_contract_type);
+                const selected_contract_type = should_select_default_over_under
+                    ? TRADE_TYPES.OVER_UNDER
+                    : new_contract_type;
+                processNewContractType(selected_contract_type, should_select_default_over_under).catch(err => {
+                    // eslint-disable-next-line no-console
+                    console.error('Unable to apply the initial Over/Under trade defaults:', err);
+                });
             } else {
                 setTradeTypes([]);
             }

@@ -1,5 +1,11 @@
 import { useQuery } from '@deriv/api';
-import { cloneObject, getContractCategoriesConfig, getContractTypesConfig } from '@deriv/shared';
+import {
+    cloneObject,
+    CONTRACT_TYPES,
+    getContractCategoriesConfig,
+    getContractTypesConfig,
+    TRADE_TYPES,
+} from '@deriv/shared';
 import { mockStore } from '@deriv/stores';
 import { waitFor } from '@testing-library/react';
 import { renderHook } from '@testing-library/react-hooks';
@@ -103,6 +109,44 @@ describe('useContractsFor', () => {
             expect(mocked_store.modules.trade.setContractTypesListV2).toHaveBeenCalledWith({
                 category_1: { categories: [{ value: 'type_1', text: 'Type 1' }] },
                 category_2: { categories: [{ value: 'type_2', text: 'Type 2' }] },
+            });
+        });
+    });
+
+    it('defaults the initial mobile trade to Over/Under with Over 3 selected', async () => {
+        mocked_store.modules.trade.onChange = jest.fn().mockResolvedValue(undefined);
+        (getContractCategoriesConfig as jest.Mock).mockReturnValue({
+            digit_based: { categories: [TRADE_TYPES.OVER_UNDER] },
+        });
+        (getContractTypesConfig as jest.Mock).mockReturnValue({
+            [TRADE_TYPES.OVER_UNDER]: {
+                trade_types: [CONTRACT_TYPES.OVER_UNDER.OVER, CONTRACT_TYPES.OVER_UNDER.UNDER],
+                title: 'Over/Under',
+                barrier_count: 1,
+            },
+        });
+        (useQuery as jest.Mock).mockReturnValue({
+            data: {
+                contracts_for: {
+                    available: [
+                        { contract_type: CONTRACT_TYPES.OVER_UNDER.OVER, underlying_symbol: 'R_50' },
+                        { contract_type: CONTRACT_TYPES.OVER_UNDER.UNDER, underlying_symbol: 'R_50' },
+                    ],
+                    hit_count: 2,
+                },
+            },
+            error: null,
+            isLoading: false,
+        });
+
+        renderHook(() => useContractsFor(), { wrapper });
+
+        await waitFor(() => {
+            expect(mocked_store.modules.trade.onChange).toHaveBeenNthCalledWith(1, {
+                target: { name: 'contract_type', value: TRADE_TYPES.OVER_UNDER },
+            });
+            expect(mocked_store.modules.trade.onChange).toHaveBeenNthCalledWith(2, {
+                target: { name: 'barrier_1', value: '3' },
             });
         });
     });

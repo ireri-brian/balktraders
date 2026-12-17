@@ -247,6 +247,7 @@ export default class TradeStore extends BaseStore {
     prev_contract_type = '';
     contract_types_list: TContractTypesList = {};
     non_available_contract_types_list: TContractTypesList = {};
+    has_applied_initial_contract_default = false;
     trade_type_tab = '';
     trade_types: { [key: string]: string } = {};
     contract_types_list_v2: TContractTypesList = {};
@@ -870,25 +871,34 @@ export default class TradeStore extends BaseStore {
         let contractType: string | undefined = '';
         if (this.symbol && this.is_symbol_in_active_symbols) {
             await Symbol.onChangeSymbolAsync(this.symbol);
-            runInAction(() => {
-                const contract_categories = ContractType.getContractCategories();
-                const { contractType: contractTypeParam, showModal } = getTradeURLParams({
-                    contract_types_list: contract_categories.contract_types_list,
-                });
-                contractType = contractTypeParam;
-                const { is_logging_in } = this.root_store.client;
-                if (showModal && !is_logging_in) {
-                    this.root_store.ui.toggleUrlUnavailableModal(true);
-                }
-                this.processNewValuesAsync({
-                    ...(contract_categories as Pick<TradeStore, 'contract_types_list'>),
-                    ...ContractType.getContractType(
-                        contract_categories.contract_types_list,
-                        contractType ?? this.contract_type
-                    ),
-                });
-                this.processNewValuesAsync(ContractType.getContractValues(this));
+            const contract_categories = ContractType.getContractCategories();
+            const { contractType: contractTypeParam, showModal } = getTradeURLParams({
+                contract_types_list: contract_categories.contract_types_list,
             });
+            const is_initial_selection = !this.has_applied_initial_contract_default;
+            const default_contract_type = ContractType.getContractType(
+                contract_categories.contract_types_list,
+                TRADE_TYPES.OVER_UNDER
+            ).contract_type;
+            const should_select_default_over_under =
+                is_initial_selection && !contractTypeParam && default_contract_type === TRADE_TYPES.OVER_UNDER;
+            contractType = contractTypeParam ?? (should_select_default_over_under ? default_contract_type : undefined);
+            const { is_logging_in } = this.root_store.client;
+            if (showModal && !is_logging_in) {
+                this.root_store.ui.toggleUrlUnavailableModal(true);
+            }
+            await this.processNewValuesAsync({
+                ...(contract_categories as Pick<TradeStore, 'contract_types_list'>),
+                ...ContractType.getContractType(
+                    contract_categories.contract_types_list,
+                    contractType ?? this.contract_type
+                ),
+            });
+            await this.processNewValuesAsync({
+                ...ContractType.getContractValues(this),
+                ...(should_select_default_over_under ? { barrier_1: '3' } : {}),
+            });
+            this.has_applied_initial_contract_default = true;
         }
         this.root_store.common.setSelectedContractType(contractType ?? this.contract_type);
         this.root_store.portfolio.setContractType(contractType ?? this.contract_type);

@@ -7,6 +7,7 @@ import { mockStore } from '@deriv/stores';
 
 import { TRootStore } from 'Types';
 
+import { ContractType } from '../Helpers/contract-type';
 import TradeStore from '../trade-store';
 
 configure({ safeDescriptors: false });
@@ -76,10 +77,11 @@ jest.mock('@deriv/shared', () => ({
 jest.mock('../Helpers/contract-type', () => ({
     ContractType: {
         buildContractTypesConfig: jest.fn(() => Promise.resolve()),
-        getContractCategories: () => ({
+        getContractCategories: jest.fn(() => ({
             contract_types_list: {},
             non_available_contract_types_list: {},
-        }),
+        })),
+        getContractType: jest.fn((_list, contract_type) => ({ contract_type })),
         getContractValues: () => ({}),
     },
 }));
@@ -182,6 +184,45 @@ describe('TradeStore', () => {
             tradeStore.amount = 50;
             expect(tradeStore.amount).toBe(50);
             expect(tradeStore.amount).not.toBe(originalAmount);
+        });
+    });
+
+    describe('Initial trade defaults', () => {
+        it('selects Over/Under and sets the barrier to 3 when available', async () => {
+            (ContractType.getContractCategories as jest.Mock).mockReturnValueOnce({
+                contract_types_list: {
+                    digits: { categories: [{ value: TRADE_TYPES.OVER_UNDER, text: 'Over/Under' }] },
+                },
+                non_available_contract_types_list: {},
+            });
+            tradeStore.updateStore({
+                symbol: '1HZ100V',
+                active_symbols: [
+                    {
+                        underlying_symbol: '1HZ100V',
+                        display_order: 1,
+                        exchange_is_open: 1,
+                        market: 'synthetic_index',
+                        submarket: 'random_index',
+                        is_trading_suspended: 0,
+                        subgroup: 'volatility',
+                    },
+                ],
+            });
+            const processValues = jest.spyOn(tradeStore, 'processNewValuesAsync').mockResolvedValue();
+
+            await tradeStore.setContractTypes();
+
+            expect(processValues).toHaveBeenNthCalledWith(
+                1,
+                expect.objectContaining({ contract_type: TRADE_TYPES.OVER_UNDER })
+            );
+            expect(processValues).toHaveBeenNthCalledWith(2, expect.objectContaining({ barrier_1: '3' }));
+            expect(tradeStore.has_applied_initial_contract_default).toBe(true);
+            expect(ContractType.getContractType).toHaveBeenCalledWith(
+                expect.any(Object),
+                TRADE_TYPES.OVER_UNDER
+            );
         });
     });
 
