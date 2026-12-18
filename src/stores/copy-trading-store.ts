@@ -510,11 +510,16 @@ export default class CopyTradingStore {
             for (const follower of accountFollowers) {
                 const { getAccountSocketURL } = await import('@/components/shared/utils/config/config');
                 const websocketUrl = await getAccountSocketURL(follower.token);
-                const accountInfo = follower.account ?? {
-                    loginid: follower.token,
-                    balance: 0,
-                    currency: 'USD',
-                };
+                const accountInfo = follower.account
+                    ? {
+                          ...follower.account,
+                          is_virtual: follower.account.is_virtual ? 1 : 0,
+                      }
+                    : {
+                          loginid: follower.token,
+                          balance: 0,
+                          currency: 'USD',
+                      };
                 await this.connectFollowerFromAccount(websocketUrl, accountInfo);
             }
             const tokenFollowers = this.followers.filter(f => f.account?.token === f.token && f.status !== 'connected');

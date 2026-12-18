@@ -1,5 +1,5 @@
 import moment, { Moment } from 'moment';
-import { TLocalize } from 'types';
+import type { TLocalize } from '../types/localize.types';
 
 /**
  * Function that converts a numerical epoch value into a Moment instance

@@ -12,6 +12,12 @@ import { LabelPairedSearchSmRegularIcon } from '@deriv/quill-icons/LabelPaired';
 
 const DERIV_AFFILIATE_URL = 'https://t.deriv.link?t=DGSGSFMT3L38';
 
+export type TTutorialsTabItem = {
+    label: string;
+    content?: React.ReactNode;
+    id?: number;
+};
+
 type TTutorialsTab = {
     handleTabChange: (active_number: number) => void;
 };

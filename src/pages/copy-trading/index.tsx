@@ -5,6 +5,7 @@ import { localize } from '@deriv-com/translations';
 import { api_base } from '@/external/bot-skeleton/services/api/api-base';
 import { getAuthInfo } from '@/external/deriv-core/auth/storage';
 import { getAccountSocketURL } from '@/components/shared/utils/config/config';
+import { isDemoAccount } from '@/utils/account-helpers';
 import './copy-trading.scss';
 
 // ── icons ────────────────────────────────────────────────────────────────────

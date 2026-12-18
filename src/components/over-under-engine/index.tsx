@@ -1315,7 +1315,7 @@ const OverUnderEngine: React.FC = observer(() => {
                         }
 
                         setLastSkipReason(
-                            eng.current.strategyId === 'confidence'
+                            eng.current.strategyId === 'confidence' || !('middleDominant20' in activeEntrySignal)
                                 ? `No trade — confidence ${activeEntrySignal.confidence.toFixed(1)}% is too weak, or 4/5 is still too dominant.`
                                 : activeEntrySignal.middleDominant20
                                     ? `No trade — digits 4 and 5 appeared ${activeEntrySignal.middleCount20} times in the last 20 ticks, which is over the 6-tick limit.`
