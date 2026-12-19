@@ -21,6 +21,15 @@
             height: calc(100% - env(safe-area-inset-bottom, 0));
             padding-bottom: env(safe-area-inset-bottom, 0);
 
+            .dc-drawer__header {
+                align-items: flex-start;
+                box-sizing: border-box;
+                display: flex;
+                justify-content: flex-end;
+                min-height: 5.4rem;
+                padding: 2.6rem 1.6rem 0;
+            }
+
             &-closed {
                 position: unset;
             }
@@ -182,9 +191,7 @@
 
     &__clear-button {
         @include mobile-or-tablet-screen {
-            position: absolute !important;
-            top: 0.5rem;
-            right: 1.6rem;
+            position: static !important;
             height: 2.6rem !important;
             min-width: 8rem;
         }
