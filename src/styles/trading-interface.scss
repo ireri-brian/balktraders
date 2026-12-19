@@ -428,7 +428,7 @@ body .layout .main .main__tabs-wrapper .dc-tabs--main__tabs > .dc-tabs__list--he
     overflow: hidden;
     position: relative;
     transition: height 240ms ease, border-color 240ms ease, visibility 0s linear;
-    z-index: 20;
+    z-index: 5;
 }
 
 body .layout .main .main__tabs-wrapper .dc-tabs--main__tabs > .dc-tabs__content--main__tabs {
@@ -640,7 +640,7 @@ body .layout .main .main__tabs-wrapper--nav-hidden .dc-tabs--main__tabs .dc-tabs
         height: var(--main-nav-row-height);
         grid-row: 1;
         position: relative;
-        z-index: 20;
+        z-index: 5;
     }
 
     body .layout .main .main__tabs-wrapper .dc-tabs--main__tabs > .dc-tabs__content--main__tabs {
