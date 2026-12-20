@@ -1,5 +1,6 @@
 // @ts-nocheck — vendored bot code with known upstream type gaps; see AGENTS.md
 import React from 'react';
+import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
 import { DBOT_TABS } from '@/constants/bot-contents';
@@ -63,7 +64,7 @@ const OnboardingTourMobile = observer(() => {
         return null;
     }
 
-    return (
+    const slider = (
         <div
             className={classNames('dbot-slider', {
                 'dbot-slider--active': tour_step === 1,
@@ -183,6 +184,8 @@ const OnboardingTourMobile = observer(() => {
             </div>
         </div>
     );
+
+    return typeof document !== 'undefined' ? createPortal(slider, document.body) : slider;
 });
 
 export default OnboardingTourMobile;

@@ -486,8 +486,7 @@ html {
                 overflow: hidden;
 
                 > * {
-                    animation: main-tab-enter 220ms ease-out both;
-                    will-change: opacity, transform;
+                    animation: main-tab-enter 220ms ease-out backwards;
                 }
 
                 .dashboard__chart-wrapper {
