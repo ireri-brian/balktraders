@@ -6,7 +6,8 @@ import { useStore } from '@/hooks/useStore';
 import { DBOT_TABS } from '@/constants/bot-contents';
 import { Localize } from '@deriv-com/translations';
 import OverUnderEngine from '@/components/over-under-engine';
-import { createFolderBotEntries, type BotEntry, type MiniTab } from './bot-catalog';
+import { Crown, Sparkles, type LucideIcon } from 'lucide-react';
+import { createFolderBotEntries, getInitialMiniTab, type BotCategory, type BotEntry, type MiniTab } from './bot-catalog';
 import './free-bots.scss';
 
 type BotXmlModule = { default: string };
@@ -38,41 +39,19 @@ const LoadBotIcon = () => (
     </svg>
 );
 
-const MINI_TABS: MiniTab[] = ['POPULAR', 'NORMAL', 'PREMIUM', 'CLASSICS', 'AI BOTS', 'NEW BOTS'];
+const MINI_TABS: BotCategory[] = ['PREMIUM', 'NEW BOTS'];
 
-const TAB_LABELS: Record<MiniTab, string> = {
-    POPULAR: 'POPULAR',
-    NORMAL: 'NORMAL',
+const TAB_LABELS: Record<BotCategory, string> = {
     PREMIUM: 'PREMIUM',
-    CLASSICS: 'CLASSICS',
-    'AI BOTS': 'AI BOTS',
     'NEW BOTS': 'NEW BOTS',
 };
 
-const TAB_CONFIG: Record<MiniTab, { badge: string; cardBorder: string }> = {
-    POPULAR: {
-        badge: '🔥',
-        cardBorder: 'linear-gradient(135deg, #fb7185 0%, #f97316 50%, #facc15 100%)',
-    },
-    NORMAL: {
-        badge: '📊',
-        cardBorder: 'linear-gradient(135deg, #f7c53b 0%, #3b82f6 50%, #f7c53b 100%)',
-    },
+const TAB_CONFIG: Record<BotCategory, { icon: LucideIcon }> = {
     PREMIUM: {
-        badge: '👑',
-        cardBorder: 'linear-gradient(135deg, #ffd700 0%, #ff9500 50%, #ffd700 100%)',
-    },
-    CLASSICS: {
-        badge: '🏛️',
-        cardBorder: 'linear-gradient(135deg, #cd7f32 0%, #8b4513 50%, #cd7f32 100%)',
-    },
-    'AI BOTS': {
-        badge: '🤖',
-        cardBorder: 'linear-gradient(135deg, #34d399 0%, #0f766e 50%, #34d399 100%)',
+        icon: Crown,
     },
     'NEW BOTS': {
-        badge: '🛒',
-        cardBorder: 'linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #a78bfa 100%)',
+        icon: Sparkles,
     },
 };
 
@@ -82,16 +61,14 @@ const CURATED_BOTS: BotEntry[] = [
         xml_file: 'even_odd_switcher',
         name: 'Even/Odd Switcher',
         description: 'Digit strategy that automatically switches between Even and Odd trade conditions with configurable stake management.',
-        tab: 'NORMAL',
+        tab: 'NEW BOTS',
         difficulty: 'Intermediate',
     },
 ];
 
-const FREE_BOTS = [...CURATED_BOTS, ...createFolderBotEntries(free_bot_xml_context.keys())];
+const FOLDER_BOTS = createFolderBotEntries(free_bot_xml_context.keys());
+const FREE_BOTS = [...CURATED_BOTS, ...FOLDER_BOTS];
 
-const POPULAR_BOT_IDS = new Set([
-    'even_odd_switcher',
-]);
 // ─────────────────────────────────────────────────────────────────────────────
 
 const FreeBots = observer(() => {
@@ -99,7 +76,7 @@ const FreeBots = observer(() => {
     const { setActiveTab: setDashboardTab } = dashboard;
     const [importing, setImporting] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<MiniTab>(() =>
-        window.location.hash === '#over_under_engine' ? 'AI BOTS' : 'NORMAL'
+        getInitialMiniTab(FREE_BOTS.some(bot => bot.tab === 'NEW BOTS'), window.location.hash)
     );
 
     const handleImport = async (bot: BotEntry) => {
@@ -149,27 +126,25 @@ const FreeBots = observer(() => {
         }
     };
 
-    const visible_bots =
-        activeTab === 'POPULAR'
-            ? FREE_BOTS.filter(bot => POPULAR_BOT_IDS.has(bot.id))
-            : activeTab === 'AI BOTS'
-                ? []
-            : FREE_BOTS.filter(bot => bot.tab === activeTab);
+    const visible_bots = activeTab === 'AI BOTS' ? [] : FREE_BOTS.filter(bot => bot.tab === activeTab);
 
     return (
         <div className='free-bots'>
             <div className='free-bots__mini-tabs'>
-                {MINI_TABS.map(tab => (
-                    <button
-                        key={tab}
-                        className={`free-bots__mini-tab free-bots__mini-tab--${tab.toLowerCase().replace(/\s+/g, '-')}${activeTab === tab ? ' free-bots__mini-tab--active' : ''}`}
-                        onClick={() => setActiveTab(tab)}
-                        aria-pressed={activeTab === tab}
-                    >
-                        <span className='free-bots__mini-tab-badge'>{TAB_CONFIG[tab].badge}</span>
-                        {TAB_LABELS[tab]}
-                    </button>
-                ))}
+                {MINI_TABS.map(tab => {
+                    const CategoryIcon = TAB_CONFIG[tab].icon;
+                    return (
+                        <button
+                            key={tab}
+                            className={`free-bots__mini-tab free-bots__mini-tab--${tab.toLowerCase().replace(/\s+/g, '-')}${activeTab === tab ? ' free-bots__mini-tab--active' : ''}`}
+                            onClick={() => setActiveTab(tab)}
+                            aria-pressed={activeTab === tab}
+                        >
+                            <CategoryIcon className='free-bots__mini-tab-icon' size={16} aria-hidden='true' />
+                            {TAB_LABELS[tab]}
+                        </button>
+                    );
+                })}
             </div>
 
             {activeTab === 'AI BOTS' ? (
@@ -178,7 +153,7 @@ const FreeBots = observer(() => {
                 <div className='free-bots__grid'>
                     {visible_bots.map(bot => {
                         const is_loading = importing === bot.id;
-                        const variant = bot.tab === 'PREMIUM' ? 'premium' : bot.tab === 'CLASSICS' ? 'classics' : 'normal-tab';
+                        const variant = bot.tab === 'PREMIUM' ? 'premium' : 'normal-tab';
                         return (
                             <div key={bot.id} className={`free-bots__card free-bots__card--${variant}`}>
                                 <div className='free-bots__card-thumb'>

@@ -345,37 +345,12 @@
             color: #fff;
         }
 
-        &--popular {
+        &--premium {
             &.free-bots__mini-tab--active {
-                background: linear-gradient(135deg, rgb(251 113 133 / 24%), rgb(249 115 22 / 24%));
-                border-color: #fb7185;
-                box-shadow: 0 0 1rem rgb(249 115 22 / 25%), inset 0 1px rgb(255 255 255 / 20%);
-                color: #fff;
-            }
-        }
-
-        &--engine {
-            &.free-bots__mini-tab--active {
-                color: #10b981;
-                border-color: #10b981;
-                background: rgb(16 185 129 / 18%);
-            }
-        }
-
-        &--classics {
-            &.free-bots__mini-tab--active {
-                color: #a78bfa;
-                border-color: #a78bfa;
-                background: rgb(167 139 250 / 18%);
-            }
-        }
-
-        &--ai-bots {
-            &.free-bots__mini-tab--active {
-                color: #6ee7b7;
-                border-color: #34d399;
-                background: linear-gradient(135deg, rgb(16 185 129 / 22%), rgb(15 118 110 / 24%));
-                box-shadow: 0 0 1rem rgb(52 211 153 / 20%), inset 0 1px rgb(255 255 255 / 20%);
+                background: linear-gradient(135deg, rgb(255 215 0 / 24%), rgb(255 149 0 / 24%));
+                border-color: #ffd700;
+                box-shadow: 0 0 1rem rgb(255 215 0 / 22%), inset 0 1px rgb(255 255 255 / 20%);
+                color: #fff6cf;
             }
         }
 
@@ -389,9 +364,8 @@
         }
     }
 
-    &__mini-tab-badge {
-        font-size: 1.5rem;
-        line-height: 1;
+    &__mini-tab-icon {
+        flex: 0 0 auto;
     }
 
     &__empty {
@@ -440,10 +414,6 @@
             scroll-snap-align: start;
         }
 
-        &__mini-tab-badge {
-            font-size: 1.2rem;
-        }
-
         &__grid {
             grid-template-columns: 1fr;
             gap: 0.9rem;
@@ -490,13 +460,6 @@
             --card-accent-border: rgb(255 215 0 / 30%);
             --card-accent-border-hover: rgb(255 215 0 / 60%);
             --card-glow: rgb(255 215 0 / 30%);
-        }
-
-        &--classics {
-            --card-accent: #cd7f32;
-            --card-accent-border: rgb(205 127 50 / 30%);
-            --card-accent-border-hover: rgb(205 127 50 / 60%);
-            --card-glow: rgb(205 127 50 / 30%);
         }
 
         &--normal-tab {
@@ -626,9 +589,6 @@
                 background: linear-gradient(135deg, #ffe58a 0%, #ffd700 100%);
             }
 
-            &--classics {
-                background: linear-gradient(135deg, #e8a060 0%, #cd7f32 100%);
-            }
         }
     }
 }

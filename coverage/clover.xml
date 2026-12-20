@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1797677296284" clover="3.2.0">
-  <project timestamp="1797677296285" name="All files">
-    <metrics statements="31" coveredstatements="31" conditionals="7" coveredconditionals="6" methods="1" coveredmethods="1" elements="39" coveredelements="38" complexity="0" loc="31" ncloc="31" packages="1" files="1" classes="1"/>
+<coverage generated="1797749092910" clover="3.2.0">
+  <project timestamp="1797749092910" name="All files">
+    <metrics statements="36" coveredstatements="36" conditionals="12" coveredconditionals="11" methods="2" coveredmethods="2" elements="50" coveredelements="49" complexity="0" loc="36" ncloc="36" packages="1" files="1" classes="1"/>
     <file name="bot-catalog.ts" path="C:\antigravity\BALKTRADERS\pulse-main\src\pages\free-bots\bot-catalog.ts">
-      <metrics statements="31" coveredstatements="31" conditionals="7" coveredconditionals="6" methods="1" coveredmethods="1"/>
+      <metrics statements="36" coveredstatements="36" conditionals="12" coveredconditionals="11" methods="2" coveredmethods="2"/>
       <line num="1" count="1" type="stmt"/>
       <line num="2" count="1" type="stmt"/>
       <line num="3" count="1" type="stmt"/>
@@ -17,24 +17,29 @@
       <line num="11" count="1" type="stmt"/>
       <line num="12" count="1" type="stmt"/>
       <line num="13" count="1" type="cond" truecount="1" falsecount="0"/>
-      <line num="14" count="2" type="stmt"/>
-      <line num="15" count="2" type="cond" truecount="1" falsecount="0"/>
-      <line num="16" count="2" type="cond" truecount="1" falsecount="0"/>
-      <line num="17" count="3" type="cond" truecount="0" falsecount="1"/>
-      <line num="18" count="3" type="cond" truecount="1" falsecount="0"/>
-      <line num="19" count="3" type="stmt"/>
-      <line num="20" count="3" type="stmt"/>
-      <line num="21" count="3" type="stmt"/>
-      <line num="22" count="3" type="stmt"/>
-      <line num="23" count="3" type="stmt"/>
+      <line num="14" count="3" type="cond" truecount="1" falsecount="0"/>
+      <line num="15" count="3" type="cond" truecount="3" falsecount="0"/>
+      <line num="16" count="3" type="stmt"/>
+      <line num="17" count="1" type="stmt"/>
+      <line num="18" count="1" type="cond" truecount="1" falsecount="0"/>
+      <line num="19" count="2" type="stmt"/>
+      <line num="20" count="2" type="cond" truecount="1" falsecount="0"/>
+      <line num="21" count="2" type="cond" truecount="1" falsecount="0"/>
+      <line num="22" count="3" type="cond" truecount="0" falsecount="1"/>
+      <line num="23" count="3" type="cond" truecount="1" falsecount="0"/>
       <line num="24" count="3" type="stmt"/>
       <line num="25" count="3" type="stmt"/>
       <line num="26" count="3" type="stmt"/>
       <line num="27" count="3" type="stmt"/>
       <line num="28" count="3" type="stmt"/>
       <line num="29" count="3" type="stmt"/>
-      <line num="30" count="2" type="cond" truecount="1" falsecount="0"/>
-      <line num="31" count="1" type="cond" truecount="1" falsecount="0"/>
+      <line num="30" count="3" type="stmt"/>
+      <line num="31" count="3" type="stmt"/>
+      <line num="32" count="3" type="stmt"/>
+      <line num="33" count="3" type="stmt"/>
+      <line num="34" count="3" type="stmt"/>
+      <line num="35" count="2" type="cond" truecount="1" falsecount="0"/>
+      <line num="36" count="1" type="cond" truecount="1" falsecount="0"/>
     </file>
   </project>
 </coverage>
