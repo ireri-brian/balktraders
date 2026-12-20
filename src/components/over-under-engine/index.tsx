@@ -14,6 +14,7 @@ import {
     type StrategyId,
 } from '@/constants/over-under-strategies';
 import { localize } from '@deriv-com/translations';
+import { Bot, Flame } from 'lucide-react';
 import { botNotification, sessionCompleteNotification } from '@/components/bot-notification/bot-notification';
 import ChartWrapper from '@/pages/chart/chart-wrapper';
 import {
@@ -1702,7 +1703,7 @@ const OverUnderEngine: React.FC = observer(() => {
             {!strategySelected && !higherLowerSelected && !onlyUpsDownsSelected && (
                 <section className='oue__strategy-picker' aria-labelledby='oue-strategy-picker-title'>
                     <div className='oue__strategy-picker-header'>
-                        <span className='oue__title-icon'>🤖</span>
+                        <Bot className='oue__title-icon' aria-hidden='true' />
                         <div>
                             <h1 id='oue-strategy-picker-title'>AI BOTS</h1>
                             <p>Select a strategy to open its complete trading workspace.</p>
@@ -1716,7 +1717,7 @@ const OverUnderEngine: React.FC = observer(() => {
                             onClick={() => selectStrategy('dual')}
                         >
                             <span className='oue__strategy-card-hot' aria-label='Hot advanced bot'>
-                                🔥 HOT
+                                <Flame size={13} aria-hidden='true' /> HOT
                             </span>
                             <span className='oue__strategy-card-badge'>↕</span>
                             <span className='oue__strategy-card-content'>
@@ -1979,7 +1980,7 @@ const OverUnderEngine: React.FC = observer(() => {
                 {/* ── digit strip ── */}
                 <div className='oue__header'>
                 <div className='oue__title'>
-                    <span className='oue__title-icon'>🤖</span>
+                    <Bot className='oue__title-icon' aria-hidden='true' />
                     <span>{isSingleStrategyMode ? `${sideSelectorActive ? 'OVER 1 / UNDER 8' : activeStrategyDef?.label.toUpperCase()} AI BOT` : strategyId === 'confidence' ? 'CONFIDENCE GATE AI BOT' : 'AI BOTS'}</span>
 
                     {/* entry-mode indicator badge */}

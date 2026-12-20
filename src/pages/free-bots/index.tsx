@@ -6,7 +6,7 @@ import { useStore } from '@/hooks/useStore';
 import { DBOT_TABS } from '@/constants/bot-contents';
 import { Localize } from '@deriv-com/translations';
 import OverUnderEngine from '@/components/over-under-engine';
-import { Crown, Sparkles, type LucideIcon } from 'lucide-react';
+import { Bot, Crown, Sparkles, type LucideIcon } from 'lucide-react';
 import { createFolderBotEntries, getInitialMiniTab, type BotCategory, type BotEntry, type MiniTab } from './bot-catalog';
 import './free-bots.scss';
 
@@ -39,19 +39,23 @@ const LoadBotIcon = () => (
     </svg>
 );
 
-const MINI_TABS: BotCategory[] = ['PREMIUM', 'NEW BOTS'];
+const MINI_TABS: MiniTab[] = ['PREMIUM', 'NEW BOTS', 'AI BOTS'];
 
-const TAB_LABELS: Record<BotCategory, string> = {
+const TAB_LABELS: Record<MiniTab, string> = {
     PREMIUM: 'PREMIUM',
     'NEW BOTS': 'NEW BOTS',
+    'AI BOTS': 'AI BOTS',
 };
 
-const TAB_CONFIG: Record<BotCategory, { icon: LucideIcon }> = {
+const TAB_CONFIG: Record<MiniTab, { icon: LucideIcon }> = {
     PREMIUM: {
         icon: Crown,
     },
     'NEW BOTS': {
         icon: Sparkles,
+    },
+    'AI BOTS': {
+        icon: Bot,
     },
 };
 
