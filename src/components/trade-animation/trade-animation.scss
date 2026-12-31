@@ -87,6 +87,29 @@
         }
     }
 
+    &__execution-toggle {
+        align-self: stretch;
+        min-width: 5.2rem;
+        padding: 0 0.8rem;
+        border: 1px solid var(--border-normal);
+        border-left: 0;
+        border-radius: 0;
+        background: var(--general-main-2);
+        color: var(--text-general);
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 700;
+
+        &:hover {
+            background: var(--state-hover);
+        }
+
+        &--slow {
+            background: var(--status-warning);
+            color: var(--text-colored-background);
+        }
+    }
+
     &__stop-button {
         width: fit-content;
         height: 100% !important;

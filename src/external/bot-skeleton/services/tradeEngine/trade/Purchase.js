@@ -10,9 +10,46 @@ import { BEFORE_PURCHASE } from './state/constants';
 let delayIndex = 0;
 let purchase_reference;
 const MAX_BULK_PURCHASES = 150;
+const EXECUTION_MODE_STORAGE_KEY = 'balktraders_execution_mode';
 
 export default Engine =>
     class Purchase extends Engine {
+        async waitForSlowExecutionTicks() {
+            if (typeof window === 'undefined' || window.localStorage?.getItem(EXECUTION_MODE_STORAGE_KEY) !== 'slow') return;
+
+            const symbol = this.tradeOptions?.symbol || this.symbol;
+            const ticksService = this.$scope?.ticksService;
+            const api = api_base.api;
+            if (!symbol || !ticksService || !api) return;
+
+            const currentTicks = await ticksService.request({ symbol });
+            let lastEpoch = currentTicks?.[currentTicks.length - 1]?.epoch;
+
+            await new Promise((resolve, reject) => {
+                let newTickCount = 0;
+                let finished = false;
+                const finish = error => {
+                    if (finished) return;
+                    finished = true;
+                    clearInterval(stopCheck);
+                    subscription.unsubscribe();
+                    if (error) reject(error);
+                    else resolve();
+                };
+                const subscription = api.onMessage().subscribe(({ data }) => {
+                    const tick = data?.msg_type === 'tick' ? data.tick : undefined;
+                    if (tick?.symbol !== symbol || tick?.epoch === undefined || tick.epoch <= lastEpoch) return;
+
+                    lastEpoch = tick.epoch;
+                    newTickCount += 1;
+                    if (newTickCount >= 2) finish();
+                });
+                const stopCheck = setInterval(() => {
+                    if (this.$scope?.stopped) finish(new Error('Bot stopped while waiting for a slow execution tick.'));
+                }, 250);
+            });
+        }
+
         async purchaseMany(contract_types, trade_count = 1) {
             const requestedCount = Number(trade_count);
             if (!Number.isInteger(requestedCount) || requestedCount < 1 || requestedCount > MAX_BULK_PURCHASES) {
@@ -37,6 +74,12 @@ export default Engine =>
 
             if (this.store.getState().scope !== BEFORE_PURCHASE) {
                 return Promise.resolve();
+            }
+
+            await this.waitForSlowExecutionTicks();
+            if (this.is_proposal_subscription_required) {
+                this.renewProposalsOnPurchase();
+                await this.waitForProposal(contract_types[0]);
             }
 
             const bulkTradeOptions = this.tradeOptions ? { ...this.tradeOptions } : this.tradeOptions;
@@ -173,10 +216,16 @@ export default Engine =>
             }
         }
 
-        purchase(contract_type) {
+        async purchase(contract_type) {
             // Prevent calling purchase twice
             if (this.store.getState().scope !== BEFORE_PURCHASE) {
                 return Promise.resolve();
+            }
+
+            await this.waitForSlowExecutionTicks();
+            if (this.is_proposal_subscription_required) {
+                this.renewProposalsOnPurchase();
+                await this.waitForProposal(contract_type);
             }
 
             const balance = this.getBalance();
