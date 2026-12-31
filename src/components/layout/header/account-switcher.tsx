@@ -5,12 +5,14 @@ import { addComma, getCurrencyDisplayCode, getDecimalPlaces } from '@/components
 import Text from '@/components/shared_ui/text';
 import { api_base } from '@/external/bot-skeleton/services/api/api-base';
 import { useApiBase } from '@/hooks/useApiBase';
+import { useLogout } from '@/hooks/useLogout';
 import { useMarketingBalance } from '@/hooks/useMarketingBalance';
 import { useStore } from '@/hooks/useStore';
 import { isDemoAccount } from '@/utils/account-helpers';
 import { isPreviewMode, PREVIEW_BASE_PATH } from '@/utils/is-preview-mode';
 import { getMarketingTradingAccount } from '@/utils/marketing-balance';
 import { Localize } from '@deriv-com/translations';
+import { LegacyLogout1pxIcon } from '@deriv/quill-icons/Legacy';
 import { TAccountSwitcher } from './common/types';
 import AccountInfoWrapper from './account-info-wrapper';
 import './account-switcher.scss';
@@ -20,6 +22,7 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
     const wrapperRef = useRef<HTMLDivElement>(null);
     const { accountList, activeLoginid } = useApiBase();
     const { client, run_panel } = useStore() ?? {};
+    const handleLogout = useLogout();
 
     // ── Marketing balance ─────────────────────────────────────────────────────
     const { isMarketingActive, marketingCRLoginid, marketingDemoLoginid, marketingBalance } = useMarketingBalance(
@@ -258,6 +261,17 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
                             );
                         })}
                     </div>
+                    <button
+                        type='button'
+                        className='acc-dropdown__logout'
+                        onClick={() => {
+                            setIsOpen(false);
+                            handleLogout();
+                        }}
+                    >
+                        <LegacyLogout1pxIcon iconSize='xs' />
+                        <span><Localize i18n_default_text='Log out' /></span>
+                    </button>
                 </div>
             )}
         </div>

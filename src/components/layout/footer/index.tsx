@@ -11,7 +11,6 @@ import { DesktopLanguagesModal } from '@deriv-com/ui';
 import ChangeTheme from './ChangeTheme';
 import FullScreen from './FullScreen';
 import LanguageSettings from './LanguageSettings';
-import LogoutFooter from './LogoutFooter';
 import NetworkStatus from './NetworkStatus';
 import ServerTime from './ServerTime';
 import './footer.scss';
@@ -29,7 +28,6 @@ const Footer = () => {
     return (
         <footer className='app-footer'>
             <FullScreen />
-            {isAuthorized && <LogoutFooter />}
             {/* [AI] Conditionally render language settings based on brand config */}
             {enableLanguageSettings && (
                 <>

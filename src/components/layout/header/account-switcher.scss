@@ -878,6 +878,34 @@
         font-weight: 700;
     }
 
+    &__logout {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        width: 100%;
+        min-height: 4.4rem;
+        padding: 0.8rem 1.6rem;
+        border: 0;
+        border-top: 1px solid var(--general-section-1);
+        background: var(--general-main-2);
+        color: var(--text-general);
+        cursor: pointer;
+        text-align: left;
+
+        &:hover {
+            background: var(--state-hover);
+        }
+
+        svg {
+            flex: 0 0 auto;
+        }
+
+        span {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+    }
+
     // ── Marketing demo reset button ──────────────────────────────────────────
     &__reset-btn {
         display: flex;
