@@ -888,21 +888,28 @@
         border: 0;
         border-top: 1px solid var(--general-section-1);
         background: var(--general-main-2);
-        color: var(--text-general);
+        color: var(--text-loss-danger);
         cursor: pointer;
         text-align: left;
+        font-weight: 700;
 
         &:hover {
             background: var(--state-hover);
         }
 
+        &:focus-visible {
+            outline: 2px solid var(--text-loss-danger);
+            outline-offset: -2px;
+        }
+
         svg {
             flex: 0 0 auto;
+            fill: currentColor;
         }
 
         span {
             font-size: 1.2rem;
-            font-weight: 600;
+            font-weight: 700;
         }
     }
 

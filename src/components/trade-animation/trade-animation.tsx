@@ -148,28 +148,6 @@ const TradeAnimation = observer(({ className, should_show_overlay }: TTradeAnima
 
     return (
         <div className={classNames('animation__wrapper', className)}>
-            {!is_stop_button_visible && (
-                <button
-                    type='button'
-                    className={classNames('animation__execution-toggle', {
-                        'animation__execution-toggle--slow': executionMode === 'slow',
-                    })}
-                    aria-pressed={executionMode === 'slow'}
-                    aria-label={`Execution mode: ${executionMode}. Toggle to ${executionMode === 'fast' ? 'slow' : 'fast'} mode.`}
-                    title={
-                        executionMode === 'slow'
-                            ? 'Slow mode: skip one tick, then trade on the next tick'
-                            : 'Fast mode: trade as soon as the strategy signal is ready'
-                    }
-                    onClick={() => {
-                        const nextMode = executionMode === 'fast' ? 'slow' : 'fast';
-                        window.localStorage.setItem('balktraders_execution_mode', nextMode);
-                        setExecutionMode(nextMode);
-                    }}
-                >
-                    {executionMode === 'fast' ? 'Fast' : 'Slow'}
-                </button>
-            )}
             <Button
                     is_disabled={(is_disabled && !is_unavailable_for_payment_agent) || contract_stage === 3}
                     className={button_props.class}
@@ -200,6 +178,36 @@ const TradeAnimation = observer(({ className, should_show_overlay }: TTradeAnima
                 })}
             >
                 {show_overlay && <ContractResultOverlay profit={profit} />}
+                <button
+                    type='button'
+                    role='switch'
+                    className='animation__execution-toggle'
+                    aria-checked={executionMode === 'slow'}
+                    aria-label={`Execution mode: ${executionMode}`}
+                    title={
+                        executionMode === 'slow'
+                            ? 'Slow mode: skip one tick, then trade on the next tick'
+                            : 'Fast mode: trade as soon as the strategy signal is ready'
+                    }
+                    onClick={() => {
+                        const nextMode = executionMode === 'fast' ? 'slow' : 'fast';
+                        window.localStorage.setItem('balktraders_execution_mode', nextMode);
+                        setExecutionMode(nextMode);
+                    }}
+                >
+                    <span className={classNames({ 'animation__execution-toggle-label--active': executionMode === 'fast' })}>
+                        Fast
+                    </span>
+                    <span className={classNames({ 'animation__execution-toggle-label--active': executionMode === 'slow' })}>
+                        Slow
+                    </span>
+                    <span
+                        className={classNames('animation__execution-toggle-thumb', {
+                            'animation__execution-toggle-thumb--slow': executionMode === 'slow',
+                        })}
+                        aria-hidden='true'
+                    />
+                </button>
                 <span className='animation__text'>
                     <ContractStageText contract_stage={contract_stage} />
                 </span>

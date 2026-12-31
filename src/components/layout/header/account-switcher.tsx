@@ -269,7 +269,7 @@ const AccountSwitcher = observer(({ activeAccount }: TAccountSwitcher) => {
                             handleLogout();
                         }}
                     >
-                        <LegacyLogout1pxIcon iconSize='xs' />
+                        <LegacyLogout1pxIcon iconSize='xs' fill='currentColor' />
                         <span><Localize i18n_default_text='Log out' /></span>
                     </button>
                 </div>
